@@ -79,6 +79,13 @@ When a .NET project is detected (by the presence of `.sln`, `.slnx`, or `.csproj
 
 You can override this behavior via your own `files.exclude` settings if you need to see those files.
 
+### Keeping File and Type Names in Sync
+
+- **Renaming a type**: when you rename a class, interface, record, struct or enum with **Rename Symbol** (`F2`), the C# file that declares it is renamed to match the new type name. Set `csharp-dev-tools.fileManagement.renameFileOnTypeRename` to `false` (default: `true`) to leave file names unchanged.
+- **Renaming a file**: when you rename a `.cs` file, you are asked whether to also rename the matching type. Set `csharp-dev-tools.fileManagement.alwaysRenameType` to `true` (default: `false`) to rename it without asking.
+
+Both options are also available in the Solution Explorer settings under **File Management**.
+
 ### Unity Project Support
 
 Unity projects are automatically detected (presence of `Assets/`, `ProjectSettings/`, or Unity references in `.csproj` files) and:
