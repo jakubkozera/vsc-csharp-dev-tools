@@ -5,6 +5,16 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.17.5] - 2026-11-30
+
+### Added
+
+- **Option to Keep File Names on Type Rename (#300)**: New `csharp-dev-tools.fileManagement.renameFileOnTypeRename` setting (default: `true`). Set it to `false` to stop Rename Symbol from also renaming the C# file that declares the renamed type. The toggle is also available as **Rename file with type** in the Solution Explorer settings under File Management.
+
+### Fixed
+
+MTP coverage report
+
 ## [1.17.4] - 2026-11-20
 
 ### Fixed
