@@ -36,5 +36,5 @@ If you ever make large external changes (such as switching branches across hundr
 ## Related pages
 
 - [Solution Explorer](./index/)
-- [Code Navigation & Insights](../code-navigation/)
+- [C# Support](../code-navigation/)
 - [Keyboard Shortcuts](../getting-started/keyboard-shortcuts/)

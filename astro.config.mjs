@@ -101,8 +101,12 @@ export default defineConfig({
           autogenerate: { directory: 'testing-integration' },
         },
         {
-          label: 'Code Navigation & IntelliSense',
+          label: 'C# Support',
           autogenerate: { directory: 'code-navigation' },
+        },
+        {
+          label: 'Blazor & Razor',
+          autogenerate: { directory: 'blazor-razor' },
         },
         {
           label: 'Source Control',

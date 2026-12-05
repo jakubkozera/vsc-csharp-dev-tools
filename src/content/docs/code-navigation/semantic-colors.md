@@ -2,12 +2,12 @@
 title: Semantic Colors
 description: visually distinguish c# interfaces, enums, and namespaces with semantic syntax highlighting in vs code.
 sidebar:
-  order: 5
+  order: 7
 ---
 
-Many VS Code themes color classes, interfaces, and enums identically, making constructor dependency lists harder to scan. **Semantic Colors** assign distinct token colors to **interfaces**, **enums**, and **namespaces** so you can tell abstractions from concrete types immediately.
+Many VS Code themes color classes, interfaces, and enums identically, making constructor dependency lists and switch expressions harder to scan. **Semantic Colors** assign distinct token colors to **interfaces**, **enums**, and **namespaces** so you can tell abstractions from concrete types immediately.
 
-![Semantic highlighting distinguishing interfaces like IMediator from concrete classes in RestaurantsController.cs](./img/code-navigation-editor.png)
+![Semantic syntax highlighting distinguishing interfaces like IRestaurantAuthorizationService and enums like ResourceOperation from concrete classes](./img/csharp-semantic-colors.png)
 
 ## Enabling and configuring
 
@@ -46,5 +46,6 @@ To override the default colors for a specific theme, add rules to `editor.tokenC
 
 ## Related pages
 
-- [Code Navigation & IntelliSense](./index/)
+- [C# Support](./index/)
 - [Inlay Hints](./inlay-hints/)
+- [Blazor & Razor Semantic Highlighting](../blazor-razor/intellisense-and-highlighting/)
