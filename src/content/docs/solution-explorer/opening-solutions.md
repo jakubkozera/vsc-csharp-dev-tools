@@ -1,6 +1,6 @@
 ---
 title: Opening Solutions
-description: open, switch, and organize .sln and .slnx solutions in vs code using solution explorer.
+description: Open, switch, and organize .sln and .slnx solutions in VS Code using Solution Explorer.
 sidebar:
   order: 2
 ---

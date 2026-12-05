@@ -1,6 +1,6 @@
 ---
 title: SpecFlow Support
-description: author gherkin .feature files with syntax highlighting and run or debug specflow bdd scenarios in vs code test explorer.
+description: Author gherkin .feature files with syntax highlighting and run or debug SpecFlow bdd scenarios in VS Code Test Explorer.
 sidebar:
   order: 3
 ---

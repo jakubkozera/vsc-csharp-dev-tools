@@ -1,6 +1,6 @@
 ---
 title: NuGet Configuration Management
-description: manage nuget.config files, package sources, package source mappings, and security settings from the C# Dev Tools UI.
+description: Manage NuGet.config files, package sources, package source mappings, and security settings from the C# Dev Tools UI.
 sidebar:
   order: 8
 ---

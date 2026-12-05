@@ -1,6 +1,6 @@
 ---
 title: GitHub Copilot Code Review
-description: run ai-powered code reviews on open pull requests using github copilot to catch bugs, async pitfalls, and quality issues early.
+description: Run AI-powered code reviews on open pull requests using GitHub Copilot to catch bugs, async pitfalls, and quality issues early.
 sidebar:
   order: 4
 ---

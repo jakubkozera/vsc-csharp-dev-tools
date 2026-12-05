@@ -1,6 +1,6 @@
 ---
 title: IntelliSense, Highlighting & Navigation
-description: component and parameter autocomplete with editorrequired tabstops, semantic highlighting, rich hovers, and cross-file navigation in razor files
+description: Component and parameter autocomplete with EditorRequired tabstops, semantic highlighting, rich hovers, and cross-file navigation in Razor files.
 sidebar:
   order: 2
 ---

@@ -1,6 +1,6 @@
 ---
 title: Quick Add New File (Shift+F2)
-description: create single files, multiple files, and nested folders in one keystroke using quick add in solution explorer.
+description: Create single files, multiple files, and nested folders in one keystroke using quick add in Solution Explorer.
 sidebar:
   order: 2
 ---

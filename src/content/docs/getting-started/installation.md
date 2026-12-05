@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: install c# dev tools from the vs code marketplace or open vsx and verify your .net sdk setup.
+description: Install C# Dev Tools from the VS Code marketplace or Open VSX and verify your .NET SDK setup.
 sidebar:
   order: 1
 ---

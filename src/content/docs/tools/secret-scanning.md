@@ -1,6 +1,6 @@
 ---
 title: Secret Scanning
-description: detect accidentally committed api keys, connection strings, tokens, and credentials in your workspace or git history using trufflehog.
+description: Detect accidentally committed API keys, connection strings, tokens, and credentials in your workspace or git history using trufflehog.
 sidebar:
   order: 5
 ---

@@ -1,6 +1,6 @@
 ---
 title: Recent Solutions
-description: quickly reopen recently used .net solutions and workspaces from the solutions pane or command palette.
+description: Quickly reopen recently used .NET solutions and workspaces from the solutions pane or command palette.
 sidebar:
   order: 7
 ---

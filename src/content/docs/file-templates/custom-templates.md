@@ -1,6 +1,6 @@
 ---
 title: Custom Templates
-description: create, edit, import, and export your own reusable file templates with placeholders in c# dev tools settings.
+description: Create, edit, import, and export your own reusable file templates with placeholders in C# Dev Tools settings.
 sidebar:
   order: 5
 ---

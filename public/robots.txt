@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jakubkozera.github.io/vsc-csharp-dev-tools/sitemap-index.xml

@@ -1,6 +1,6 @@
 ---
 title: Keyboard Shortcuts
-description: essential keyboard shortcuts for navigating solutions, creating files, debugging, managing bookmarks, and running tests in c# dev tools.
+description: Essential keyboard shortcuts for navigating solutions, creating files, debugging, managing bookmarks, and running tests in C# Dev Tools.
 sidebar:
   order: 3
 ---

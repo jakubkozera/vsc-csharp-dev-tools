@@ -1,22 +1,49 @@
 ---
-title: Introduction to C# Dev Tools
-description: Powerful tools for C# development in VS Code – enhanced Solution Explorer, Test Generation, NuGet Management, and more.
+title: C# Dev Tools for VS Code – Free C# & .NET Extension
+description: Free C# and .NET extension for VS Code, Cursor, VSCodium, and Windsurf with built-in Roslyn LSP, Solution Explorer, NuGet, Blazor, Test Explorer, and AI MCP server.
 sidebar:
+  label: Introduction
   order: 1
 ---
 import { Image } from 'astro:assets';
 import logo from '../../assets/img/logo.png';
 
-<div class="flex items-center gap-4 my-6">
-  <Image src={logo} alt="C# Dev Tools Logo" width={100} height={100} class="object-contain" />
-  <p class="m-0">
-    <strong>C# Dev Tools</strong> is a comprehensive extension for Visual Studio Code that enhances the .NET development experience, bringing many Visual Studio IDE features into VS Code.
-  </p>
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 my-6">
+  <Image src={logo} alt="C# Dev Tools Logo" width={96} height={96} class="object-contain shrink-0" />
+  <div>
+    <p class="m-0">
+      <strong>C# Dev Tools</strong> is a free, all-in-one C# and .NET extension for <strong>Visual Studio Code</strong>, <strong>Cursor</strong>, <strong>VSCodium</strong>, and <strong>Windsurf</strong>. It brings a Visual Studio–style workflow to lightweight editors with a built-in Roslyn Language Server, Solution Explorer, NuGet Package Manager, Test Explorer, Blazor &amp; Razor support, EF Core migrations, and an MCP server for AI coding agents — with no Visual Studio license required.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-4">
+      <a
+        href="https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center px-4 py-2 rounded-lg font-semibold no-underline bg-[var(--sl-color-accent)] text-[var(--sl-color-text-invert)]"
+      >
+        Install from VS Code Marketplace
+      </a>
+      <a
+        href="https://open-vsx.org/extension/JakubKozera/csharp-dev-tools"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center px-4 py-2 rounded-lg font-semibold no-underline border border-[var(--sl-color-gray-5)]"
+      >
+        Install from Open VSX (Cursor / VSCodium)
+      </a>
+      <a
+        href="./getting-started/quick-start"
+        class="inline-flex items-center px-4 py-2 rounded-lg font-semibold no-underline border border-[var(--sl-color-gray-5)]"
+      >
+        Quick Start Guide
+      </a>
+    </div>
+  </div>
 </div>
 
 ## C# Language Server
 
-Built-in C# Language Server powers analyzers, refactorings, and rich hover information.
+Built-in Roslyn-based C# Language Server powers IntelliSense, analyzers, refactorings, code cleanup, and rich hover information out of the box.
 
 <div class="">
   <section class="">
@@ -60,31 +87,34 @@ Built-in C# Language Server powers analyzers, refactorings, and rich hover infor
 
 ## What is C# Dev Tools?
 
-C# Dev Tools transforms VS Code into a powerful C# development environment by providing:
+C# Dev Tools transforms VS Code and VS Code-compatible editors into a complete C# and .NET development environment:
 
-- A full-featured **Solution Explorer** similar to Visual Studio
-- Advanced **Test Explorer** integration
-- **AI-Powered Test Generation** with GitHub Copilot integration
-- Quick **Symbol Search** for navigating large codebases
-- First-class **Blazor & Razor** support with component autocomplete, semantic highlighting, analyzers, quick fixes, and formatting ([learn more](/vsc-csharp-dev-tools/blazor-razor/))
-- Built-in **NuGet Package Management**
-- Smart **Code Analysis** tools
-- Comprehensive **Bookmark System** for code navigation
-- Robust **Project & File Templates**
-- Secure **User Secrets Management**
-- **MCP Server for AI Agents**, including Claude Code, Codex and Cursor ([learn more](/vsc-csharp-dev-tools/ai-agents/))
+- **Solution Explorer** — full `.sln` / `.slnx` hierarchy, solution folders, project creation, drag-and-drop project references, and run/debug controls ([learn more](/vsc-csharp-dev-tools/solution-explorer/))
+- **Built-in Roslyn C# Language Server** — IntelliSense, rich hovers, CodeLens, inlay hints, Roslynator & Meziantou analyzers, and code cleanup profiles ([learn more](/vsc-csharp-dev-tools/code-navigation/))
+- **NuGet Package Manager** — browse, install, update, and remove packages with private feed credential support ([learn more](/vsc-csharp-dev-tools/nuget-management/))
+- **Test Explorer & AI Test Generation** — MSTest, xUnit, NUnit, Playwright, SpecFlow, code coverage, and Copilot test generation ([learn more](/vsc-csharp-dev-tools/testing-integration/))
+- **First-class Blazor & Razor Support** — component and parameter autocomplete, semantic highlighting, analyzers, quick fixes, and formatting ([learn more](/vsc-csharp-dev-tools/blazor-razor/))
+- **AI Agents & MCP Server** — connect Claude Code, Cursor, Codex, and GitHub Copilot to live Roslyn diagnostics, usages, test runner, debugger, and EF Core migrations ([learn more](/vsc-csharp-dev-tools/ai-agents/))
+- **Developer Productivity Tools** — file templates, JSON to C#, bookmarks, debug runners, user secrets, secret scanning, and Excalidraw diagrams ([learn more](/vsc-csharp-dev-tools/tools/))
 
-This extension bridges the gap between VS Code's lightweight editor and Visual Studio's comprehensive development environment, giving you the best of both worlds.
+## Works in VS Code, Cursor, VSCodium, and Windsurf
 
-## Why Use C# Dev Tools?
+Unlike Microsoft's proprietary C# Dev Kit — which requires a Visual Studio license for commercial teams and is restricted to official Microsoft VS Code builds — **C# Dev Tools is free and published on both the VS Code Marketplace and the Open VSX Registry**.
 
-- **Familiar Experience**: If you're coming from Visual Studio, you'll feel right at home
-- **Increased Productivity**: Streamlined workflows for common C# development tasks
-- **Enhanced Navigation**: Easily explore and understand complex .NET solutions
-- **Better Integration**: Works with the .NET ecosystem and VS Code tooling
-- **Code Quality**: Built-in analysis to help improve your code quality
-- **Lightweight**: Brings VS-like features without the heavyweight IDE
+- Looking for a free alternative to C# Dev Kit? Read the [C# Dev Kit Alternative guide](./getting-started/csharp-dev-kit-alternative).
+- Setting up .NET in Cursor, VSCodium, or Windsurf? Follow the [Cursor, VSCodium & Windsurf setup guide](./getting-started/cursor-vscodium-windsurf).
+
+## Frequently Asked Questions
+
+### Is C# Dev Tools free for commercial use?
+Yes. C# Dev Tools is 100% free for personal and commercial use and does not require a Visual Studio subscription.
+
+### Does C# Dev Tools work in Cursor, VSCodium, and Windsurf?
+Yes. Install `JakubKozera.csharp-dev-tools` directly from the Open VSX Registry inside Cursor, VSCodium, Windsurf, or Gitpod.
+
+### Do I need Microsoft's C# Dev Kit installed alongside C# Dev Tools?
+No. C# Dev Tools ships its own Roslyn-based C# Language Server, Solution Explorer, NuGet Package Manager, Test Explorer, and Blazor/Razor support so it works as a standalone C# setup.
 
 ## Getting Started
 
-See the [Getting Started](./getting-started/installation) guide to install the extension and start using it in your projects.
+See the [Installation guide](./getting-started/installation) to install C# Dev Tools, or explore more free .NET extensions at [jakubkozera.dev](https://jakubkozera.dev/).

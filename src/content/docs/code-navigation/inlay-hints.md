@@ -1,6 +1,6 @@
 ---
 title: Inlay Hints
-description: display inferred types for var declarations and inline parameter names at call sites directly in your c# editor.
+description: Display inferred types for var declarations and inline parameter names at call sites directly in your c# editor.
 sidebar:
   order: 4
 ---

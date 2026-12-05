@@ -1,6 +1,6 @@
 ---
 title: Unused Symbol Detection
-description: automatically dim unused private methods, properties, fields, events, and using directives in c# so dead code is easy to spot and clean up.
+description: Automatically dim unused private methods, properties, fields, events, and using directives in c# so dead code is easy to spot and clean up.
 sidebar:
   order: 5
 ---

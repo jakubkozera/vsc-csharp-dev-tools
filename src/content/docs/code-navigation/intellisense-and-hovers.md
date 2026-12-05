@@ -1,6 +1,6 @@
 ---
 title: IntelliSense & Hovers
-description: write c# faster with roslyn-powered autocomplete, unimported namespace suggestions, postfix templates, and rich inline hover tooltips.
+description: Write c# faster with Roslyn-powered autocomplete, unimported namespace suggestions, postfix templates, and rich inline hover tooltips.
 sidebar:
   order: 2
 ---

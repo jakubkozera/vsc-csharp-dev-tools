@@ -1,6 +1,6 @@
 ---
 title: Running and Debugging
-description: build, run, and debug single or multiple .net projects directly from solution explorer and launch configurations.
+description: Build, run, and debug single or multiple .NET projects directly from Solution Explorer and launch configurations.
 sidebar:
   order: 6
 ---

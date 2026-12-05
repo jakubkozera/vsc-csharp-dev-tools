@@ -1,6 +1,6 @@
 ---
 title: Extension Settings
-description: configure solution explorer, editor hints, debugging, templates, nuget, cleanup, roslyn, and mcp settings in c# dev tools.
+description: Configure Solution Explorer, editor hints, debugging, templates, NuGet, cleanup, Roslyn, and MCP settings in C# Dev Tools.
 sidebar:
   order: 1
 ---

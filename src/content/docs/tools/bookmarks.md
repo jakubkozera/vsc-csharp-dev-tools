@@ -1,6 +1,6 @@
 ---
 title: Bookmarks
-description: mark important lines across your .net workspace and jump between bookmarks and breakpoints with keyboard shortcuts.
+description: Mark important lines across your .NET workspace and jump between bookmarks and breakpoints with keyboard shortcuts.
 sidebar:
   order: 2
 ---

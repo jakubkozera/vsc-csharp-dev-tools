@@ -1,6 +1,6 @@
 ---
 title: Analyzers, Quick Fixes, Refactoring & Formatting
-description: built-in blazor analyzers, quick fixes, roslyn refactorings inside code blocks, cross-file rename, and razor document formatting
+description: Built-in Blazor analyzers, quick fixes, Roslyn refactorings inside code blocks, cross-file rename, and Razor document formatting.
 sidebar:
   order: 3
 ---

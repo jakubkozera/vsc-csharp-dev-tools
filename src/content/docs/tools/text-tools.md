@@ -1,6 +1,6 @@
 ---
 title: Text Tools
-description: format json, sql, and xml, decode jwts and base64, test regular expressions, diff text, and generate hashes or uuids right inside vs code.
+description: Format JSON, sql, and XML, decode jwts and base64, test regular expressions, diff text, and generate hashes or uuids right inside VS Code.
 sidebar:
   order: 4
 ---

@@ -1,6 +1,6 @@
 ---
 title: Code Lens
-description: clickable codelens actions above c# types, methods, properties, and enums for references, implementations, assignments, tests, and runners.
+description: Clickable CodeLens actions above c# types, methods, properties, and enums for references, implementations, assignments, tests, and runners.
 sidebar:
   order: 6
 ---

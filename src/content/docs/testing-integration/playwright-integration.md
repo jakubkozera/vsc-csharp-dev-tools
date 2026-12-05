@@ -1,6 +1,6 @@
 ---
 title: Playwright Integration
-description: discover, run, and debug .net playwright end-to-end browser tests directly from vs code test explorer.
+description: Discover, run, and debug .NET Playwright end-to-end browser tests directly from VS Code Test Explorer.
 sidebar:
   order: 4
 ---

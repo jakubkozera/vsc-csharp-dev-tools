@@ -1,6 +1,6 @@
 ---
 title: Automatic Namespace Detection and Adjustment
-description: automatically generate accurate c# namespaces from project and folder structure and keep them synchronized when files move.
+description: Automatically generate accurate c# namespaces from project and folder structure and keep them synchronized when files move.
 sidebar:
   order: 6
 ---

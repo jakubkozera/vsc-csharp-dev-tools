@@ -1,6 +1,6 @@
 ---
 title: Semantic Colors
-description: visually distinguish c# interfaces, enums, and namespaces with semantic syntax highlighting in vs code.
+description: Visually distinguish c# interfaces, enums, and namespaces with semantic syntax highlighting in VS Code.
 sidebar:
   order: 7
 ---

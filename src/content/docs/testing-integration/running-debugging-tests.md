@@ -1,6 +1,6 @@
 ---
 title: Running and Debugging Tests
-description: run and debug individual .net tests, classes, or full projects from vs code test explorer, gutter icons, and codelens.
+description: Run and debug individual .NET tests, classes, or full projects from VS Code Test Explorer, gutter icons, and CodeLens.
 sidebar:
   order: 2
 ---

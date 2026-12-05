@@ -1,6 +1,6 @@
 ---
 title: Testing Integration
-description: discover, run, debug, measure coverage, and generate .net unit, bdd, and playwright tests inside vs code.
+description: Discover, run, debug, measure coverage, and generate .NET unit, bdd, and Playwright tests inside VS Code.
 sidebar:
   order: 1
 ---

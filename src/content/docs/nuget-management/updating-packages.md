@@ -1,6 +1,6 @@
 ---
 title: Updating Packages
-description: find outdated NuGet packages, consolidate versions across projects, and update packages from the manager, Solution Explorer, or .csproj files.
+description: Find outdated NuGet packages, consolidate versions across projects, and update packages from the manager, Solution Explorer, or .csproj files.
 sidebar:
   order: 4
 ---

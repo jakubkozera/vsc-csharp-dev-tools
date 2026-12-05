@@ -1,6 +1,6 @@
 ---
 title: File Templates & Quick File Creation
-description: create c# classes, interfaces, razor files, folders, and json-backed models in seconds using quick add and built-in or custom file templates.
+description: Create c# classes, interfaces, Razor files, folders, and JSON-backed models in seconds using quick add and built-in or custom file templates.
 sidebar:
   order: 1
 ---

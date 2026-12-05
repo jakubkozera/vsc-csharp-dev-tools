@@ -1,6 +1,6 @@
 ---
 title: Azure DevOps Integration
-description: connect azure devops to manage pull requests, link work items, inspect pipeline checks, and complete merges from vs code.
+description: Connect Azure DevOps to manage pull requests, link work items, inspect pipeline checks, and complete merges from VS Code.
 sidebar:
   order: 3
 ---

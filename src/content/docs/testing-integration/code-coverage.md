@@ -1,6 +1,6 @@
 ---
 title: Code Coverage Dashboard
-description: visualize line, branch, and method code coverage plus crap risk hotspots for .net tests in vs code.
+description: Visualize line, branch, and method code coverage plus crap risk hotspots for .NET tests in VS Code.
 sidebar:
   order: 3
 ---

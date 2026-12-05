@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: History of changes in C# Dev Tools
+description: Full release history and changelog for C# Dev Tools for VS Code, Cursor, and VSCodium — new features, LSP improvements, and bug fixes.
 ---
 
 # Change Log

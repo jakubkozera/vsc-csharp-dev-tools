@@ -1,6 +1,6 @@
 ---
 title: C# Support
-description: write, read, and refactor c# faster with roslyn intellisense, rich hovers, built-in analyzers, code cleanup, inlay hints, unused symbol dimming, codelens, and semantic colors.
+description: Write, read, and refactor C# faster in VS Code with Roslyn IntelliSense, rich hovers, built-in analyzers, code cleanup, inlay hints, and CodeLens.
 sidebar:
   order: 1
 ---

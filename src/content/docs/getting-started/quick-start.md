@@ -1,6 +1,6 @@
 ---
 title: Quick Start
-description: open your first .net solution, create projects and files, and build, run, or debug in minutes with c# dev tools.
+description: Open your first .NET solution, create projects and files, and build, run, or debug in minutes with C# Dev Tools.
 sidebar:
   order: 2
 ---

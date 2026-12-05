@@ -3,10 +3,97 @@ import StarlightHead from '@astrojs/starlight/components/Head.astro';
 import { ClientRouter } from 'astro:transitions';
 
 const connectionString = import.meta.env.PUBLIC_APPINSIGHTS_CONNECTION_STRING || '';
+
+const siteRoot = 'https://jakubkozera.github.io/vsc-csharp-dev-tools/';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://jakubkozera.github.io').toString();
+const normalizedPath = Astro.url.pathname.replace(/^\/vsc-csharp-dev-tools\/?/, '').replace(/\/$/, '');
+const isHome = normalizedPath === '';
+const entryTitle = Astro.locals.starlightRoute?.entry?.data?.title ?? 'C# Dev Tools';
+
+const softwareAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'C# Dev Tools',
+  alternateName: 'C# Dev Tools for VS Code',
+  description:
+    'Free VS Code, Cursor, VSCodium, and Windsurf extension for C# and .NET development featuring a built-in Roslyn Language Server, Solution Explorer, NuGet Package Manager, Test Explorer, Blazor & Razor support, EF Core migrations, and an AI MCP server.',
+  url: siteRoot,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Jakub Kozera',
+    url: 'https://jakubkozera.dev/',
+  },
+  downloadUrl: 'https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools',
+  sameAs: [
+    'https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools',
+    'https://open-vsx.org/extension/JakubKozera/csharp-dev-tools',
+    'https://github.com/jakubkozera/vsc-csharp-dev-tools',
+    'https://jakubkozera.dev/',
+  ],
+};
+
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'C# Dev Tools Documentation',
+  url: siteRoot,
+  publisher: {
+    '@type': 'Person',
+    name: 'Jakub Kozera',
+    url: 'https://jakubkozera.dev/',
+  },
+};
+
+const pathSegments = normalizedPath ? normalizedPath.split('/') : [];
+const breadcrumbItems = [
+  {
+    '@type': 'ListItem',
+    position: 1,
+    name: 'C# Dev Tools',
+    item: siteRoot,
+  },
+  ...pathSegments.map((seg, idx) => {
+    const isLast = idx === pathSegments.length - 1;
+    const label = isLast
+      ? entryTitle
+      : seg
+          .split('-')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ');
+    return {
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: label,
+      item: `${siteRoot}${pathSegments.slice(0, idx + 1).join('/')}/`,
+    };
+  }),
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbItems,
+};
 ---
 
 <StarlightHead><slot /></StarlightHead>
 <ClientRouter />
+
+{isHome ? (
+  <>
+    <script type="application/ld+json" set:html={JSON.stringify(softwareAppSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
+  </>
+) : (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}
 
 {connectionString && (
   <script is:inline define:vars={{ connectionString }}>

@@ -43,7 +43,22 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: 'https://jakubkozera.github.io/vsc-csharp-dev-tools/img/logo.png',
+            content: 'https://jakubkozera.github.io/vsc-csharp-dev-tools/img/og-image.png',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:width', content: '1200' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:height', content: '630' },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'C# Dev Tools – Free C# and .NET Extension for VS Code, Cursor and VSCodium',
           },
         },
         {
@@ -57,7 +72,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:image',
-            content: 'https://jakubkozera.github.io/vsc-csharp-dev-tools/img/logo.png',
+            content: 'https://jakubkozera.github.io/vsc-csharp-dev-tools/img/og-image.png',
           },
         },
         {
@@ -70,6 +85,11 @@ export default defineConfig({
           icon: 'github',
           label: 'GitHub',
           href: 'https://github.com/jakubkozera/vsc-csharp-dev-tools',
+        },
+        {
+          icon: 'external',
+          label: 'jakubkozera.dev',
+          href: 'https://jakubkozera.dev',
         },
       ],
       customCss: ['./src/tailwind.css', './src/styles/custom.css'],

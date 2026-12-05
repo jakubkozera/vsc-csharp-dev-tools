@@ -1,6 +1,6 @@
 ---
 title: NuGet Package Management
-description: browse, install, update, remove, and configure NuGet packages across your .NET solutions in VS Code.
+description: Browse, install, update, remove, and configure NuGet packages across your .NET solutions in VS Code.
 sidebar:
   order: 1
 ---

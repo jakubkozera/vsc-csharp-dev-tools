@@ -1,6 +1,6 @@
 ---
 title: Credential Injection for Private Feeds
-description: authenticate with private NuGet feeds such as Azure Artifacts and GitHub Packages using temporary credential injection and VS Code Secret Storage.
+description: Authenticate with private NuGet feeds such as Azure Artifacts and GitHub Packages using temporary credential injection and VS Code Secret Storage.
 sidebar:
   order: 6
 ---

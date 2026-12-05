@@ -1,6 +1,6 @@
 ---
 title: Installing Packages
-description: add NuGet packages to one or more .NET projects using the NuGet Package Manager or .csproj IntelliSense.
+description: Add NuGet packages to one or more .NET projects using the NuGet Package Manager or .csproj IntelliSense.
 sidebar:
   order: 3
 ---

@@ -1,6 +1,6 @@
 ---
 title: Tools
-description: built-in developer utilities inside the c# dev tools sidebar — runners, diagrams, bookmarks, formatters, secret scanning, and ui tools.
+description: Built-in developer utilities inside the C# Dev Tools sidebar — runners, diagrams, bookmarks, formatters, secret scanning, and UI tools.
 sidebar:
   order: 1
 ---

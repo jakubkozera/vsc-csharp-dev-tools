@@ -1,6 +1,6 @@
 ---
 title: Package Restore Operations
-description: restore NuGet packages automatically or on demand for a single project or an entire .NET solution in VS Code.
+description: Restore NuGet packages automatically or on demand for a single project or an entire .NET solution in VS Code.
 sidebar:
   order: 7
 ---

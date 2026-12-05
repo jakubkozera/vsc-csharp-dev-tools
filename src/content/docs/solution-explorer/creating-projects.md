@@ -1,6 +1,6 @@
 ---
 title: Creating New Projects
-description: create new .net projects and solutions from installed dotnet templates directly inside vs code.
+description: Create new .NET projects and solutions from installed dotnet templates directly inside VS Code.
 sidebar:
   order: 3
 ---

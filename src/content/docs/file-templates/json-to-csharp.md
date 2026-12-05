@@ -1,6 +1,6 @@
 ---
 title: JSON to C# Conversion
-description: paste a json object into quick add to generate strongly-typed c# classes or records with configurable serialization attributes.
+description: Paste a JSON object into quick add to generate strongly-typed c# classes or records with configurable serialization attributes.
 sidebar:
   order: 3
 ---

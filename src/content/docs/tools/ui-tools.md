@@ -1,6 +1,6 @@
 ---
 title: User Interface Tools
-description: convert colors, build palettes and gradients, check wcag contrast, edit cubic-bezier curves, and browse icons directly in vs code.
+description: Convert colors, build palettes and gradients, check wcag contrast, edit cubic-bezier curves, and browse icons directly in VS Code.
 sidebar:
   order: 5
 ---

@@ -1,6 +1,6 @@
 ---
 title: Analyzers, Refactorings & Code Cleanup
-description: catch bugs early and refactor c# faster with built-in roslyn, roslynator, and meziantou analyzers, quick fixes, and one-click code cleanup profiles.
+description: Catch bugs early and refactor c# faster with built-in Roslyn, roslynator, and meziantou analyzers, quick fixes, and one-click code cleanup profiles.
 sidebar:
   order: 3
 ---

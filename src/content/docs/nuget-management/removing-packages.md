@@ -1,6 +1,6 @@
 ---
 title: Removing Packages
-description: uninstall NuGet packages from individual .NET projects or across your entire solution in VS Code.
+description: Uninstall NuGet packages from individual .NET projects or across your entire solution in VS Code.
 sidebar:
   order: 5
 ---

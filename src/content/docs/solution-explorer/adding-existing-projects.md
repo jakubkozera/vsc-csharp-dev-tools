@@ -1,6 +1,6 @@
 ---
 title: Adding Existing Projects
-description: add existing .csproj, .fsproj, .vbproj, or .shproj projects to your .net solution in vs code.
+description: Add existing .csproj, .fsproj, .vbproj, or .shproj projects to your .NET solution in VS Code.
 sidebar:
   order: 4
 ---

@@ -1,6 +1,6 @@
 ---
 title: Blazor & Razor Overview
-description: first-class blazor and razor component support in vs code with component autocomplete, semantic highlighting, navigation, analyzers, quick fixes, and formatting
+description: First-class Blazor and Razor component support in VS Code with component autocomplete, semantic highlighting, navigation, analyzers, quick fixes, and formatting.
 sidebar:
   order: 1
 ---

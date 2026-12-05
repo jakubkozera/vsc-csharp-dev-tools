@@ -1,6 +1,6 @@
 ---
 title: GitHub Integration
-description: connect github via oauth or pat to create, review, comment on, and merge pull requests directly in vs code.
+description: Connect GitHub via oauth or PAT to create, review, comment on, and merge pull requests directly in VS Code.
 sidebar:
   order: 2
 ---

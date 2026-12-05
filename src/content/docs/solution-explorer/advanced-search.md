@@ -1,6 +1,6 @@
 ---
 title: Advanced Search
-description: jump straight to any c# type, method, property, constant, or enum member across your solution with alt+p.
+description: Jump straight to any c# type, method, property, constant, or enum member across your solution with alt+p.
 sidebar:
   order: 8
 ---

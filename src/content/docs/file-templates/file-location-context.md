@@ -1,6 +1,6 @@
 ---
 title: File Location Context Awareness
-description: see how c# dev tools resolves the target directory and adapts file creation menus based on your selection in solution explorer.
+description: See how C# Dev Tools resolves the target directory and adapts file creation menus based on your selection in Solution Explorer.
 sidebar:
   order: 7
 ---

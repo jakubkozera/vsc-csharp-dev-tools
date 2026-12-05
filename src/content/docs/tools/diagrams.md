@@ -1,6 +1,6 @@
 ---
 title: Diagrams
-description: create, edit, and version-control excalidraw architecture and flow diagrams directly inside vs code.
+description: Create, edit, and version-control Excalidraw architecture and flow diagrams directly inside VS Code.
 sidebar:
   order: 3
 ---

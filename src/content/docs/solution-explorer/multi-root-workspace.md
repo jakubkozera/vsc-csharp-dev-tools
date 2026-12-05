@@ -1,6 +1,6 @@
 ---
 title: Multi-root Workspace Support
-description: work with multiple .sln and .slnx solutions simultaneously in a single vs code multi-root workspace.
+description: Work with multiple .sln and .slnx solutions simultaneously in a single VS Code multi-root workspace.
 sidebar:
   order: 5
 ---

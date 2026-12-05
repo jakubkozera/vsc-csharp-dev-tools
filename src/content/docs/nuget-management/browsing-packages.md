@@ -1,6 +1,6 @@
 ---
 title: Browsing NuGet Packages
-description: search nuget.org and private feeds, inspect package metadata, and compare versions in VS Code.
+description: Search NuGet.org and private feeds, inspect package metadata, and compare versions in VS Code.
 sidebar:
   order: 2
 ---

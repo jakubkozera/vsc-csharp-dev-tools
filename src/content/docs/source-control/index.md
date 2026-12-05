@@ -1,6 +1,6 @@
 ---
 title: Source Control
-description: review, create, and merge github and azure devops pull requests with inline comments and copilot code reviews inside vs code.
+description: Review, create, and merge GitHub and Azure DevOps pull requests with inline comments and copilot code reviews inside VS Code.
 sidebar:
   order: 1
 ---

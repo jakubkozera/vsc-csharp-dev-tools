@@ -1,6 +1,6 @@
 ---
 title: Test Generation
-description: generate unit tests for c# methods with github copilot using xunit, nunit, or mstest and your preferred assertion library.
+description: Generate unit tests for c# methods with GitHub Copilot using xUnit, NUnit, or MSTest and your preferred assertion library.
 sidebar:
   order: 2
 ---

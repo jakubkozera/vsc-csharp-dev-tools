@@ -1,6 +1,6 @@
 ---
 title: Support and Troubleshooting
-description: diagnose common solution explorer, language server, and nuget issues, inspect logs, and report bugs for c# dev tools.
+description: Diagnose common Solution Explorer, language server, and NuGet issues, inspect logs, and report bugs for C# Dev Tools.
 sidebar:
   order: 1
 ---

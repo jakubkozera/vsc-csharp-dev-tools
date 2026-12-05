@@ -1,6 +1,6 @@
 ---
 title: Available Templates
-description: browse all built-in c#, web, configuration, and solution-level file templates available in solution explorer and quick add.
+description: Browse all built-in c#, web, configuration, and solution-level file templates available in Solution Explorer and quick add.
 sidebar:
   order: 4
 ---
