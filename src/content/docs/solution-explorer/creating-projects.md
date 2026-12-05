@@ -1,119 +1,37 @@
 ---
 title: Creating New Projects
+description: create new .net projects from installed dotnet templates directly inside vs code.
 sidebar:
   order: 3
 ---
 
-Create new .NET projects from templates directly within VS Code.
+Instead of switching to a terminal to look up `dotnet new` short names and manually running `dotnet sln add`, you can scaffold new projects and wire them directly into your solution from **Solution Explorer**.
 
-## Overview
+![Right-clicking the solution root and choosing Add → New Project](./img/solution-explorer-solution-menu.png)
 
-C# Dev Tools provides full integration with the .NET CLI template system, allowing you to create new projects without leaving VS Code.
+## Starting the New Project workflow
 
-## Creating a Project
+You can launch the project creation wizard in two ways:
 
-There are several ways to create a new project:
+- **From Solution Explorer** — Right-click the solution root (or a solution folder such as `src` or `tests`) and select **Add → New Project**.
+- **From the Command Palette** — Press `Ctrl+Shift+P`, type **C# Solution Explorer: Create New Project**, and press `Enter`.
 
-### From Solution Explorer
+## Walking through the wizard
 
-1. Right-click on a solution or solution folder
-2. Select **Add > New Project**
-3. The project creation wizard will open
+1. **Choose a template** — Search across all `.NET` templates installed on your machine, including Console Apps, Class Libraries, ASP.NET Core Web Apps and Web APIs, Blazor apps, WPF/WinForms apps, and xUnit/NUnit/MSTest test projects.
+2. **Name and place the project** — Enter the project name, confirm the target folder on disk (defaults to your solution directory), choose an optional solution folder, and select the target framework (such as `.NET 8.0` or `.NET 9.0`).
+3. **Configure template options** — Depending on the template you picked, configure options like authentication, HTTPS, Docker support, or test coverage packages.
+4. **Create** — C# Dev Tools runs the `.NET` CLI template engine, registers the new `.csproj` in your `.sln` or `.slnx` file, restores NuGet packages, and refreshes Solution Explorer so you can start coding immediately.
 
-### From Command Palette
+## Using custom `dotnet new` templates
 
-1. Press `Ctrl+Shift+P`
-2. Type "C# Solution Explorer: Create New Project"
-3. Select the command
-
-## The Project Creation Wizard
-
-The wizard guides you through the project creation process:
-
-### Step 1: Select Template
-
-Browse and search through available project templates:
-
-- **Console Application** - Command-line applications
-- **Class Library** - Reusable code libraries
-- **ASP.NET Core Web App** - Web applications with Razor Pages
-- **ASP.NET Core Web API** - RESTful API services
-- **Blazor Server App** - Server-side Blazor applications
-- **Blazor WebAssembly App** - Client-side Blazor applications
-- **WPF Application** - Windows desktop applications
-- **Windows Forms Application** - Windows desktop applications
-- **xUnit Test Project** - xUnit test projects
-- **NUnit Test Project** - NUnit test projects
-- **MSTest Test Project** - MSTest test projects
-- **And many more...**
-
-Use the search box to quickly find templates by name or technology.
-
-### Step 2: Configure Project
-
-Provide the project configuration:
-
-- **Project Name**: The name of your new project
-- **Location**: Where to create the project (defaults to solution directory)
-- **Solution Folder**: Optionally place the project in a solution folder
-- **Target Framework**: Choose the .NET version (e.g., .NET 8.0, .NET 6.0)
-
-### Step 3: Template-Specific Options
-
-Some templates provide additional options:
-
-**Web Projects:**
-- Authentication type (None, Individual, Windows)
-- HTTPS configuration
-- Docker support
-
-**Class Libraries:**
-- Target framework
-- Package options
-
-**Test Projects:**
-- Enable code coverage
-- Additional test frameworks
-
-### Step 4: Create
-
-Click **Create Project** to generate the project:
-
-1. The .NET CLI will execute the template
-2. The project will be created in the specified location
-3. The project will be added to the solution
-4. The Solution Explorer will refresh to show the new project
-
-## After Project Creation
-
-Once the project is created:
-
-- The project appears in the Solution Explorer
-- The solution file is updated with the new project reference
-- You can immediately start editing files in the project
-- Required NuGet packages (if any) are automatically restored
-
-## Custom Templates
-
-The extension supports any .NET templates installed on your system:
-
-### Installing Custom Templates
+C# Dev Tools reads directly from your installed `.NET` template catalog, so any custom or third-party templates you install show up automatically in the wizard:
 
 ```bash
 dotnet new install <template-package-name>
 ```
 
-For example:
-
-```bash
-dotnet new install Microsoft.AspNetCore.SpaTemplates
-```
-
-Custom templates will appear in the template selection list.
-
-### Listing Installed Templates
-
-To see all available templates:
+To verify which templates are currently installed on your machine, run:
 
 ```bash
 dotnet new list
@@ -121,27 +39,12 @@ dotnet new list
 
 ## Troubleshooting
 
-### Template Not Found
+- **A template is missing from the list** — Confirm the `.NET` SDK is installed and on your `PATH`, run `dotnet new list` to verify the template is installed, and reload VS Code after installing new template packages.
+- **Project creation fails** — Check the **Output** panel for the exact `dotnet new` error, confirm write permissions in the destination directory, and avoid special characters in the project name.
+- **Project was created on disk but not added to the solution** — Right-click the solution in Solution Explorer, choose **Add → Existing Project**, and select the generated `.csproj` file.
 
-If a template doesn't appear:
+## Related pages
 
-1. Ensure the .NET SDK is installed and in your PATH
-2. Run `dotnet new list` in a terminal to verify the template is installed
-3. Restart VS Code after installing new templates
-
-### Project Creation Failed
-
-If project creation fails:
-
-1. Check the Output panel for error messages
-2. Verify you have write permissions in the target directory
-3. Ensure the project name is valid (no special characters)
-4. Check that the .NET SDK version supports the selected template
-
-### Project Not Added to Solution
-
-If the project was created but not added to the solution:
-
-1. Right-click the solution in Solution Explorer
-2. Select **Add > Existing Project**
-3. Navigate to and select the .csproj file
+- [Adding Existing Projects](./adding-existing-projects/)
+- [Opening Solutions](./opening-solutions/)
+- [File Templates & Quick File Creation](../file-templates/)

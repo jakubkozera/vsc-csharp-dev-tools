@@ -1,68 +1,36 @@
 ---
 title: Installation
+description: install c# dev tools from the vs code marketplace or open vsx and verify your .net sdk setup.
 sidebar:
   order: 1
 ---
 
-Get up and running with C# Dev Tools quickly and easily.
-
-## Where to Install
-
-C# Dev Tools is available on two registries:
-
-| Registry | Link |
-|---|---|
-| **VS Code Marketplace** | [JakubKozera.csharp-dev-tools](https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools) |
-| **Open VSX Registry** (VS Codium, Cursor, Gitpod…) | [JakubKozera/csharp-dev-tools](https://open-vsx.org/extension/JakubKozera/csharp-dev-tools) |
+Installing **C# Dev Tools** takes less than a minute and works in both VS Code and Open VSX-based editors such as VS Codium, Cursor, and Gitpod.
 
 ## Prerequisites
 
-Before installing C# Dev Tools, ensure you have:
+- **Visual Studio Code** `1.100.0` or newer (or a compatible editor).
+- **.NET SDK** — Install any supported [.NET SDK](https://dotnet.microsoft.com/download) and make sure `dotnet` is on your `PATH`.
 
-- **Visual Studio Code**: Version 1.100.0 or higher
-- **.NET SDK**: Any recent version of the [.NET SDK](https://dotnet.microsoft.com/download)
+> **Avoid conflicting C# extensions:** Other extensions that run a C# language server or debugger — especially Microsoft's **C#** and **C# Dev Kit** — can conflict with C# Dev Tools. Disable or uninstall competing C# extensions for the cleanest experience.
 
-> [!NOTE]
-> Other extensions that provide C# language-server or debugging functionality may conflict with C# Dev Tools. For best results, uninstall or disable competing extensions, including Microsoft's **C#** and **C# Dev Kit**.
+## Install from the Marketplace or Open VSX
 
-## Installation Steps
+| Registry | Link |
+| --- | --- |
+| **VS Code Marketplace** | [JakubKozera.csharp-dev-tools](https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools) |
+| **Open VSX Registry** (VS Codium, Cursor, Gitpod) | [JakubKozera/csharp-dev-tools](https://open-vsx.org/extension/JakubKozera/csharp-dev-tools) |
 
-### From VS Code Marketplace
+1. Open the **Extensions** view (`Ctrl+Shift+X`).
+2. Search for **C# Dev Tools**.
+3. Click **Install**.
 
-1. Open VS Code
-2. Click on the Extensions view icon in the Activity Bar (or press `Ctrl+Shift+X`)
-3. Search for **C# Dev Tools**
-4. Click the **Install** button
+Need to install in an air-gapped environment? See [Offline Installation](/vsc-csharp-dev-tools/advanced/offline-installation/).
 
-Or install directly: [marketplace.visualstudio.com → C# Dev Tools](https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools)
+## Verify your setup
 
-### From Open VSX Registry (VS Codium / Cursor / Gitpod)
+Open any folder containing a `.sln` or `.slnx` solution and click the **C#** icon in the Activity Bar. You should see **Solution Explorer** load your projects alongside the **Tools** pane and clean IntelliSense in `.cs` files.
 
-If you are using a VS Code-compatible editor that does not have access to the VS Code Marketplace, install from Open VSX:
+![C# Dev Tools loaded on the Restaurants solution with Solution Explorer, Tools, and C# IntelliSense active](./img/getting-started-workspace.png)
 
-1. Open the Extensions view (`Ctrl+Shift+X`)
-2. Search for **C# Dev Tools**
-3. Click **Install**
-
-Or install directly: [open-vsx.org → C# Dev Tools](https://open-vsx.org/extension/JakubKozera/csharp-dev-tools)
-
-
-## Verifying Installation
-
-To verify that C# Dev Tools is installed correctly:
-
-1. Open a folder containing a .NET solution (`.sln` file)
-2. Look for the Solution Explorer icon in the Activity Bar (typically a C# icon)
-3. Click the icon to open the Solution Explorer view
-4. Your solution structure should be visible in the panel
-
-## Troubleshooting
-
-If you encounter issues:
-
-- If C# language features or debugging behave unexpectedly, disable or uninstall other extensions that provide C# language-server or debugging functionality, especially Microsoft's **C#** and **C# Dev Kit**
-- Check that your workspace contains a valid `.sln` file
-- Try reloading the window (`Ctrl+Shift+P` and type "Reload Window")
-- Look for any error messages in the Output panel (`Ctrl+Shift+U` and select "C# Dev Tools" from the dropdown)
-
-If problems persist, see the [Support](/vsc-csharp-dev-tools/advanced/support/) section for additional help.
+If something looks off, reload VS Code (`Ctrl+Shift+P` → **Developer: Reload Window**) and check **Output (`Ctrl+Shift+U`) → C# Dev Tools**, or visit [Support](/vsc-csharp-dev-tools/advanced/support/).

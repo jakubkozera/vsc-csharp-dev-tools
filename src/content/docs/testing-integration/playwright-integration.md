@@ -1,91 +1,30 @@
 ---
 title: Playwright Integration
+description: discover, run, and debug .net playwright end-to-end browser tests directly from vs code test explorer.
 sidebar:
   order: 4
 ---
 
-End-to-end browser testing with Playwright for .NET.
+End-to-end browser tests shouldn't require a separate CLI workflow from your unit tests. C# Dev Tools discovers **Playwright for .NET** test projects automatically and lists them right alongside your xUnit, NUnit, and MSTest suites in **Test Explorer**.
 
-## Overview
+## Running and debugging browser tests
 
-C# Dev Tools supports Playwright test projects for browser automation testing.
-
-## Test Discovery
-
-Playwright tests are discovered automatically:
-
-- Test Explorer recognizes Playwright test projects
-- Tests appear alongside unit tests
-- Organized by test class and method
-
-## Running Playwright Tests
-
-Run browser tests like any other test:
-
-1. Click "Run Test" in Test Explorer
-2. Or right-click test project: "Run Tests"
-3. Browser launches and executes tests
-4. Results appear in Test Explorer
-
-## Debugging Playwright Tests
-
-Debug browser interactions:
-
-1. Set breakpoints in test code
-2. Click "Debug Test" in Test Explorer
-3. Debugger stops at breakpoints
-4. Inspect browser state and variables
-
-## Creating Playwright Tests
-
-Create test files with templates:
-
-1. Use Quick Add: `MyPlaywrightTest.cs`
-2. Or right-click: Add > New File
-3. Template includes Playwright setup
-
-## Common Scenarios
-
-### Page Navigation
+1. Open the **Testing** view in the Activity Bar — your Playwright test classes and methods appear automatically.
+2. Click **Run Test** to launch the configured browser (Chromium, Firefox, or WebKit) and execute the test.
+3. Click **Debug Test** with breakpoints set in your C# test code to pause mid-interaction and inspect DOM locators, page state, and variables.
 
 ```csharp
-await page.GotoAsync("https://example.com");
-```
-
-### Element Interaction
-
-```csharp
-await page.ClickAsync("#submit-button");
+await page.GotoAsync("https://localhost:5001");
 await page.FillAsync("#username", "testuser");
-```
-
-### Assertions
-
-```csharp
+await page.ClickAsync("#submit-button");
 await Expect(page.Locator("h1")).ToHaveTextAsync("Welcome");
 ```
 
-## Best Practices
+## Creating Playwright test files
 
-- Use Page Object Model pattern
-- Keep tests independent
-- Use proper wait strategies
-- Clean up browser state between tests
-- Configure timeouts appropriately
+Use **Quick Add** (`Shift+F2`) or right-click a folder in Solution Explorer → **Add → New File** to add new C# test files to your Playwright project, keeping Page Object Models and test fixtures neatly organized in the tree.
 
-## Configuration
+## Related pages
 
-Configure Playwright in test project:
-
-- Browser types (Chromium, Firefox, WebKit)
-- Headless vs headed mode
-- Screenshots on failure
-- Video recording
-- Timeout settings
-
-## Integration Benefits
-
-- Unified test management
-- Combined unit and E2E test results
-- Consistent debugging experience
-- Single test runner for all tests
+- [Running and Debugging Tests](./running-debugging-tests/)
+- [File Templates & Quick File Creation](../file-templates/)

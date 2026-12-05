@@ -1,142 +1,29 @@
 ---
 title: Testing Integration
+description: discover, run, debug, measure coverage, and generate .net unit, bdd, and playwright tests inside vs code.
 sidebar:
   order: 1
 ---
 
-Comprehensive testing support for .NET projects with test discovery, execution, debugging, and AI-powered test generation.
+Running `dotnet test` in a terminal works until you want to debug one `[Theory]` case, inspect a stack trace next to the failing line, or see which branches lack coverage. C# Dev Tools integrates directly with VS Code's native **Test Explorer** so xUnit, NUnit, MSTest, SpecFlow, and Playwright tests feel first-class.
 
-![Test Explorer](../../../assets/img/test-explorer.png)
+![Testing Explorer showing discovered xUnit projects, gutter play icons, Run/Debug CodeLens, and the Test Coverage pane](./img/testing-explorer-overview.png)
 
-## Overview
+## What is included
 
-C# Dev Tools provides complete testing integration:
+- **[Running and Debugging Tests](./running-debugging-tests/)** — Run or debug individual `[Fact]`/`[Theory]` methods, entire classes, or whole test projects from Test Explorer, CodeLens, or the gutter.
+- **[Code Coverage Dashboard](./code-coverage/)** — Run tests with coverage and explore interactive line/branch gauges, package charts, and CRAP risk hotspots.
+- **[Test Generation](./test-generation/)** — Generate unit tests for C# methods with GitHub Copilot using your preferred framework and assertion library.
+- **[SpecFlow Support](./specflow-support/)** — Gherkin `.feature` syntax highlighting plus discovery and debugging for BDD scenarios.
+- **[Playwright Integration](./playwright-integration/)** — Discover, run, and debug `.NET` Playwright browser tests alongside your unit tests.
 
-- **Test Discovery** - xUnit, NUnit, MSTest, SpecFlow support
-- **Running Tests** - All tests, specific projects, individual tests
-- **Debugging Tests** - Full debugging support with breakpoints
-- **Test Filtering** - Group and filter tests efficiently
-- **[Code Coverage](./code-coverage/)** - Interactive coverage dashboard with risk analysis
-- **[Test Generation](./test-generation/)** - AI-powered test creation with GitHub Copilot
-- **[SpecFlow Support](./specflow-support/)** - BDD testing integration
-- **[Playwright Integration](./playwright-integration/)** - End-to-end browser testing
+## Quick workflow
 
-## Test Discovery
+1. Open the **Testing** view (beaker icon in the Activity Bar) — test projects across your solution are discovered automatically.
+2. Click the play icon next to any project, class, or test method — or click **Run | Debug** in the CodeLens right above a test in the editor.
+3. Click any failing test to jump straight to the assertion and inspect expected vs. actual output inline.
 
-Tests are automatically discovered from:
+## Related pages
 
-- **MSTest** - Microsoft's testing framework
-- **xUnit** - Modern extensible framework
-- **NUnit** - Feature-rich testing framework
-- **SpecFlow** - BDD/Gherkin tests
-
-Tests are organized hierarchically by:
-
-- Project
-- Namespace
-- Test class
-- Test method
-
-## Running Tests
-
-### Running All Tests
-
-Click the "Run All Tests" button in the Test Explorer title bar, or use `Ctrl+R, T`.
-
-### Running Specific Test Projects
-
-Right-click on a test project in Solution Explorer and select "Run Tests".
-
-### Running Individual Tests
-
-1. Hover over a test in Test Explorer
-2. Click the "Run Test" icon (play button)
-
-### Running Test Groups
-
-1. Hover over a namespace or class
-2. Click the "Run Tests" icon
-3. All tests in that group execute
-
-## Debugging Tests
-
-To debug a test:
-
-1. Set breakpoints in your test code
-2. Hover over a test in Test Explorer
-3. Click the "Debug Test" icon (bug icon)
-4. The debugger stops at your breakpoints
-
-## Test Results
-
-After running tests:
-
-- ✓ Green check: Passed
-- ✗ Red X: Failed
-- ⚠ Yellow triangle: Skipped
-
-Click on a failed test to see:
-
-- Error message
-- Stack trace
-- Expected vs actual values
-- Source line
-
-## Test Filtering and Grouping
-
-Filter tests by:
-
-- Name (using search box)
-- Status (passed/failed/skipped)
-- Project
-- Class
-
-Group tests by:
-
-- Project
-- Namespace
-- Class
-- Status
-
-## Test Output
-
-View detailed test output:
-
-1. Run tests
-2. Open Output panel (`Ctrl+Shift+U`)
-3. Select ".NET Test Log" from dropdown
-4. View execution logs
-
-## Accessing Test Explorer
-
-1. Click the Test Explorer icon (beaker) in Activity Bar
-2. Or use Command Palette: "Test: Focus on Test Explorer View"
-3. Or right-click a test project: "Run Tests"
-
-## Test Navigation
-
-Navigate to test source:
-
-1. Click any test in Test Explorer
-2. The source file opens at the test method
-3. For failed tests, click stack trace lines to navigate
-
-## Test Settings
-
-Configure test behavior:
-
-1. Open VS Code settings (`Ctrl+,`)
-2. Search for "testing"
-3. Adjust:
-   - Auto-run on save
-   - Test Explorer view
-   - Discovery behavior
-
-## Integration with Solution Explorer
-
-Tests integrate seamlessly:
-
-- Right-click test projects to run tests
-- View test project dependencies
-- Manage test NuGet packages
-- Set test project configurations
+- [Running and Debugging](../solution-explorer/running-debugging/)
+- [CodeLens](../code-navigation/code-lens/)

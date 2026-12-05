@@ -1,288 +1,51 @@
 ---
 title: Text Tools
+description: format json, sql, and xml, decode jwts and base64, test regular expressions, diff text, and generate hashes or uuids right inside vs code.
 sidebar:
   order: 4
 ---
 
-Comprehensive text manipulation utilities including encoders, decoders, and analysis tools.
+Whenever you need to inspect a JWT from a failing API call, format a single-line JSON log entry, test a regular expression, or compare two config snippets, you don't need to paste production data into a random browser tool. Everything runs locally inside VS Code under **C# Dev Tools → Tools**.
 
-## Overview
+![The built-in JSON Formatter webview with indentation, alphabetical property sorting, and side-by-side input/output](./img/tools-text-formatter.png)
 
-C# Dev Tools includes various text manipulation tools for common development tasks.
+## Formatters
 
-## Encoders/Decoders
+Expand **Tools → Formatter** to open dedicated side-by-side formatters:
 
-### Base64 Tool
+- **JSON** — Pretty-print or minify JSON, configure indentation (for example, 2 spaces, 4 spaces, or tabs), optionally sort properties alphabetically, and validate syntax. Need C# classes from a JSON payload? See [JSON to C# Conversion](../file-templates/json-to-csharp/).
+- **SQL** — Clean up and indent raw SQL queries for readability.
+- **XML** — Pretty-print, minify, and validate XML payloads and `.csproj` snippets.
 
-Encode and decode Base64 strings:
+## Text utilities
 
-**Features:**
-- Encode text to Base64
-- Decode Base64 to text
-- Handle binary data
-- Copy results easily
+Expand **Tools → Text** for everyday string inspection and transformation:
 
-**Usage:**
-1. Open "Base64 Tool" from Tools
-2. Paste text or Base64
-3. Click Encode or Decode
-4. Copy result
+- **Regex Tester** — Test patterns against sample text with live match highlighting and capture group inspection.
+- **Text Comparer** — Paste two blocks of text side by side to spot exact line and character differences.
+- **Text Analyzer & Utilities** — Convert casing (`camelCase`, `PascalCase`, `snake_case`, `kebab-case`, upper/lower), count characters/words, sort, and deduplicate lines.
+- **String Escaper** — Escape or unescape strings for C#, JSON, and XML literals.
 
-### URL Encoder
+## Encoders & Decoders
 
-Encode and decode URLs:
+Expand **Tools → Encoders / Decoders**:
 
-**Features:**
-- Encode special characters
-- Decode percent-encoded URLs
-- Component encoding
-- Full URL encoding
+- **JWT** — Paste a JSON Web Token to inspect its decoded header, payload claims, expiration timestamps, and signature details locally.
+- **Base64** — Encode and decode Base64 strings cleanly.
+- **URL** — Percent-encode or decode full URLs and query components.
+- **HTML** — Encode and decode HTML entities (`&`, `<`, `>`, `"`, `'`).
 
-### HTML Encoder
+## Generators
 
-Encode and decode HTML entities:
+Expand **Tools → Generators**:
 
-**Features:**
-- Encode special characters (`&`, `<`, `>`, `"`, `'`)
-- Decode HTML entities
-- Named and numeric entities
-- Preserve formatting
+- **UUID Generator** — Generate fresh UUIDs/GUIDs on demand.
+- **CRON Generator** — Build and verify CRON schedules visually.
+- **Hash Generator** — Compute MD5, SHA-1, SHA-256, and SHA-512 hashes from input text.
+- **Lorem Ipsum** — Generate placeholder copy for mockups and test fixtures.
 
-## JSON Tools
+## Related pages
 
-### JSON Formatter
-
-Format and validate JSON:
-
-**Features:**
-- Pretty print JSON
-- Minify JSON
-- Validate syntax
-- Error highlighting
-
-**Usage:**
-1. Open "JSON Tool"
-2. Paste JSON
-3. Click Format or Minify
-4. Copy formatted result
-
-### JSON to C# Converter
-
-Convert JSON to C# classes:
-
-(See [File Templates - JSON to C#](../file-templates/json-to-csharp/) for details)
-
-## JWT Decoder
-
-Decode and inspect JWT tokens:
-
-**Features:**
-- Decode header
-- Decode payload
-- View claims
-- Check expiration
-- Validate signature (if key provided)
-
-**Usage:**
-1. Open "JWT Tool"
-2. Paste JWT token
-3. View decoded sections
-4. Inspect claims
-
-## Text Analysis
-
-### Regex Tester
-
-Test and debug regular expressions:
-
-**Features:**
-- Live pattern matching
-- Match highlighting
-- Capture groups
-- Multiple matches
-- Pattern library
-
-**Usage:**
-1. Open "Regex Tester"
-2. Enter pattern
-3. Enter test text
-4. View matches
-5. Test and refine
-
-### Text Comparer
-
-Compare two text blocks:
-
-**Features:**
-- Side-by-side comparison
-- Highlight differences
-- Line-by-line diff
-- Unified diff view
-- Export diff
-
-**Usage:**
-1. Open "Text Comparer"
-2. Paste original text
-3. Paste modified text
-4. View differences
-
-## String Utilities
-
-### Case Converter
-
-Convert between text cases:
-
-- **camelCase**
-- **PascalCase**
-- **snake_case**
-- **kebab-case**
-- **UPPER CASE**
-- **lower case**
-
-### Hash Generator
-
-Generate hashes from text:
-
-**Supported algorithms:**
-- MD5
-- SHA-1
-- SHA-256
-- SHA-512
-
-**Usage:**
-1. Open "Hash Generator"
-2. Enter text
-3. Select algorithm
-4. Copy hash
-
-## Advanced Tools
-
-### Markdown Preview
-
-Preview markdown formatting:
-
-- Live preview
-- GitHub-flavored markdown
-- Syntax highlighting
-- Export to HTML
-
-### XML Formatter
-
-Format and validate XML:
-
-- Pretty print
-- Minify
-- Validate syntax
-- XPath testing
-
-## Accessing Tools
-
-All text tools available in:
-
-1. Solution Explorer → Tools
-2. Command Palette → "Text Tools"
-3. Right-click editor → "Text Tools"
-
-## Common Features
-
-### Copy to Clipboard
-
-All tools support:
-
-- One-click copy
-- Keyboard shortcuts
-- Batch operations
-- Format preservation
-
-### History
-
-Tools maintain history:
-
-- Recent inputs
-- Frequently used
-- Quick recall
-- Clear history
-
-## Use Cases
-
-### API Development
-
-- Encode/decode API payloads
-- Test JWT tokens
-- Format JSON responses
-- Generate request hashes
-
-### Data Processing
-
-- Convert text formats
-- Parse encoded data
-- Compare outputs
-- Validate structures
-
-### Security
-
-- Decode tokens
-- Verify hashes
-- Check encodings
-- Analyze payloads
-
-### Debugging
-
-- Format JSON logs
-- Decode error messages
-- Compare expected/actual
-- Parse encoded data
-
-## Best Practices
-
-- Validate before encoding
-- Test regex patterns thoroughly
-- Use appropriate hash algorithms
-- Keep JWT tokens secure
-- Verify decoded data
-- Compare formatted output
-
-## Tips
-
-### Productivity
-
-- Use keyboard shortcuts
-- Save common patterns
-- Bookmark frequently used tools
-- Chain tool operations
-
-### Accuracy
-
-- Double-check encodings
-- Validate JSON before formatting
-- Test regex with edge cases
-- Verify hash algorithms
-
-## Troubleshooting
-
-### Tool Not Working
-
-If tool doesn't work:
-
-1. Check input format
-2. Verify data validity
-3. Try different encoding
-4. Check for special characters
-
-### Invalid Output
-
-If output is wrong:
-
-1. Verify input is correct
-2. Check encoding/decoding direction
-3. Look for escaped characters
-4. Try alternative method
-
-### Performance Issues
-
-If tool is slow:
-
-1. Reduce input size
-2. Simplify regex patterns
-3. Clear history
-4. Restart tool
+- [Tools Overview](./index/)
+- [User Interface Tools](./ui-tools/)
+- [JSON to C# Conversion](../file-templates/json-to-csharp/)

@@ -1,73 +1,57 @@
 ---
 title: Keyboard Shortcuts
+description: essential keyboard shortcuts for navigating solutions, creating files, debugging, managing bookmarks, and running tests in c# dev tools.
 sidebar:
   order: 3
 ---
 
-Master C# Dev Tools with these keyboard shortcuts.
+Once you memorize half a dozen shortcuts — especially `Alt+P` for symbol search, `Shift+F2` for Quick Add, and `Shift+Alt+L` to locate the active file — you can move around a `.NET` solution almost entirely from the keyboard.
 
-## General Shortcuts
+## Navigation & General
 
-| Shortcut | Description |
-|----------|-------------|
-| `Alt+W` | Open Extension Walkthroughs |
-| `Alt+P` | Open Advanced Search dialog |
-| `Shift+Alt+L` | Reveal current file in Solution Explorer |
+| Shortcut | Action |
+| --- | --- |
+| `Alt+P` | Open **Advanced Search** (types, methods, constants, enums) |
+| `Shift+Alt+L` | Reveal the active file in **Solution Explorer** |
+| `Alt+W` | Open **Extension Walkthroughs** |
 
-## Solution Explorer Shortcuts
+## Solution Explorer (when focused)
 
-These shortcuts are active when the Solution Explorer is focused:
-
-| Shortcut | Description |
-|----------|-------------|
-| `Shift+F2` | Quick Add (add new file/item) |
+| Shortcut | Action |
+| --- | --- |
+| `Shift+F2` | **Quick Add** new file, folder, or template |
 | `F2` | Rename selected item |
 | `Delete` | Delete selected item |
-| `Ctrl+C` | Copy selected item |
-| `Ctrl+X` | Cut selected item |
-| `Ctrl+V` | Paste item |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / cut / paste selected item |
 
-## Debugging Shortcuts
+## Running & Debugging
 
-| Shortcut | Description |
-|----------|-------------|
-| `F5` | Debug Startup Project |
-| `Ctrl+F5` | Run Startup Project without debugging |
-| `Shift+Ctrl+F5` | Select Startup Project |
+| Shortcut | Action |
+| --- | --- |
+| `F5` | Debug startup project (or active Launch Configuration) |
+| `Ctrl+F5` | Run without debugging |
+| `Shift+Ctrl+F5` | Select startup project |
+| `Ctrl+Shift+B` | Build current project |
 
-## Bookmark Shortcuts
+## Bookmarks
 
-| Shortcut | Description |
-|----------|-------------|
+| Shortcut | Action |
+| --- | --- |
 | `Alt+Shift+Down` | Toggle bookmark at current line |
-| `Alt+Shift+Right` | Go to next bookmark (globally) |
-| `Alt+Shift+Left` | Go to previous bookmark (globally) |
-| `Alt+Shift+Up` | Show bookmark and breakpoint quick-pick |
+| `Alt+Shift+Right` | Jump to next bookmark globally |
+| `Alt+Shift+Left` | Jump to previous bookmark globally |
+| `Alt+Shift+Up` | Open unified bookmarks & breakpoints quick-pick |
 
-## Editor Shortcuts
+## Editor & Testing
 
-| Shortcut | Command | Description |
-|----------|---------|-------------|
-| `Ctrl+.` | Quick Actions | Access refactoring options |
-| `F12` | Go to Definition | Navigate to symbol definition |
-| `Alt+F12` | Peek Definition | View definition inline |
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+.` | Quick Actions & refactorings |
+| `F12` / `Alt+F12` | Go to Definition / Peek Definition |
+| `Ctrl+R, T` | Run all tests |
+| `Ctrl+R, Ctrl+T` | Run failed tests |
+| `Ctrl+R, C` | Run tests in current context |
 
-## Test Explorer Shortcuts
+## Customizing any shortcut
 
-These shortcuts are available when working with the Test Explorer:
-
-| Shortcut | Description |
-|----------|-------------|
-| `Ctrl+R, T` | Run All Tests |
-| `Ctrl+R, Ctrl+T` | Run Failed Tests |
-| `Ctrl+R, C` | Run Tests in Current Context |
-
-## Customizing Shortcuts
-
-You can customize these shortcuts:
-
-1. Open VS Code settings (`Ctrl+,`)
-2. Search for "keyboard shortcuts"
-3. Click on "Keyboard Shortcuts" or press `Ctrl+K Ctrl+S`
-4. Search for "csharp-dev-tools" to see all available commands
-5. Click on any command to change its shortcut
+Press `Ctrl+K Ctrl+S` to open **Keyboard Shortcuts** and filter by `csharp-dev-tools` to rebind any command to your preferred key combination.

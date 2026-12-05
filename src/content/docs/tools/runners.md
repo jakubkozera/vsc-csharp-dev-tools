@@ -1,5 +1,6 @@
 ---
 title: Runners
+description: run or debug individual di-injected c# service methods in isolation without starting your entire application.
 sidebar:
   order: 6
 ---

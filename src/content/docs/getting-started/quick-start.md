@@ -1,71 +1,35 @@
 ---
 title: Quick Start
+description: open your first .net solution, create projects and files, and build, run, or debug in minutes with c# dev tools.
 sidebar:
   order: 2
 ---
 
-Get started using C# Dev Tools with these simple steps.
+Once C# Dev Tools is installed, you can go from an open folder to a running, debuggable `.NET` solution in a couple of minutes.
 
-## Opening a Project
+![A loaded .NET solution in VS Code with C# Dev Tools Solution Explorer, inlay hints, and status bar run/debug controls](./img/getting-started-workspace.png)
 
-1. Open VS Code
-2. Select **File > Open Folder** and navigate to a folder containing your .NET solution
-3. Once opened, the Solution Explorer should automatically appear in the Activity Bar on the left
-4. If the Solution Explorer doesn't appear, click the C# icon in the Activity Bar
+## 1. Open a solution (or create a new one)
 
-## Interactive Walkthroughs
+- **Existing repository** — Choose **File → Open Folder** and open a folder containing a `.sln` or `.slnx` file. Solution Explorer discovers and loads it automatically in the **C# Dev Tools** sidebar.
+- **Starting from scratch** — Click the **Create New Solution** button in the Solution Explorer title bar and follow the prompts.
+- **Interactive tour** — Press `Alt+W` at any time (or run **C# Dev Tools: Open Extension Walkthroughs**) to walk through key features interactively.
 
-C# Dev Tools includes interactive walkthroughs to help you learn its features:
+## 2. Add projects and C# files
 
-1. Press `Alt+W` to open the walkthroughs
-2. Alternatively, use the Command Palette (`Ctrl+Shift+P`) and type "C# Dev Tools: Open Extension Walkthroughs"
-3. Follow the step-by-step guides to learn about each feature
+- **Add a project** — Right-click the solution root (or a solution folder) and choose **Add → New Project** or **Add → Existing Project**.
+- **Add a C# file** — Select a project or folder in Solution Explorer and press `Shift+F2` for **Quick Add**, or right-click → **Add** to pick a built-in or custom template with automatic namespace detection.
 
-## Your First .NET Solution
+## 3. Build, run, and debug
 
-If you're starting from scratch:
+1. Right-click an executable project (such as `Restaurants.API`) and select **Set as Startup Project**.
+2. Press `F5` to launch with the debugger attached, `Ctrl+F5` to run without debugging, or `Ctrl+Shift+B` to build.
+3. Click the **Testing** (beaker) icon in the Activity Bar to run or debug your unit tests.
 
-1. Open the Solution Explorer
-2. Click the "Create New Solution" button in the Solution Explorer title bar
-3. Follow the prompts to create a new solution and project
-4. Your new solution will appear in the Solution Explorer
+## Where to explore next
 
-## Adding Projects and Files
-
-To add a new project to your solution:
-
-1. Right-click on the solution in the Solution Explorer
-2. Select **Add > New Project**
-3. Choose the project template and configure the options
-4. Click **Create**
-
-To add a new file:
-
-1. Right-click on a project or folder in the Solution Explorer
-2. Navigate to **Add** and select the appropriate file type
-3. Enter a name for the file
-4. The new file will be created and opened in the editor
-
-## Building and Running
-
-To build your solution:
-
-1. Right-click on the solution or project in the Solution Explorer
-2. Select **Build**
-
-To run your application:
-
-1. Set a startup project by right-clicking on an executable project and selecting **Set as Startup Project**
-2. Press `F5` to debug or `Ctrl+F5` to run without debugging
-3. Alternatively, use the run/debug buttons in the editor title bar
-
-## Next Steps
-
-Now that you're familiar with the basics, explore these features:
-
-- [Solution Explorer](/vsc-csharp-dev-tools/solution-explorer/): Learn how to navigate and manage your .NET solutions
-- [Test Explorer](/vsc-csharp-dev-tools/testing-integration/): Discover, run, and debug your tests
-- [Test Generation](/vsc-csharp-dev-tools/testing-integration/test-generation/): Generate AI-powered unit tests with GitHub Copilot
-- [Advanced Search](/vsc-csharp-dev-tools/solution-explorer/advanced-search/): Quickly find types and symbols in your codebase
-- [NuGet Management](/vsc-csharp-dev-tools/nuget-management/): Manage your project's packages
-- [AI Agents and MCP](/vsc-csharp-dev-tools/ai-agents/): Connect Claude Code, Codex, Cursor and other agents to the extension's build, test, code-analysis and debugging tools
+- [Solution Explorer](/vsc-csharp-dev-tools/solution-explorer/) — Multi-root workspaces, launch configurations, and `Alt+P` Advanced Search.
+- [NuGet Package Management](/vsc-csharp-dev-tools/nuget-management/) — Search, update, and audit NuGet dependencies visually.
+- [File Templates & Quick File Creation](/vsc-csharp-dev-tools/file-templates/) — `Shift+F2` Quick Add, JSON-to-C#, and custom templates.
+- [Testing Integration](/vsc-csharp-dev-tools/testing-integration/) — Test Explorer, Code Coverage Dashboard, and AI Test Generation.
+- [AI Agents and MCP](/vsc-csharp-dev-tools/ai-agents/) — Wire Claude Code, Codex, Cursor, or Copilot to C# Dev Tools' build, test, diagnostics, and debugging tools.

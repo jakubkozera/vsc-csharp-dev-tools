@@ -1,5 +1,6 @@
 ---
 title: Secret Scanning
+description: detect accidentally committed api keys, connection strings, tokens, and credentials in your workspace or git history using trufflehog.
 sidebar:
   order: 5
 ---
@@ -125,4 +126,3 @@ var secret = await client.GetSecretAsync("database-connection");
 - [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/)
 
 Regular secret scanning is an easy way to reduce the risk of accidental data leaks — the tool raises flags, and your team decides how to act on them.
-

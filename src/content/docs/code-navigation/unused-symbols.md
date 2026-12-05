@@ -1,149 +1,39 @@
 ---
 title: Unused Symbol Detection
+description: automatically dim unused private methods, properties, fields, and events in c# so dead code is easy to spot and clean up.
 sidebar:
   order: 3
 ---
 
-Identify and eliminate dead code with unused symbol highlighting.
+Dead private helpers, leftover fields from a refactor, and unused events quietly accumulate in long-lived `.NET` solutions. **Unused Symbol Detection** fades unreferenced private symbols directly in the editor so you notice them while you are already working in the file.
 
-## Overview
+## What gets highlighted
 
-Unused symbol detection automatically highlights code that isn't being used anywhere in your project.
+Unused symbols render at reduced opacity for:
 
-## What Gets Detected
+- **Private methods** with zero call sites
+- **Unused properties and fields**
+- **Unused events** that are never subscribed to or raised
 
-### Private Methods
-
-Private methods with no references:
-
-```csharp
-private void UnusedMethod() // Appears grayed out
-{
-    // This method is never called
-}
-```
-
-### Properties
-
-Public and private properties not accessed:
-
-```csharp
-private string UnusedProperty { get; set; } // Grayed out
-```
-
-### Fields
-
-Fields that are declared but never used:
-
-```csharp
-private int _unusedField; // Grayed out
-```
-
-### Events
-
-Events that are never subscribed to or raised:
-
-```csharp
-private event EventHandler UnusedEvent; // Grayed out
-```
-
-## Visual Indication
-
-Unused symbols appear with reduced opacity (grayed out), making them easy to spot.
+To avoid noisy false positives, **public methods**, **interface implementations**, and **`virtual` / `override` members** are excluded automatically — they may be invoked from other assemblies, controllers, or via reflection.
 
 ## Configuration
 
-### Enable/Disable
+Toggle or adjust the fade level in **C# Dev Tools Settings → Editor** or VS Code Settings (`Ctrl+,`):
 
-1. Open Settings (`Ctrl+,`)
-2. Search for `csharp-dev-tools.editor.highlightUnusedSymbols`
-3. Toggle on/off
+| Setting | What it controls |
+| --- | --- |
+| `csharp-dev-tools.editor.highlightUnusedSymbols` | Turns unused symbol dimming on or off (also available via **Toggle Unused Symbol Highlighting** in the Command Palette). |
+| `csharp-dev-tools.editor.unusedSymbolOpacity` | Controls how faint unused symbols appear (`0.1` very faint to `1.0` normal). |
 
-Or use Command Palette: "Toggle Unused Symbol Highlighting"
+![C# Dev Tools Editor settings panel](./img/code-navigation-settings.png)
 
-### Adjust Opacity
+## Tips
 
-Control how grayed out unused symbols appear:
+- Always double-check dimmed symbols before deleting if your codebase relies heavily on reflection, Razor/Blazor bindings, or XAML markup.
+- If nothing is dimming, ensure the C# language server has loaded your project and that the file belongs to a loaded `.csproj`.
 
-1. Search for `csharp-dev-tools.editor.unusedSymbolOpacity`
-2. Set value between 0.1 (very faint) and 1.0 (normal)
+## Related pages
 
-## Detection Method
-
-The extension uses:
-
-1. **Primary**: C# Language Server diagnostics (IDE0051, etc.)
-2. **Fallback**: Reference counting for larger files
-3. **Scope**: File-level detection for performance
-
-## Exclusions
-
-### Public Methods
-
-Public methods are excluded from detection as they might be:
-
-- API endpoints
-- Library methods
-- Called from external projects
-- Used via reflection
-
-### Interface Implementations
-
-Methods implementing interfaces are excluded even if not directly called.
-
-### Virtual/Override Methods
-
-Virtual and override methods are excluded as they may be called via polymorphism.
-
-## Use Cases
-
-### Code Cleanup
-
-- Identify methods to remove
-- Find unused properties
-- Eliminate dead code
-- Reduce technical debt
-
-### Refactoring
-
-- Safely remove unused code
-- Simplify classes
-- Improve maintainability
-
-### Code Review
-
-- Spot accidentally unused code
-- Find leftover experimental code
-- Identify incomplete refactorings
-
-## Best Practices
-
-- Review grayed out code before deleting
-- Check if code is intentionally unused (future use)
-- Consider making unused public methods private
-- Remove truly dead code to reduce complexity
-
-## Troubleshooting
-
-### False Positives
-
-If actively used code appears unused:
-
-- May be called via reflection
-- Used in other projects/assemblies
-- Called from markup (Blazor, XAML)
-- Toggle off the feature for those files
-
-### Not Detecting Unused Code
-
-- Ensure C# Language Server is running
-- Check file is part of project
-- Verify diagnostic level includes information
-- Rebuild project if needed
-
-## Performance
-
-- Lightweight detection
-- Incremental updates
-- Optimized for large files
-- Minimal performance impact
+- [Code Navigation & IntelliSense](./index/)
+- [Code Lens](./code-lens/)

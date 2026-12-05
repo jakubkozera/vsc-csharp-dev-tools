@@ -1,6 +1,6 @@
 ---
 title: Security and Approvals
-description: Control MCP connections, sensitive operations and the optional HTTP endpoint.
+description: control mcp connections, sensitive operations, and the optional http endpoint.
 sidebar:
   order: 3
 ---

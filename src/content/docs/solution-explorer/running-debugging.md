@@ -1,270 +1,64 @@
 ---
 title: Running and Debugging
+description: build, run, and debug single or multiple .net projects directly from solution explorer and launch configurations.
 sidebar:
   order: 6
 ---
 
-Build, run, and debug your .NET applications directly from the Solution Explorer.
+You shouldn't have to hand-craft `tasks.json` and `launch.json` files just to hit a breakpoint in an ASP.NET Core API. C# Dev Tools wires up building, running, debugging, and multi-project startup directly from **Solution Explorer** and the status bar.
 
-## Overview
+![Project context menu in Solution Explorer showing Build, Clean, Rebuild, Restore, and project actions](./img/solution-explorer-run-debug.png)
 
-C# Dev Tools integrates with VS Code's debugging and task system to provide a seamless development experience for .NET applications.
+## Building projects and solutions
 
-## Building Projects
+Right-click any solution or project in Solution Explorer to run:
 
-### Build Commands
+- **Build** — Compiles the selected target and its dependencies (`Ctrl+Shift+B` for the current project).
+- **Rebuild** — Cleans outputs first, then performs a full build.
+- **Clean** — Deletes `bin/` and `obj/` build artifacts.
+- **Restore NuGet packages** — Restores package dependencies before building.
 
-Right-click on a project or solution and select:
+Compiler errors and warnings flow straight into VS Code's **Problems** panel, while full MSBuild logs appear in the integrated terminal. To switch between **Debug** and **Release** configurations, click the configuration indicator (`Debug`) in the status bar or run **C# Solution Explorer: Select Build Configuration** from the Command Palette.
 
-- **Build**: Compile the project and its dependencies
-- **Rebuild**: Clean and then build the project
-- **Clean**: Remove all build artifacts (bin/ and obj/)
+## Choosing a startup project
 
-### Build Output
+Every executable project (Web API, Blazor app, Console app, Worker service) can be set as your startup project:
 
-Build output appears in:
+1. Right-click the project in Solution Explorer and select **Set as Startup Project**.
+2. The active startup project is highlighted in green with an `s` indicator in Solution Explorer and shown in the status bar alongside the active launch profile (for example, `https`), **Debug** (bug icon), and **Run** (play icon).
+3. Press `F5` to launch with the debugger attached, `Ctrl+F5` to run without debugging, or `Shift+F5` to stop.
 
-1. The **Terminal** panel - Shows full build logs
-2. The **Problems** panel - Lists errors and warnings
-3. Status bar - Shows build progress
+## Launching multiple projects at once
 
-### Keyboard Shortcuts
+When your app needs an API and a frontend (or several microservices) running together, use **Launch Configurations** in **C# Dev Tools Settings → Debug** (or right-click the solution root and choose **Configure multiple projects**).
 
-- `Ctrl+Shift+B` - Build the current project
-- Configure additional shortcuts in keyboard settings
+![C# Dev Tools Debug settings view for configuring launch behavior and multi-project startup](./img/solution-explorer-debug-settings.png)
 
-## Setting a Startup Project
+Each named launch configuration lets you:
 
-The startup project is the project that runs when you press F5:
+- Add one or more executable projects from your workspace.
+- Pick **Run** or **Debug** independently for each project.
+- Save relative project paths into workspace settings so the configuration stays portable across your team.
 
-### Set Startup Project
+Once selected as the active startup configuration, Solution Explorer marks every project included in it, and hitting the launch button starts the whole stack together.
 
-1. Right-click on an executable project (console app, web app, etc.)
-2. Select **Set as Startup Project**
-3. The project name will appear in bold in the Solution Explorer
+## Debugging day to day
 
-### Multiple Startup Projects
+Once paused at a breakpoint, you get the full VS Code debugger plus C#-specific conveniences:
 
-To run multiple projects simultaneously:
-
-1. Open the C# Dev Tools settings and go to the **Debug** section
-2. Use **Launch Configurations** to create a named configuration
-3. Add the executable projects that should start together
-4. Choose **Run** or **Debug** separately for each project
-5. Select the configuration in the **Run C# Projects** view or the startup project picker
-
-Launch configurations are stored in the workspace settings with project paths relative to the workspace, so they remain portable when the workspace is moved or shared.
-
-
-### Launch Configuration Manager
-
-The Launch Configuration Manager lets you define reusable, named startup configurations for multi-project workflows.
-
-Each configuration contains:
-
-- A name used in the **Run C# Projects** view and startup project picker
-- One or more executable projects
-- An individual **Run** or **Debug** mode for every project
-
-To use a configuration:
-
-1. Open the C# Dev Tools settings
-2. Select the **Debug** section
-3. Create or edit a launch configuration
-4. Select it as the startup configuration in **Run C# Projects**
-5. Use the launch action to start all configured projects
-
-When a launch configuration is active, the Solution Explorer marks every project included in it. The status bar and editor actions use the configuration name, and changes to the workspace configuration are reflected automatically.
-
-## Running Applications
-
-### Console Applications
-
-To run a console application:
-
-1. Set it as the startup project
-2. Press `F5` to run with debugging
-3. Or press `Ctrl+F5` to run without debugging
-
-The application will run in the integrated terminal.
-
-### Web Applications
-
-To run a web application (ASP.NET Core):
-
-1. Set it as the startup project
-2. Press `F5` to launch with debugging
-3. The application will start and the browser will open automatically
-
-The browser will navigate to the configured URL (usually https://localhost:5001).
-
-### Stopping Applications
-
-To stop a running application:
-
-- Click the Stop button in the debug toolbar
-- Press `Shift+F5`
-- Close the terminal (for console apps)
-
-## Debugging
-
-### Starting a Debug Session
-
-1. Set breakpoints by clicking in the left margin of the editor
-2. Set the startup project
-3. Press `F5` to start debugging
-
-The debugger will:
-
-- Build the project if needed
-- Launch the application
-- Attach the debugger
-- Stop at your breakpoints
-
-### Debug Features
-
-While debugging, you can:
-
-- **Step Through Code**: F10 (Step Over), F11 (Step Into), Shift+F11 (Step Out)
-- **Inspect Variables**: Hover over variables or use the Variables panel
-- **Watch Expressions**: Add expressions to the Watch panel
-- **Call Stack**: View the call stack in the Call Stack panel
-- **Breakpoints**: Manage breakpoints in the Breakpoints panel
-
-### Inline Debug Values
-
-C# Dev Tools provides inline debug values that show variable values directly in your code:
-
-- Variable values appear at the end of lines during debugging
-- Changed values are highlighted
-- Arrays and objects show their contents inline
-
-Configure this feature in the extension settings.
-
-### Conditional Breakpoints
-
-Set breakpoints that only trigger under specific conditions:
-
-1. Right-click on a breakpoint
-2. Select **Edit Breakpoint**
-3. Choose a condition type:
-   - Expression is true
-   - Hit count
-   - Log message
-
-## Launch Configurations
-
-### Viewing Launch Configuration
-
-The extension automatically generates launch configurations:
-
-1. Open `.vscode/launch.json`
-2. View the generated configurations
-3. Customize as needed
-
-### Program Arguments
-
-To pass command-line arguments:
-
-**Method 1: Edit launch.json**
-
-```json
-{
-  "args": ["arg1", "arg2", "arg3"]
-}
-```
-
-**Method 2: Use Code Lens**
-
-Click the Code Lens above the `Main` method to configure arguments.
-
-### Environment Variables
-
-Set environment variables in launch.json:
-
-```json
-{
-  "env": {
-    "ASPNETCORE_ENVIRONMENT": "Development",
-    "MY_VAR": "value"
-  }
-}
-```
-
-## Running Tests
-
-The Solution Explorer integrates with the Test Explorer:
-
-1. Right-click on a test project
-2. Select **Run Tests**
-3. Tests will execute and results will appear in the Test Explorer
-
-See the [Testing Integration](../testing-integration/) section for more details.
-
-## Build Configurations
-
-### Debug vs Release
-
-Switch between build configurations:
-
-1. Open the command palette (`Ctrl+Shift+P`)
-2. Type "C# Solution Explorer: Select Build Configuration"
-3. Choose Debug or Release
-
-Debug builds:
-- Include debugging symbols
-- Disable optimizations
-- Enable assertions
-
-Release builds:
-- Exclude debugging symbols
-- Enable optimizations
-- Better performance
-
-### Custom Configurations
-
-Create custom build configurations in your project files:
-
-```xml
-<PropertyGroup Condition="'$(Configuration)'=='CustomConfig'">
-  <!-- Custom configuration properties -->
-</PropertyGroup>
-```
+- **Step controls** — `F10` (Step Over), `F11` (Step Into), `Shift+F11` (Step Out), `F5` (Continue).
+- **Conditional breakpoints & logpoints** — Right-click any breakpoint in the gutter and choose **Edit Breakpoint** to stop only on an expression, a hit count, or to log a message without pausing.
+- **Inline debug values** — Variable values render directly at the end of lines while stepping through code, with changed values highlighted.
+- **Custom arguments & environment variables** — Edit `.vscode/launch.json` (or `Properties/launchSettings.json` for ASP.NET Core profiles) to pass `args` or `env` values such as `ASPNETCORE_ENVIRONMENT`.
 
 ## Troubleshooting
 
-### Build Fails
+- **Build fails before launch** — Check the **Problems** panel first, ensure NuGet packages are restored, and verify the project's target framework SDK is installed.
+- **Breakpoints stay hollow / aren't hit** — Confirm you are building in **Debug** configuration (not **Release**), verify you attached to the right process, and check whether **Just My Code** is filtering external code.
+- **Port already in use** — Stop any previous `dotnet` process or switch launch profiles in the status bar.
 
-If build fails:
+## Related pages
 
-1. Check the Problems panel for errors
-2. Review the Terminal output for detailed messages
-3. Ensure all NuGet packages are restored
-4. Verify target framework is installed
-
-### Cannot Start Debugging
-
-If debugging won't start:
-
-1. Ensure the startup project is set
-2. Check that launch.json is configured correctly
-3. Verify the project builds successfully
-4. Check for port conflicts (web applications)
-
-### Breakpoints Not Hit
-
-If breakpoints aren't working:
-
-1. Build in Debug configuration
-2. Ensure you're debugging the correct process
-3. Check that the code file is part of the project
-4. Disable "Just My Code" if needed
-
-### Performance Issues
-
-If builds or debugging is slow:
-
-1. Disable unnecessary extensions
-2. Exclude large folders from file watching
-3. Use Release configuration for non-debugging runs
-4. Close unused projects in the solution
+- [Testing Integration](../testing-integration/)
+- [Runners](../tools/runners/)
+- [Configuration & Settings](../configuration/settings/)

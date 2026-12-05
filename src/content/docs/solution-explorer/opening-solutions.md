@@ -1,134 +1,57 @@
 ---
 title: Opening Solutions
+description: open, switch, and organize .sln and .slnx solutions in vs code using solution explorer.
 sidebar:
   order: 2
 ---
 
-Learn how to open and manage .sln and .slnx files in VS Code.
+Open any folder containing a `.NET` repository and C# Dev Tools automatically discovers your solution file (`.sln` or `.slnx`) and loads it into **Solution Explorer** — no manual setup required.
 
-## Automatic Solution Detection
+![Solution Explorer showing the loaded Restaurants solution and projects](./img/solution-explorer-overview.png)
 
-The Solution Explorer will automatically load the first .sln or .slnx file found in your workspace when you open a folder containing .NET projects.
+## Supported solution formats
 
-## Opening Multiple Solutions
+C# Dev Tools works seamlessly with both Visual Studio solution formats:
 
-If you have multiple solutions in your workspace:
+- **Classic `.sln` files** — Full support for reading and editing solution structure, solution folders, project references, and build actions.
+- **Modern XML-based `.slnx` files** — Full parity with `.sln` files, with cleaner diffs in Git and faster parsing.
 
-1. Click the Solution Explorer icon in the Activity Bar
-2. Use the dropdown at the top of the Solution Explorer to switch between solutions
-3. The active solution name will be displayed in the title bar
+If a workspace contains more than one solution file, open the **C# Dev Tools** sidebar and use the solution picker at the top of Solution Explorer (or the **Solutions** pane) to switch between them.
 
-## Supported Solution File Formats
+## Organizing projects and solution folders
 
-### Traditional .sln Files
+Right-click the solution root to access solution-wide actions such as **Add**, **Build**, **Clean**, **Rebuild**, **Restore NuGet packages**, **NuGet Packages**, **Migrate to Central Package Management**, and **Analyze Solution**.
 
-The extension fully supports traditional Visual Studio solution files (.sln):
+![Solution root context menu with the Add submenu expanded](./img/solution-explorer-solution-menu.png)
 
-- Opening and parsing solution structure
-- Managing projects and solution folders
-- Editing solution properties
-- All common solution operations
+### Creating and nesting solution folders
 
-### Modern .slnx Files
+Solution folders are logical groupings inside your `.sln` or `.slnx` file (such as `src` and `tests` in the screenshot above):
 
-The extension also supports the newer XML-based solution format (.slnx):
+1. Right-click the solution root or an existing solution folder.
+2. Choose **Add → Solution Folder** (or **Solution & Explorer Folder** if you also want a matching folder created on disk).
+3. Type a name and press `Enter`.
 
-- Simplified XML structure
-- Better source control integration
-- All functionality available with .sln files
+### Drag and drop reorganization
 
-## Removing Projects from Solution
+You can drag projects directly inside Solution Explorer to move them into a solution folder, move them back to the solution root, or reorder nested solution folders. C# Dev Tools updates the `.sln` / `.slnx` file automatically. If you prefer menus over dragging, right-click a project and choose **Move to Solution Folder**.
 
-To remove a project from the solution:
+### Renaming or removing a project
 
-1. Right-click on the project in the Solution Explorer
-2. Select **Remove Project from Solution**
-3. Confirm the removal when prompted
+- **Rename a project** — Right-click the project, choose **Rename**, and enter the new name. C# Dev Tools updates the `.csproj` file name, the solution reference, and related project metadata.
+- **Remove a project from the solution** — Right-click the project and select **Remove**. This removes the project entry from the solution file while leaving the files on disk intact.
 
-**Note**: This removes the project reference from the solution file but does not delete the project files from disk.
+## Keeping the tree in sync
 
-## Renaming Projects
+Solution Explorer watches the file system and updates automatically whenever files are added, renamed, or deleted (even by external tools or `git checkout`).
 
-To rename a project:
+- **Reveal the active file on demand** — Press `Shift+Alt+L` to jump straight to the currently open file in Solution Explorer.
+- **Automatic active-file tracking** — Enable `csharp-dev-tools.solutionViewer.trackActiveFile` in VS Code Settings (`Ctrl+,`) or toggle **Track Active File** in **C# Dev Tools Settings → Solution Explorer**.
+- **Manual refresh** — If you ever need to force a reload after heavy external changes, click the refresh icon in the Solution Explorer title bar or run **C# Solution Explorer: Refresh Solution Explorer** from the Command Palette (`Ctrl+Shift+P`).
 
-1. Right-click on the project in the Solution Explorer
-2. Select **Rename Project**
-3. Enter the new project name
-4. The extension will update:
-   - The project file name (.csproj)
-   - The solution file reference
-   - The project folder name (if applicable)
-   - Assembly name and root namespace
+## Related pages
 
-## Moving Projects to Solution Folders
-
-Solution folders help organize related projects:
-
-1. Drag a project in the Solution Explorer
-2. Drop it onto a solution folder
-3. The solution file will be updated with the new organization
-
-Alternatively:
-
-1. Right-click on a project
-2. Select **Move to Solution Folder**
-3. Choose an existing folder or create a new one
-
-## Creating Solution Folders
-
-Solution folders are logical containers for organizing projects:
-
-1. Right-click on the solution or an existing solution folder
-2. Select **Add > Solution Folder**
-3. Enter a name for the folder
-4. The folder will appear in the Solution Explorer
-
-You can nest solution folders to create hierarchical structures.
-
-## Drag & Drop Project Organization
-
-The Solution Explorer supports drag and drop for easy reorganization:
-
-- **Drag projects between solution folders**
-- **Drag projects to the solution root**
-- **Drag solution folders to reorder them**
-- **Nested drag and drop** for complex hierarchies
-
-The solution file is automatically updated to reflect your changes.
-
-## File Tracking
-
-The Solution Explorer includes intelligent file tracking features:
-
-### Auto-Sync with File System
-
-- Changes made outside VS Code are automatically detected
-- New files added to projects are reflected in the tree
-- Deleted files are removed from the view
-- Renamed files update automatically
-
-### Active File Tracking
-
-Press `Shift+Alt+L` to reveal the currently open file in the Solution Explorer. The tree will automatically expand to show the file's location.
-
-You can enable automatic tracking in settings:
-
-1. Open VS Code settings (`Ctrl+,`)
-2. Search for `csharp-dev-tools.solutionViewer.trackActiveFile`
-3. Enable the setting to automatically highlight the active file
-
-## Manual Refresh
-
-If the Solution Explorer becomes out of sync with the file system:
-
-1. Click the refresh button in the Solution Explorer title bar
-2. Or use the command: `C# Solution Explorer: Refresh Solution Explorer`
-
-## Closing Solutions
-
-To close a solution:
-
-1. Close the workspace folder containing the solution
-2. Or open a different workspace
-
-The Solution Explorer will clear and wait for a new solution to be opened.
+- [Creating New Projects](./creating-projects/)
+- [Adding Existing Projects](./adding-existing-projects/)
+- [Multi-root Workspace Support](./multi-root-workspace/)
+- [Recent Solutions](./recent-solutions/)

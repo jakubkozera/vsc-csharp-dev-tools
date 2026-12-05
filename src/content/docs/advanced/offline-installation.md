@@ -1,5 +1,6 @@
 ---
 title: Offline Installation
+description: manually download and install the c# dev tools language server bundle in restricted or air-gapped networks.
 sidebar:
   order: 2
 ---

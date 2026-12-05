@@ -1,94 +1,62 @@
 ---
 title: Solution Explorer
-description: Visual Studio-like Solution Explorer for managing .NET projects in VS Code.
+description: visual studio-style solution explorer for navigating, organizing, and building .net solutions in vs code.
 sidebar:
   order: 1
 ---
-import { Image } from 'astro:assets';
-import solutionExplorerImg from '../../../assets/img/solution-explorer.png';
 
-The Solution Explorer is a core feature of C# Dev Tools, providing a Visual Studio-like experience for managing .NET projects.
+When you work on a multi-project .NET repository, the standard VS Code file tree forces you to mentally reconstruct which `.csproj` owns which folder, where your solution folders live, and which NuGet packages or project references are wired together. **Solution Explorer** brings the familiar Visual Studio solution view directly into VS Code's **C# Dev Tools** sidebar.
 
-## Overview
+![Solution Explorer showing the Restaurants solution, projects, and active C# file](./img/solution-explorer-overview.png)
 
-<div class="flex items-start gap-8 my-6 flex-wrap">
-  <div class="flex-1 min-w-[280px]">
-    The Solution Explorer gives you a complete hierarchical view of your .NET solution, including:
+## What you see in the tree
 
-    - Solution files and properties
-    - Projects and project references
-    - Solution folders
-    - File system folders and files
-    - Dependencies (NuGet packages and project references)
-  </div>
-  <Image src={solutionExplorerImg} alt="Solution Explorer" width={320} class="w-80 max-w-[40%]" />
-</div>
-## Key Features
+Solution Explorer reads your `.sln` or `.slnx` file and renders the logical structure of your codebase rather than just raw folders on disk:
 
-The Solution Explorer provides a comprehensive set of features organized into the following areas:
+- **Solution root and solution folders** — Logical containers such as `src` and `tests` that group related projects cleanly.
+- **Projects and startup indicator** — Each `.csproj` (or `.fsproj` / `.vbproj`) with its project type icon, plus a green startup marker (`s`) on the active startup project.
+- **Dependencies** — Expand any project's **Dependencies** node to inspect project references and NuGet packages without opening the `.csproj` XML.
+- **File outlines** — Expand `.cs` files directly in the tree to browse classes, records, methods, and properties (controlled by **Expand .cs Files Outline** in Solution Explorer settings).
+- **Rich context menus** — Right-click a solution, project, folder, or file to build, restore, manage NuGet packages, run EF Core commands, refactor namespaces, or add files from templates.
 
-- **[Opening Solutions](./opening-solutions/)** - Load and manage .sln and .slnx files
-- **[Creating New Projects](./creating-projects/)** - Generate new projects from templates
-- **[Adding Existing Projects](./adding-existing-projects/)** - Import existing projects into your solution
-- **[Multi-root Workspace Support](./multi-root-workspace/)** - Work with multiple solutions simultaneously
-- **[Running and Debugging](./running-debugging/)** - Build, run, and debug your applications
+## Where to go next
 
-## Basic Navigation
+Explore the core Solution Explorer workflows:
 
-- **Expand/Collapse**: Click the arrow icons to expand or collapse items
-- **Open Files**: Double-click on a file to open it in the editor
-- **Select Multiple Items**: Use Ctrl+Click or Shift+Click to select multiple items
-- **Context Menu**: Right-click on items to see available actions
+- **[Opening Solutions](./opening-solutions/)** — Load `.sln` and `.slnx` files, organize projects with drag and drop, and keep the tree synced with your active editor.
+- **[Creating New Projects](./creating-projects/)** — Scaffold new `.NET` projects from installed `dotnet new` templates without leaving VS Code.
+- **[Adding Existing Projects](./adding-existing-projects/)** — Bring existing `.csproj`, `.fsproj`, `.vbproj`, or `.shproj` files into your solution.
+- **[Multi-root Workspace Support](./multi-root-workspace/)** — Work across multiple `.sln` and `.slnx` solutions in a single VS Code window.
+- **[Running and Debugging](./running-debugging/)** — Build projects, pick a startup project, or launch multiple services together with Launch Configurations.
+- **[Recent Solutions](./recent-solutions/)** — Jump back into solutions you opened recently from the **Solutions** pane or Command Palette.
+- **[Advanced Search](./advanced-search/)** — Press `Alt+P` to jump straight to any type, method, property, constant, or enum member across the solution.
 
-## Advanced Features
+## Everyday navigation and file operations
 
-### File Path Operations
+Most day-to-day actions work just as you would expect from Visual Studio:
 
-Right-click on an item and select:
+- **Open and expand** — Click a file to open it, or expand arrows to drill into folders, dependencies, and C# type outlines.
+- **Multi-select** — Hold `Ctrl` (`Cmd` on macOS) or `Shift` while clicking to select multiple items for copy, move, or delete operations.
+- **Path and shell shortcuts** — Right-click any item for **Copy Path**, **Copy Relative Path**, **Reveal in File Explorer**, or **Open in Integrated Terminal**.
 
-- **Copy Path**: Copy the full path to the clipboard
-- **Copy Relative Path**: Copy the path relative to the workspace
-- **Reveal in File Explorer**: Open the item's location in File Explorer
-- **Open in Integrated Terminal**: Open a terminal at the item's location
+### Staying in sync with the active editor
 
-### Active File Tracking
+If you want Solution Explorer to follow you as you switch tabs, enable `csharp-dev-tools.solutionViewer.trackActiveFile` in VS Code Settings (or toggle **Track Active File** in **C# Dev Tools Settings → Solution Explorer**). Even with automatic tracking off, you can press `Shift+Alt+L` at any time to reveal and highlight the active file in the tree.
 
-The Solution Explorer can automatically highlight the currently active file:
+### Keeping file names and type names in sync
 
-1. Open VS Code settings
-2. Search for "csharp-dev-tools.solutionViewer.trackActiveFile"
-3. Toggle the setting as desired
+Renaming a class without renaming its file (or vice versa) quickly creates drift in a C# codebase. Solution Explorer keeps both aligned:
 
-You can also press `Shift+Alt+L` to reveal the current file in the Solution Explorer at any time.
+- **Renaming a type (`F2`)** — When you run **Rename Symbol** on a class, interface, record, struct, or enum, the declaring `.cs` file is renamed to match automatically. Set `csharp-dev-tools.fileManagement.renameFileOnTypeRename` to `false` (default: `true`) if you prefer to keep file names untouched.
+- **Renaming a `.cs` file** — When you rename a file in Solution Explorer, C# Dev Tools prompts you to rename the matching type inside it. Set `csharp-dev-tools.fileManagement.alwaysRenameType` to `true` (default: `false`) to rename the type automatically without prompting.
 
-### File Exclusion (`files.exclude`)
+Both options are also available in **C# Dev Tools Settings → Solution Explorer → File Management**.
 
-The Solution Explorer respects VS Code's `files.exclude` setting from both **workspace** and **user (global)** configurations:
+### Automatic noise filtering and Unity support
 
-- Files matching exclusion patterns are automatically hidden from the tree
-- Glob patterns are supported (`**/*.ext`, `folder/`, `**/folder/**`, …)
-- Workspace settings override user settings, allowing fine-grained control per project
+Solution Explorer respects VS Code's `files.exclude` setting from both workspace and user configurations, and automatically hides noisy IDE artifacts when a `.NET` solution is detected:
 
-### Automatic IDE Files Exclusion
+- Visual Studio files and folders: `*.csproj.user`, `*.user`, `*.suo`, `.vs/`
+- JetBrains Rider files and folders: `.idea/`, `*.DotSettings.user`
 
-When a .NET project is detected (by the presence of `.sln`, `.slnx`, or `.csproj` files) the Solution Explorer automatically hides IDE-generated files:
-
-- Visual Studio user files: `*.csproj.user`, `*.user`, `*.suo`
-- Visual Studio directory: `.vs/`
-- JetBrains Rider directory and settings: `.idea/`, `*.DotSettings.user`
-
-You can override this behavior via your own `files.exclude` settings if you need to see those files.
-
-### Keeping File and Type Names in Sync
-
-- **Renaming a type**: when you rename a class, interface, record, struct or enum with **Rename Symbol** (`F2`), the C# file that declares it is renamed to match the new type name. Set `csharp-dev-tools.fileManagement.renameFileOnTypeRename` to `false` (default: `true`) to leave file names unchanged.
-- **Renaming a file**: when you rename a `.cs` file, you are asked whether to also rename the matching type. Set `csharp-dev-tools.fileManagement.alwaysRenameType` to `true` (default: `false`) to rename it without asking.
-
-Both options are also available in the Solution Explorer settings under **File Management**.
-
-### Unity Project Support
-
-Unity projects are automatically detected (presence of `Assets/`, `ProjectSettings/`, or Unity references in `.csproj` files) and:
-
-- All `*.meta` files are hidden from the Solution Explorer
-- Moving or renaming files in Unity projects automatically moves/renames the associated `.meta` files alongside them, keeping Unity's asset metadata in sync
+If you open a **Unity** project (detected via `Assets/`, `ProjectSettings/`, or Unity references in `.csproj`), Solution Explorer also hides `*.meta` files and automatically moves or renames the companion `.meta` file whenever you move or rename a script or asset.

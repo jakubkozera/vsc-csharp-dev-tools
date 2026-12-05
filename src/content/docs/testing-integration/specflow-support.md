@@ -1,46 +1,21 @@
 ---
 title: SpecFlow Support
+description: author gherkin .feature files with syntax highlighting and run or debug specflow bdd scenarios in vs code test explorer.
 sidebar:
   order: 3
 ---
 
-Behavior-Driven Development (BDD) testing with SpecFlow and Gherkin.
+If your team uses Behavior-Driven Development (BDD) with **SpecFlow**, C# Dev Tools gives you Gherkin `.feature` syntax highlighting and integrates your generated scenarios directly into **Test Explorer**.
 
-## Overview
+## Working with `.feature` files
 
-C# Dev Tools provides syntax highlighting and support for SpecFlow feature files.
+- **Create feature files quickly** — Press `Shift+F2` (Quick Add) and type `MyFeature.feature`, or right-click a folder in Solution Explorer → **Add → New File**.
+- **Gherkin syntax highlighting** — Keywords (`Feature`, `Scenario`, `Scenario Outline`, `Given`, `When`, `Then`, `And`, `But`, `Examples`) and `@tags` are highlighted cleanly in the editor.
 
-## Gherkin Syntax Highlighting
+## Running and debugging scenarios
 
-Feature files (`.feature`) have full syntax highlighting for:
-
-- **Feature**: Feature definitions
-- **Scenario**: Test scenarios
-- **Given/When/Then**: BDD steps
-- **And/But**: Additional steps
-- **Examples**: Scenario outlines
-- **Tags**: Feature and scenario tags
-
-## Running SpecFlow Tests
-
-SpecFlow tests integrate with the Test Explorer:
-
-1. Test Explorer automatically discovers SpecFlow scenarios
-2. Run scenarios like regular unit tests
-3. Debug scenarios with breakpoints in step definitions
-4. View results in Test Explorer
-
-## Creating Feature Files
-
-Create `.feature` files using:
-
-1. Quick Add (`Shift+F2`): Enter `MyFeature.feature`
-2. Right-click in Solution Explorer: Add > New File
-3. Manually create with `.feature` extension
-
-## Step Definitions
-
-Create step definitions in C# files:
+1. Open the **Testing** view in the Activity Bar — SpecFlow scenarios are discovered automatically alongside your unit tests.
+2. Drop a breakpoint inside your C# `[Binding]` step definitions:
 
 ```csharp
 [Binding]
@@ -54,17 +29,9 @@ public class UserSteps
 }
 ```
 
-## Best Practices
+3. Click **Run** or **Debug** on any scenario in Test Explorer to execute it and step straight into the bound C# methods.
 
-- Keep feature files focused and readable
-- Use descriptive scenario names
-- Organize step definitions logically
-- Tag scenarios for filtering
-- Use scenario outlines for data-driven tests
+## Related pages
 
-## Integration
-
-- Feature files show in Solution Explorer
-- Scenarios appear in Test Explorer
-- Full debugging support
-- Test results show in output panel
+- [Running and Debugging Tests](./running-debugging-tests/)
+- [Quick Add New File](../file-templates/quick-add/)

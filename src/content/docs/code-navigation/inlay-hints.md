@@ -1,69 +1,44 @@
 ---
 title: Inlay Hints
+description: display inferred types for var declarations and inline parameter names at call sites directly in your c# editor.
 sidebar:
   order: 2
 ---
 
-Show inferred types and parameter names directly in your code.
+`var` keeps C# code concise, especially around LINQ chains and MediatR queries, but it can hide the exact return type when you are skimming a file. **Inlay Hints** render inferred types and call-site parameter names subtly inline — giving you clarity without changing a single character of source code.
 
-## Type Hints
+![Inlay type hints rendering PagedResult<RestaurantDto> next to var declarations in RestaurantsController.cs](./img/code-navigation-editor.png)
 
-### What Are Type Hints?
+## Type hints
 
-Type hints display the inferred type for `var` declarations:
-
-```csharp
-var customer = new Customer(); // var: Customer
-var age = 42; // var: int
-var items = GetItems(); // var: List<Item>
-```
-
-### Enabling Type Hints
-
-1. Open Settings (`Ctrl+,`)
-2. Search for `csharp-dev-tools.inlayHints.enableTypeHints`
-3. Enable the setting
-
-Or use Command Palette: "Toggle C# Type Inlay Hints"
-
-### Benefits
-
-- Understand types at a glance
-- Keep convenience of `var`
-- Reduce mental overhead
-- Better code comprehension
-
-## Parameter Hints
-
-### What Are Parameter Hints?
-
-Parameter hints show parameter names in method calls:
+Type hints appear immediately after `var` declarations so you can see the resolved type at a glance:
 
 ```csharp
-DoSomething(/* value: */ 42, /* name: */ "test", /* enabled: */ true)
+var restaurants = await mediator.Send(query); // var restaurants: PagedResult<RestaurantDto>
+var age = 42;                                 // var age: int
 ```
 
-### Enabling Parameter Hints
+- **Setting**: `csharp-dev-tools.inlayHints.enableTypeHints`
+- **Quick toggle**: Run **Toggle C# Type Inlay Hints** from the Command Palette (`Ctrl+Shift+P`).
 
-1. Open Settings (`Ctrl+,`)
-2. Search for `csharp-dev-tools.inlayHints.enableParameterHints`
-3. Enable the setting
+## Parameter hints
 
-### Benefits
+Parameter hints label arguments at method call sites — especially handy for boolean flags or methods with multiple numeric arguments:
 
-- Understand method arguments
-- Reduce need to check method signatures
-- Improve code readability
-- Especially helpful for boolean parameters
+```csharp
+DoSomething(/* value: */ 42, /* name: */ "test", /* enabled: */ true);
+```
 
-## Customization
+- **Setting**: `csharp-dev-tools.inlayHints.enableParameterHints`
 
-### Color Configuration
+## Styling and customization
 
-Customize hint colors in settings.json:
+Manage inlay hints from **C# Dev Tools Settings → Editor**, or fine-tune font size, family, and colors in `settings.json`:
 
 ```json
 {
+  "editor.inlayHints.fontSize": 11,
+  "editor.inlayHints.fontFamily": "monospace",
   "csharpStuff.inlayHints.typeColor": {
     "dark": "#606060",
     "light": "#808080"
@@ -71,44 +46,11 @@ Customize hint colors in settings.json:
 }
 ```
 
-### Font Style
-
-Hints use VS Code's inlay hint styling by default. Customize via:
-
-```json
-{
-  "editor.inlayHints.fontSize": 11,
-  "editor.inlayHints.fontFamily": "monospace"
-}
-```
-
-## Performance
-
-Inlay hints are:
-
-- Computed on demand
-- Cached for performance
-- Updated as you type
-- Lightweight and fast
-
-## Best Practices
-
-- Use type hints to understand complex LINQ queries
-- Enable parameter hints for methods with many parameters
-- Customize colors to match your theme
-- Toggle off when not needed for cleaner view
-
 ## Troubleshooting
 
-### Hints Not Appearing
+If hints do not appear, check that the C# language server has finished loading your solution (no restore errors in the status bar) and confirm the hint toggles are enabled in **C# Dev Tools Settings → Editor**.
 
-- Ensure C# Language Server is running
-- Check settings are enabled
-- Restart VS Code if needed
-- Verify file is part of project
+## Related pages
 
-### Performance Issues
-
-- Disable if experiencing slowdowns
-- Check C# Language Server status
-- Reduce hint frequency in settings
+- [Code Navigation & IntelliSense](./index/)
+- [Semantic Colors](./semantic-colors/)

@@ -1,6 +1,6 @@
 ---
 title: Available Agent Tools
-description: Build, test, diagnose, debug and navigate C# projects from MCP-compatible agents.
+description: build, test, diagnose, debug, and navigate c# projects from mcp-compatible agents.
 sidebar:
   order: 2
 ---

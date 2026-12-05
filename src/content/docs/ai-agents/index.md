@@ -1,6 +1,6 @@
 ---
 title: AI Agents and MCP
-description: Connect C# Dev Tools to Claude Code, Codex, Cursor and other MCP clients.
+description: connect c# dev tools to claude code, codex, cursor, and other mcp clients.
 sidebar:
   order: 1
 ---

@@ -1,161 +1,40 @@
 ---
 title: Advanced Search
+description: jump straight to any c# type, method, property, constant, or enum member across your solution with alt+p.
 sidebar:
   order: 8
 ---
 
-Powerful search capabilities to find code, files, and symbols across your entire solution.
+In a large `.NET` solution, knowing a class or method name shouldn't mean opening three files or waiting on a full-text grep. **Advanced Search** maintains a fast, persistent symbol index across your solution so you can jump straight to any type, method, property, constant, or enum member in a couple of keystrokes.
 
-![Advanced Search](../../../assets/img/advanced-search.png)
-
-## Overview
-
-The Advanced Search feature lets you quickly find and navigate to:
-
-- Classes, interfaces, structs, records, and enums
-- Methods, properties, fields, and events
-- Constants and enum values
-- Namespaces and other symbols
-
-This feature is especially valuable in large codebases where traditional file search is too slow or imprecise.
+![Using Alt+P Advanced Search to jump directly to RestaurantsController](./img/solution-explorer-advanced-search.gif)
 
 ## Opening Advanced Search
 
-There are multiple ways to access Advanced Search:
+- Press `Alt+P` from anywhere in VS Code (default shortcut).
+- Open the Command Palette (`Ctrl+Shift+P`) and run **Advanced Search: Types & Symbols**.
+- Click the search icon in the **Solution Explorer** title bar.
 
-- Press `Alt+P` (default keyboard shortcut)
-- Use the Command Palette (`Ctrl+Shift+P`) and type "Advanced Search: Types & Symbols"
-- Click the search icon in the Solution Explorer title bar
+## Search syntax
 
-## Search Syntax
+Advanced Search understands C# symbol structure, so you can narrow results without leaving the keyboard:
 
-Advanced Search offers several search modes:
+| What you want to find | What to type | Example |
+| --- | --- | --- |
+| Any class, interface, struct, record, or enum | Type name (partial or wildcard) | `RestaurantsController`, `*Service` |
+| Any member (method, property, field, constant, enum value) | `@MemberName` | `@GetAll`, `@MaxRetryCount`, `@_` |
+| A specific member inside a specific type | `TypeName@MemberName` | `ShoppingCart@AddItem`, `OrderStatus@Pending` |
 
-### Type Search
+Matching is case-insensitive, supports partial names (`Rest` matches `RestaurantsController`), and shows each result's symbol kind, containing type, namespace, and file path. Press `Enter` to open the file with the cursor placed directly on the declaration.
 
-To search for types (classes, interfaces, etc.), simply type the name:
+## Keeping the index fresh
 
-```text
-Customer
-```
+The symbol index builds automatically when a solution loads, updates incrementally as you edit files, and persists between VS Code sessions so subsequent searches feel instant.
 
-This will find all types with "Customer" in their name.
+If you ever make large external changes (such as switching branches across hundreds of files) and want a clean rebuild, open the Command Palette (`Ctrl+Shift+P`) and run **C# Solution Explorer: Rebuild Search Index**.
 
-### Member Search
+## Related pages
 
-To search for members within any type, use the `@` syntax:
-
-```text
-@AddItem
-```
-
-This will find all members named "AddItem" across all types.
-
-### Scoped Member Search
-
-To find members within a specific type, combine both approaches:
-
-```text
-ShoppingCart@AddItem
-```
-
-This will find methods named "AddItem" within types named "ShoppingCart".
-
-### Constants and Enum Values
-
-Advanced Search can also find:
-
-#### Constants
-
-```text
-@MaxRetryCount
-```
-
-This will find all constant fields named "MaxRetryCount" across your solution.
-
-#### Enum Values
-
-```text
-OrderStatus@Pending
-```
-
-This will find the "Pending" value within the "OrderStatus" enum.
-
-You can also search for enum values across all enums:
-
-```text
-@Pending
-```
-
-## Search Results
-
-The search results display:
-
-- Matching symbol name
-- Symbol type (class, method, property, const, enum value, etc.)
-- Containing type (for members)
-- Namespace
-- File path
-
-## Navigating to Results
-
-To navigate to a search result:
-
-1. Click on the result
-2. The file will open with the cursor positioned at the symbol definition
-3. For large files, the relevant section will be automatically expanded and scrolled into view
-
-## Search Index
-
-The search index is automatically built when:
-
-- A solution is loaded
-- Project files are modified
-- The "Rebuild Search Index" command is executed
-
-To manually rebuild the search index:
-
-1. Open the Command Palette (`Ctrl+Shift+P`)
-2. Type "C# Solution Explorer: Rebuild Search Index"
-3. Press Enter to execute the command
-
-## Tips for Effective Searching
-
-### Quick Navigation
-
-- Use partial names: typing `Cust` will find `Customer`, `CustomerId`, etc.
-- Case-insensitive: `customer` matches `Customer`
-- Wildcards work: `*Service` finds all types ending with "Service"
-
-### Finding Specific Members
-
-- `@Get` - Find all members starting with "Get" (properties, methods)
-- `@On` - Find all event handlers starting with "On"
-- `@_` - Find all private fields (common naming convention)
-
-### Working with Enums
-
-Search for specific enum values to understand their usage:
-
-```text
-HttpStatusCode@NotFound
-```
-
-Or find all occurrences of a constant value:
-
-```text
-@DefaultTimeout
-```
-
-## Performance Tips
-
-- The search index updates automatically in the background
-- First search after opening a solution might take slightly longer
-- Subsequent searches are extremely fast using the cached index
-- Index is persisted between VS Code sessions
-
-## Related Features
-
-- [Solution Explorer](./index/) - Main solution navigation
-- [Opening Solutions](./opening-solutions/) - Solution management
-- [Code Navigation](../code-navigation/) - Symbol navigation features
+- [Solution Explorer](./index/)
+- [Code Navigation & Insights](../code-navigation/)
+- [Keyboard Shortcuts](../getting-started/keyboard-shortcuts/)
