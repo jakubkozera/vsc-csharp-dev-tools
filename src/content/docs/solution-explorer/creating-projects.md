@@ -1,27 +1,36 @@
 ---
 title: Creating New Projects
-description: create new .net projects from installed dotnet templates directly inside vs code.
+description: create new .net projects and solutions from installed dotnet templates directly inside vs code.
 sidebar:
   order: 3
 ---
 
-Instead of switching to a terminal to look up `dotnet new` short names and manually running `dotnet sln add`, you can scaffold new projects and wire them directly into your solution from **Solution Explorer**.
+Instead of switching to a terminal to look up `dotnet new` short names and manually running `dotnet sln add`, you can scaffold new projects — or an entire new solution — directly from the **New Project** wizard in VS Code.
+
+![New Project wizard adding a Worker Service project to an existing solution](./img/solution-explorer-new-project.png)
+
+## Adding a project to an existing solution
+
+Right-click the solution root (or a solution folder such as `src` or `tests`) in **Solution Explorer** and select **Add → New Project**.
 
 ![Right-clicking the solution root and choosing Add → New Project](./img/solution-explorer-solution-menu.png)
 
-## Starting the New Project workflow
+Inside the **New Project** wizard:
 
-You can launch the project creation wizard in two ways:
+1. **Name and place the project** — Enter a **Project name**, confirm or browse to the **Directory** (defaults to your solution folder), and check the live path preview beneath it.
+2. **Choose a target framework and template** — Pick the **Framework** (for example `.NET 8.0` or `.NET 9.0`), filter by **Category** (such as `Web`, `Console`, `Library`, `Test`, or `Desktop`), or search across all installed `.NET` templates.
+3. **Review template options and click Create** — C# Dev Tools runs the `.NET` CLI template engine, registers the new `.csproj` in your `.sln` or `.slnx` file, restores NuGet packages, and refreshes **Solution Explorer** so you can start coding immediately.
 
-- **From Solution Explorer** — Right-click the solution root (or a solution folder such as `src` or `tests`) and select **Add → New Project**.
-- **From the Command Palette** — Press `Ctrl+Shift+P`, type **C# Solution Explorer: Create New Project**, and press `Enter`.
+## Creating a brand-new solution
 
-## Walking through the wizard
+When you are starting from scratch, run **Solutions: Create New Solution** from the Command Palette (`Ctrl+Shift+P`) or click the **+** button in the **Solutions** pane. The wizard opens in **New Solution** mode with extra workspace-level options:
 
-1. **Choose a template** — Search across all `.NET` templates installed on your machine, including Console Apps, Class Libraries, ASP.NET Core Web Apps and Web APIs, Blazor apps, WPF/WinForms apps, and xUnit/NUnit/MSTest test projects.
-2. **Name and place the project** — Enter the project name, confirm the target folder on disk (defaults to your solution directory), choose an optional solution folder, and select the target framework (such as `.NET 8.0` or `.NET 9.0`).
-3. **Configure template options** — Depending on the template you picked, configure options like authentication, HTTPS, Docker support, or test coverage packages.
-4. **Create** — C# Dev Tools runs the `.NET` CLI template engine, registers the new `.csproj` in your `.sln` or `.slnx` file, restores NuGet packages, and refreshes Solution Explorer so you can start coding immediately.
+![New Project wizard in Create New Solution mode with Enable CPM, Add EditorConfig, and Initialize git repository options](./img/solution-explorer-new-solution.png)
+
+- **Solution name** and **Project name** — Name both the `.sln` file and its initial project in one step, with a live folder layout preview.
+- **Enable CPM** — Sets up Central Package Management (`Directory.Packages.props`) for the solution automatically.
+- **Add EditorConfig** — Generates a starter `.editorconfig` file for consistent C# formatting and code style.
+- **Initialize git repository** — Runs `git init` and creates a `.NET`-ready `.gitignore` alongside the new solution.
 
 ## Using custom `dotnet new` templates
 

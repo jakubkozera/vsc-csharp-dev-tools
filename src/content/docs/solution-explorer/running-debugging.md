@@ -30,17 +30,19 @@ Every executable project (Web API, Blazor app, Console app, Worker service) can 
 
 ## Launching multiple projects at once
 
-When your app needs an API and a frontend (or several microservices) running together, use **Launch Configurations** in **C# Dev Tools Settings → Debug** (or right-click the solution root and choose **Configure multiple projects**).
+When your app needs an API and a frontend (or several microservices) running together, open **Launch Configurations** by right-clicking the solution root and choosing **Configure multiple projects**, or by running **C# Solution Explorer: Open Launch Configurations** from the Command Palette.
 
-![C# Dev Tools Debug settings view for configuring launch behavior and multi-project startup](./img/solution-explorer-debug-settings.png)
+![Launch Configurations view with the New Launch Configuration dialog open to select projects and per-project debugger mode](./img/solution-explorer-launch-configurations.png)
 
-Each named launch configuration lets you:
+Click **+** to create a named launch configuration where you can:
 
-- Add one or more executable projects from your workspace.
-- Pick **Run** or **Debug** independently for each project.
+- Select one or more executable projects from your workspace.
+- Toggle **With debugger** independently for each project (Run vs. Debug).
 - Save relative project paths into workspace settings so the configuration stays portable across your team.
 
-Once selected as the active startup configuration, Solution Explorer marks every project included in it, and hitting the launch button starts the whole stack together.
+Once selected as the active startup configuration, Solution Explorer marks every project included in it, and hitting the launch button starts the whole stack together. You can also fine-tune debugger behavior in **C# Dev Tools Settings → Debug**:
+
+![C# Dev Tools Debug settings view for configuring debugger and launch behavior](./img/solution-explorer-debug-settings.png)
 
 ## Debugging day to day
 
