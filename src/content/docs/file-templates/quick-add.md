@@ -1,190 +1,109 @@
 ---
 title: Quick Add New File (Shift+F2)
+description: create single files, multiple files, and nested folders in one keystroke using quick add in solution explorer.
 sidebar:
   order: 2
 ---
 
-The fastest way to create files in your .NET projects.
+When you already know the exact files you want to create, clicking through menus slows you down. **Quick Add New File** (`Shift+F2`) gives you a single input prompt that creates files, nested folders, and even JSON-derived C# classes in one shot.
 
-## Overview
+![Quick Add workflow creating Services/IMenuService.cs and Services/MenuService.cs with Shift+F2](./img/file-templates-quick-add-workflow.gif)
 
-Quick Add New File is activated with `Shift+F2` and provides instant file creation with intelligent defaults.
+## Opening Quick Add
 
-## Basic Usage
+You can launch **Quick Add New File(s) or Folder(s)** in three ways:
 
-### Single File Creation
+1. Select a project, folder, or file in **Solution Explorer** and press `Shift+F2`.
+2. Right-click a project or folder in **Solution Explorer** and select **Add New File...**.
+3. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run **C# Dev Tools: Add New File...**.
 
-1. Select a folder or project in Solution Explorer
-2. Press `Shift+F2`
-3. Enter a filename: `MyClass.cs`
-4. Press Enter
+If you select an existing file instead of a folder, Quick Add targets that file's parent directory automatically.
 
-The file is created with:
+## Creating Files and Folders
 
-- Appropriate template based on filename
-- Correct namespace
-- Standard formatting
-- Ready to edit
+### Single File
 
-### File Type Detection
+Type a filename and press `Enter`:
 
-The extension detects file types automatically:
-
-- `IMyService.cs` → Interface template
-- `MyEnum.cs` → Enum template
-- `PersonRecord.cs` → Record template
-- `MyController.cs` → Controller template (in web projects)
-- `MyTest.cs` → Test class (in test projects)
-
-## Creating Multiple Files
-
-### Comma-Separated List
-
-Create several files at once:
-
-```
-UserService.cs, IUserService.cs, UserDto.cs
+```text
+OrderService.cs
 ```
 
-All three files are created in the selected location.
+C# Dev Tools picks the right template from the filename, calculates the namespace from the project and folder path, and opens the new file in the editor.
 
-### With Folders
+### Multiple Files at Once
 
-Include folder paths:
+Separate filenames with commas to scaffold an entire set of related files in one go:
 
-```
-Services/UserService.cs, Models/User.cs, Tests/UserTests.cs
-```
-
-Folders are created automatically if they don't exist.
-
-## Creating Folders
-
-### Empty Folders
-
-Create a folder by adding a trailing slash:
-
-```
-NewFolder/
+```text
+IMenuService.cs, MenuService.cs, MenuItemDto.cs
 ```
 
-### Folders with Files
+### Nested Folders Automatically
 
-Combine folder and file creation:
+Include forward slashes (`/`) to create any missing intermediate directories along with your files:
 
-```
-Utils/, Utils/StringHelper.cs
-```
-
-## Advanced Syntax
-
-### Nested Structures
-
-Create complex folder hierarchies:
-
-```
-Features/Users/Services/UserService.cs
+```text
+Services/IMenuService.cs, Services/MenuService.cs
 ```
 
-All intermediate folders are created automatically.
+Need an empty folder? End the name with a trailing slash:
 
-### Multiple Files in New Folder
-
-```
-Authentication/AuthService.cs, Authentication/IAuthService.cs
+```text
+Features/Menus/Commands/, Features/Menus/Queries/
 ```
 
-Both files are created inside the new Authentication folder.
+## Automatic Template Detection
 
-## Common Patterns
+Quick Add inspects each filename you enter and applies the matching built-in template automatically:
 
-### Service Layer
+| Filename pattern | Template applied | Example |
+| --- | --- | --- |
+| `*Controller.cs` | ASP.NET Core Controller | `MenusController.cs` |
+| `I[A-Z]*.cs` | Interface | `IMenuService.cs` |
+| `*Enum*.cs` | Enum | `OrderStatusEnum.cs` |
+| `*Record*.cs` | Record | `CreateDishRecord.cs` |
+| `*.cshtml` | Razor Page (`.cshtml` + `.cshtml.cs`) | `Details.cshtml` |
+| `*.razor` | Razor Component | `MenuCard.razor` |
+| `*config*.json` / `*appsettings*.json` | Configuration JSON | `appsettings.Local.json` |
+| `*.json` | JSON File | `schema.json` |
+| `*.xml` | XML File | `manifest.xml` |
+| `*.runsettings` | Test Run Settings | `local.runsettings` |
+| `*.slnx` | XML Solution File | `Tools.slnx` |
+| `*.cs` (anything else) | Class | `MenuService.cs` |
 
-```
-Services/IUserService.cs, Services/UserService.cs, Services/Dto/UserDto.cs
-```
+Any other extension (for example `.md`, `.txt`, or `.http`) is created as an empty file in the target folder.
 
-### Feature Folder
+## Practical Patterns
 
-```
-Features/Orders/OrdersController.cs, Features/Orders/OrderService.cs, Features/Orders/OrderViewModel.cs
-```
+### Interface + Implementation Pair
 
-### Test Setup
-
-```
-Tests/Unit/UserServiceTests.cs, Tests/Integration/UserIntegrationTests.cs
-```
-
-## Tips and Tricks
-
-### Quick Interface Creation
-
-For an interface and implementation:
-
-```
-IMyService.cs, MyService.cs
+```text
+Services/IRestaurantService.cs, Services/RestaurantService.cs
 ```
 
-### Batch File Creation
+### Vertical Feature Slice
 
-Create related files together:
-
-```
-User.cs, UserDto.cs, UserValidator.cs, UserProfile.cs
+```text
+Dishes/Commands/CreateDishCommand.cs, Dishes/Commands/CreateDishCommandHandler.cs, Dishes/Dtos/DishDto.cs
 ```
 
-### Organizing by Feature
+### JSON Payload Straight to C#
 
+You can also paste a JSON object directly into Quick Add — see [JSON to C# Conversion](./json-to-csharp/) for full details:
+
+```text
+Dtos/{"id":1,"name":"Margherita","price":12.50,"isVegetarian":true}MenuItemDto.cs
 ```
-Features/Users/Commands/, Features/Users/Queries/, Features/Users/Models/
-```
-
-## Integration
-
-### Automatic Namespace
-
-All created files get the correct namespace based on:
-
-- Project root namespace
-- Folder location within project
-- .NET conventions
-
-### Solution Explorer Updates
-
-- Files appear immediately in the tree
-- No manual refresh needed
-- Can edit files right away
-
-### IntelliSense Integration
-
-- New files are recognized instantly
-- Types are available for IntelliSense
-- No project reload required
 
 ## Troubleshooting
 
-### File Not Created
+- **Nothing happens when pressing `Shift+F2`**: Make sure **Solution Explorer** has focus or that a solution is loaded in your workspace. You can always invoke **Add New File...** from the right-click context menu.
+- **Wrong template chosen**: Quick Add matches patterns such as `I[A-Z]*` for interfaces or `*Controller.cs` for controllers. If you want a specific template regardless of filename, right-click the folder and use **Add >** instead.
+- **File already exists**: Quick Add will not silently overwrite an existing file; choose a different name or open the existing file directly.
 
-If a file isn't created:
+## Next Steps
 
-1. Check filename is valid (no special characters)
-2. Verify you have write permissions
-3. Ensure parent folder exists or will be created
-4. Check Output panel for errors
-
-### Wrong Template Applied
-
-If the wrong template is used:
-
-1. Use explicit naming (e.g., `IMyInterface.cs` for interfaces)
-2. Manually edit the generated file
-3. Future files will use pattern matching
-
-### Namespace Incorrect
-
-If namespace is wrong:
-
-1. Check project settings
-2. Verify folder structure
-3. Use the namespace adjustment feature to fix
+- [JSON to C# Conversion](./json-to-csharp/) — Turn API payloads into C# classes from the same `Shift+F2` prompt.
+- [Available Templates](./available-templates/) — Explore all built-in templates and solution-level items.
+- [Automatic Namespace Detection](./namespace-detection/) — Configure file-scoped vs. block-scoped namespaces.

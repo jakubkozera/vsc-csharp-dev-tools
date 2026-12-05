@@ -1,137 +1,52 @@
 ---
 title: Installing Packages
+description: add NuGet packages to one or more .NET projects using the NuGet Package Manager or .csproj IntelliSense.
 sidebar:
   order: 3
 ---
 
-Add NuGet packages to your .NET projects.
+You can add NuGet packages to your projects visually from the **NuGet Package Manager**—either one project at a time or across multiple projects—or directly while editing a `.csproj` file using built-in IntelliSense completions.
 
-## Installation Methods
+## Installing from the NuGet Package Manager
 
-### From the NuGet Manager
+The walkthrough below shows searching for `Polly` in the **Browse** tab, inspecting its details, and installing it into `Restaurants.Application` with a single click:
 
-1. Open the NuGet Package Manager
-2. Switch to the **Browse** tab
-3. Search for the package you want
-4. Select the package from results
-5. Choose the target version
-6. Select which projects to install to
-7. Click **Install**
+![Browsing for Polly and installing it into Restaurants.Application](./img/nuget-install-workflow.gif)
 
-### From Solution Explorer
+1. Open the **NuGet Package Manager** and switch to the **Browse** tab.
+2. Search for the package you want and select it in the results list.
+3. Choose the version you want from the **Version** dropdown (defaults to the latest stable version, or latest prerelease when **Include prerelease** is enabled).
+4. Under **Projects using this package**, click the **Install** icon next to any project that should receive the package—or use the **Install** button beside the **Version** dropdown to install into the currently scoped project(s).
 
-1. Expand a project's Dependencies node
-2. Right-click on the Packages node
-3. Select "Add Package"
-4. Search and select the package
-5. Click Install
+Once installation finishes, VS Code displays a confirmation notification, updates the `.csproj` file with a `<PackageReference>`, resolves dependencies, and moves that project to the top of the **Projects using this package** list with its installed version.
 
-### From Command Palette
+## Installing directly in `.csproj` files
 
-1. Press `Ctrl+Shift+P`
-2. Type "NuGet: Add Package"
-3. Select the command
-4. Choose the project
-5. Search for the package
-6. Select version and install
+If you prefer editing `.csproj` files by hand, C# Dev Tools provides live NuGet IntelliSense right in the XML editor (controlled by `csharp-dev-tools.nuget.enableCompletions`, enabled by default):
 
-## Selecting Target Projects
+- Type `<PackageReference Include="` to get live package name suggestions from your configured feeds.
+- Type `Version="` inside a `<PackageReference>` to pick from available versions for that package.
 
-When installing from the solution level:
+After saving the `.csproj`, C# Dev Tools updates Solution Explorer and shows live version status indicators next to the reference.
 
-1. Check the projects that should receive the package
-2. All selected projects will get the same version
-3. Click Install to add to all selected projects
+## Installing into a specific project from Solution Explorer
 
-### Project Compatibility
+If you already know which project needs a new package:
 
-The extension will:
+1. Right-click the project (or its **Dependencies > Packages** node) in **Solution Explorer**.
+2. Select **NuGet Packages**.
+3. The NuGet Package Manager opens pre-filtered to that project so you can search and install right away.
 
-- Show only compatible projects for the package
-- Warn if target framework doesn't match
-- Prevent installation to incompatible projects
+## What happens during installation
 
-## Installation Process
+Under the hood, C# Dev Tools runs `dotnet add package` using your active `nuget.config` hierarchy and injects any stored private-feed credentials automatically before the command runs. When the command completes:
 
-When you click Install:
+- The `<PackageReference>` entry is written to the target `.csproj` (or `Directory.Packages.props` when using Central Package Management).
+- Required transitive dependencies are restored to your local NuGet cache.
+- The new package appears immediately under **Dependencies > Packages** in Solution Explorer and in the **Installed** tab.
 
-1. The package is downloaded from the source
-2. The project file (.csproj) is updated
-3. Dependencies are resolved and downloaded
-4. The package appears in the Dependencies node
-5. References are added to the project
+## Troubleshooting failed installs
 
-## Installing Specific Versions
-
-To install a specific version:
-
-1. Select the package
-2. Click the version dropdown
-3. Choose the desired version
-4. Click Install
-
-### When to Use Specific Versions
-
-- **Latest stable**: Default choice for most scenarios
-- **Specific version**: When you need compatibility with other packages
-- **Pre-release**: To test new features (not recommended for production)
-
-## Installing with Dependencies
-
-Packages often require other packages (dependencies):
-
-### Automatic Dependency Resolution
-
-The NuGet manager automatically:
-
-- Identifies required dependencies
-- Downloads all dependencies
-- Installs them in the correct order
-- Resolves version conflicts
-
-### Viewing Dependencies
-
-Before installing, expand the Dependencies section to see:
-
-- Required packages
-- Minimum versions
-- Framework requirements
-
-## Post-Installation
-
-After installation:
-
-- The package is available for use in code
-- Add `using` statements for the package namespaces
-- IntelliSense will show types from the package
-- Build the project to restore and verify
-
-## Troubleshooting
-
-### Installation Failed
-
-If installation fails:
-
-1. Check the Output panel for error details
-2. Verify internet connectivity
-3. Ensure sufficient disk space
-4. Check for package source issues
-5. Verify project file permissions
-
-### Version Conflicts
-
-If you encounter version conflicts:
-
-1. Review the error message for conflicting packages
-2. Update or downgrade conflicting packages
-3. Use package consolidation features
-4. Consider using binding redirects (for .NET Framework)
-
-### Package Not Found During Restore
-
-If the package isn't restored after installation:
-
-1. Try manual package restore
-2. Check nuget.config for source configuration
-3. Verify package exists in the configured sources
-4. Clear NuGet cache and retry
+- **Framework incompatibility**: Check the **Dependencies** section in the Package Details pane to confirm the selected package version supports your project's `<TargetFramework>` (for example, `net8.0`). If you need an older release that targets your framework, pick it from the **Version** dropdown before installing.
+- **Private feed authentication errors**: If the package lives on a private feed such as Azure Artifacts or GitHub Packages, see [Credential Injection for Private Feeds](./credential-injection/) to configure feed credentials securely.
+- **Detailed logs**: Open the **Output** panel (`Ctrl+Shift+U`) and inspect the NuGet / C# Dev Tools output channel for the exact `dotnet` error message.

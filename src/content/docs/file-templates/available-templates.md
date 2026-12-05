@@ -1,80 +1,64 @@
 ---
 title: Available Templates
+description: browse all built-in c#, web, configuration, and solution-level file templates available in solution explorer and quick add.
 sidebar:
   order: 4
 ---
 
-Complete list of file templates available in C# Dev Tools.
+C# Dev Tools ships with ready-to-use templates for everyday .NET development, plus direct access to your locally installed `dotnet new` item templates. Right-click any project or folder in **Solution Explorer** and hover over **Add** to pick a template directly.
+
+![Solution Explorer Add submenu showing C#, Web, and Configuration templates](./img/file-templates-add-menu.png)
 
 ## C# Code Templates
 
-### Class
-- **Filename pattern**: `*.cs`
-- **Generates**: Standard C# class with namespace and constructor
+| Template | Extension | What it generates |
+| --- | --- | --- |
+| **Class** | `.cs` | Public class with automatic project/folder namespace. |
+| **Interface** | `.cs` | Public interface (`I*` naming convention). |
+| **Enum** | `.cs` | Public enum type in the target namespace. |
+| **Record** | `.cs` | Public C# record type. |
+| **Global usings** | `.cs` | Global using directives file (filename controlled by `csharp-dev-tools.templates.globalUsingsFileName`, default `GlobalUsings.cs`). |
 
-### Interface
-- **Filename pattern**: `I*.cs`
-- **Generates**: C# interface with proper naming
+## Web & Blazor Templates
 
-### Enum
-- **Filename pattern**: `*Enum.cs`
-- **Generates**: C# enum type
+| Template | Extension | What it generates |
+| --- | --- | --- |
+| **Controller** | `.cs` | ASP.NET Core controller class with MVC/API structure. |
+| **Razor Page** | `.cshtml` + `.cshtml.cs` | Paired Razor Page markup file and `PageModel` code-behind. |
+| **Razor Component** | `.razor` | Blazor component markup and `@code` block. |
+| **Imports razor** | `.razor` | `_Imports.razor` file for shared Razor `@using` directives. |
 
-### Record
-- **Filename pattern**: `*Record.cs`
-- **Generates**: C# record type
+## Configuration & Project Files
 
-### Struct
-- **Filename pattern**: `*Struct.cs`
-- **Generates**: C# struct
+| Template | Extension | What it generates |
+| --- | --- | --- |
+| **Config File** | `.json` | Application configuration file (such as `appsettings.json`). |
+| **JSON File** | `.json` | Empty JSON object file. |
+| **XML File** | `.xml` | XML document with standard XML declaration. |
+| **Test Run Settings** | `.runsettings` | Test runner settings file (via Quick Add `*.runsettings`). |
+| **Solution File** | `.slnx` | Modern XML solution file (via Quick Add `*.slnx`). |
 
-## Web Templates
+## Solution-Level Items
 
-### Controller
-- **Filename pattern**: `*Controller.cs`
-- **Generates**: ASP.NET Core API controller
+When you add an item directly to a **Solution** node or **Solution Folder** in Solution Explorer, C# Dev Tools offers common repository-wide files:
 
-### Razor Page
-- **Filename pattern**: `*.cshtml`
-- **Generates**: Razor Page with code-behind
+- `.editorconfig` (.NET defaults or empty)
+- `Directory.Build.props`
+- `Directory.Packages.props`
+- Markdown file (`.md`)
+- Text file (`.txt`)
 
-### Blazor Component
-- **Filename pattern**: `*.razor`
-- **Generates**: Blazor component
+## .NET Item Templates (`Add > Template Item`)
 
-## Test Templates
+Need a template from an external NuGet template package (such as Uno, MAUI, Aspire, or custom team packages installed with `dotnet new install`)? Choose **Add > Template Item** from the context menu to browse and instantiate any installed `dotnet new` item template directly inside the selected folder.
 
-### xUnit Test Class
-- **Context**: xUnit test projects
-- **Generates**: xUnit test class with Fact and Theory examples
+## Inspecting Built-in Templates
 
-### NUnit Test Class
-- **Context**: NUnit test projects
-- **Generates**: NUnit test class with Test attributes
+You can preview the exact source of every built-in template — and add your own — in **C# Dev Tools Settings → Templates**:
 
-### MSTest Test Class
-- **Context**: MSTest projects
-- **Generates**: MSTest class with TestMethod attributes
+![C# Dev Tools Settings Templates view showing namespace options and built-in template cards](./img/file-templates-settings-templates.png)
 
-## Configuration Templates
+## Related Pages
 
-### JSON File
-- **Filename pattern**: `*.json`
-- **Generates**: Structured JSON file
-
-### XML File
-- **Filename pattern**: `*.xml`
-- **Generates**: XML file with declaration
-
-### YAML File
-- **Filename pattern**: `*.yaml` or `*.yml`
-- **Generates**: YAML configuration file
-
-## Usage
-
-All templates are accessed via:
-- Quick Add (`Shift+F2`)
-- Right-click context menu
-- Command Palette
-
-Templates automatically adapt to project context and type.
+- [Custom Templates](./custom-templates/) — Create, import, and export your own reusable templates.
+- [Quick Add New File (`Shift+F2`)](./quick-add/) — Let C# Dev Tools pick the template automatically from your filename.

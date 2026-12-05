@@ -1,101 +1,42 @@
 ---
 title: Browsing NuGet Packages
+description: search nuget.org and private feeds, inspect package metadata, and compare versions in VS Code.
 sidebar:
   order: 2
 ---
 
-Search and discover packages from nuget.org and private feeds.
+The **Browse** tab in the NuGet Package Manager lets you search nuget.org and any private feeds configured in your `nuget.config` without switching to a browser. As you select results, the right-hand details pane shows everything you need to evaluate a package before adding it to your solution.
 
-## Opening the Browse Tab
+![Searching for Polly in the Browse tab with package details, verified badge, downloads, and dependencies](./img/nuget-browsing-packages.png)
 
-1. Open the NuGet Package Manager
-2. Click the **Browse** tab at the top
-3. The browse interface will display popular and recently updated packages
+## Searching for packages
 
-## Searching for Packages
+1. Open the **NuGet Package Manager** (from **Tools > NuGet Package Manager** or by right-clicking a project and selecting **NuGet Packages**).
+2. Switch to the **Browse** tab.
+3. Type a package ID or keyword into the search box—for example, `Polly`, `Serilog`, or `EntityFrameworkCore`. Results update automatically as you type.
 
-### Basic Search
+You can narrow what gets searched using the toolbar at the top of the manager:
 
-1. Enter a package name or keyword in the search box
-2. Press Enter or click the search icon
-3. Results will appear below the search box
+- **Project**: Keep **All Projects** selected to inspect solution-wide usage, or pick a single project to focus on one `.csproj`.
+- **Feed**: Search **All Feeds** at once or switch to a specific feed (such as `nuget.org` or an internal Azure Artifacts feed).
+- **Include prerelease**: Check this box if you want preview, beta, or release-candidate versions to appear in search results and version dropdowns.
 
-### Search Tips
+## Inspecting package details
 
-- **Exact names**: Search for `Newtonsoft.Json` to find a specific package
-- **Keywords**: Search for `logging` to find all logging-related packages
-- **Partial names**: Type part of a name like `entity` to find Entity Framework packages
+Clicking any package in the list opens its details in the right-hand panel:
 
-## Viewing Package Details
+- **Header and trust signals**: Shows the package icon, latest version, source feed, authors, a green **Verified** badge for reserved package ID prefixes on nuget.org, and total download count (for example, `1.9B downloads`).
+- **Package Information**: Displays the package description along with quick links to the **Project URL**, **Repository**, and **License**.
+- **Version picker**: Opens a dropdown of available versions (newest first) so you can inspect or install an exact release instead of only the latest.
+- **Projects using this package**: Lists every project in your solution, showing which ones already reference the package (and at what version) alongside one-click install or uninstall icons.
+- **Dependencies**: Groups required transitive packages by target framework (such as `net8.0`, `net10.0`, or `.NETStandard2.0`), making it easy to verify framework compatibility before installing.
 
-Click on any package in the search results to view:
+## Filtering installed packages
 
-- **Description**: What the package does
-- **Version**: Available versions
-- **Downloads**: Total download count
-- **Authors**: Package creators
-- **License**: License information
-- **Project URL**: Link to project website
-- **Dependencies**: Required packages
+When you switch back to the **Installed** tab, the same search box acts as an instant filter across the packages already referenced in your solution. Use it together with the **Project** dropdown to quickly check where a library is used.
 
-## Package Versions
+## When a package does not show up
 
-### Viewing Available Versions
-
-1. Select a package from the search results
-2. Click the version dropdown
-3. All available versions are listed (newest first)
-
-### Version Types
-
-- **Stable versions**: Production-ready releases (e.g., 1.0.0)
-- **Pre-release versions**: Beta/alpha releases (e.g., 1.0.0-beta)
-- **Legacy versions**: Older releases
-
-### Include Pre-release
-
-Toggle "Include prerelease" to show or hide pre-release versions.
-
-## Package Information
-
-### Understanding Package Metadata
-
-**Download Count**: Indicates popularity and community trust
-
-**Last Updated**: Shows how actively maintained the package is
-
-**Compatible Frameworks**: Lists which .NET versions are supported
-
-**Dependencies**: Shows required packages that will be installed
-
-## Package Sources
-
-### Configuring Sources
-
-The browser searches configured package sources:
-
-1. nuget.org (default)
-2. Custom private feeds
-3. Local package folders
-
-To manage sources, see [NuGet Configuration](./nuget-configuration/).
-
-## Troubleshooting
-
-### No Search Results
-
-If you get no results:
-
-1. Check your internet connection
-2. Verify package source is accessible
-3. Try searching with different keywords
-4. Check if the source URL is correct
-
-### Package Not Found
-
-If a specific package doesn't appear:
-
-1. Verify the package exists on nuget.org
-2. Check if you're using the correct source
-3. Ensure pre-release is enabled if needed
-4. Verify the package supports your target framework
+- **Missing preview release**: Make sure **Include prerelease** is checked in the top toolbar.
+- **Private feed package**: Check the **Feed** dropdown to confirm the private source is enabled, or click the gear icon to inspect your sources in [NuGet Configuration](./nuget-configuration/).
+- **Stale results**: Click the **Refresh** button next to the gear icon to reload metadata from your configured feeds.

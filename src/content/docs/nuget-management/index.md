@@ -1,94 +1,51 @@
 ---
 title: NuGet Package Management
+description: browse, install, update, remove, and configure NuGet packages across your .NET solutions in VS Code.
 sidebar:
   order: 1
 ---
 
-Manage your NuGet packages directly from the VS Code environment with comprehensive package management features.
+C# Dev Tools brings a full visual **NuGet Package Manager** directly into Visual Studio Code, paired with quick actions in Solution Explorer and live package assistance inside your `.csproj` files. Whether you are adding a library to a single project, keeping dependencies aligned across a multi-project solution, or authenticating against private corporate feeds, you can handle the entire workflow without leaving the editor.
+
+![NuGet Package Manager overview showing installed packages and package details](./img/nuget-manager-overview.png)
 
 <video src="https://jakubkozera.github.io/vsc-csharp-dev-tools/videos/csharp-dev-tools-nuget-management.mp4" controls></video>
 
-## Overview
+## Opening the NuGet Package Manager
 
-The NuGet Management feature provides a complete package management experience:
+You can launch the NuGet Package Manager from whichever part of VS Code you are already working in:
 
-- **[Browsing NuGet Packages](./browsing-packages/)** - Search and discover packages
-- **[Installing Packages](./installing-packages/)** - Add packages to your projects
-- **[Updating Packages](./updating-packages/)** - Keep packages up to date
-- **[Removing Packages](./removing-packages/)** - Clean up unused packages
-- **[Credential Injection](./credential-injection/)** - Secure access to private feeds
-- **[Package Restore](./package-restore/)** - Restore missing packages
-- **[NuGet Configuration](./nuget-configuration/)** - Manage package sources and settings
+- **Tools view**: In the **C# Dev Tools** sidebar, click **NuGet Package Manager** under **Tools** to open it for the entire solution.
+- **Solution Explorer**: Right-click any project—or its **Dependencies > Packages** node—and choose **NuGet Packages** to open the manager scoped to that project.
+- **Command Palette**: Press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS) and run **NuGet Packages**.
 
-## Accessing the NuGet Manager
+## What you can do
 
-There are several ways to access the NuGet Package Manager:
+The NuGet Package Manager is organized around two main tabs—**Installed** and **Browse**—plus a top toolbar for filtering by **Project**, **Feed**, and **Include prerelease**, and a gear icon that opens the **NuGet Configuration** screen.
 
-1. **Solution Explorer**: Right-click on a project or solution and select "Manage NuGet Packages"
-2. **Command Palette**: Press `Ctrl+Shift+P` and type "NuGet Manager: Open Package Manager"
-3. **Dependencies Node**: Right-click on the "Dependencies" or "Packages" node in the Solution Explorer
+- **[Browsing NuGet Packages](./browsing-packages/)** — Search nuget.org and private feeds, inspect download counts, verification badges, licenses, and per-framework dependencies.
+- **[Installing Packages](./installing-packages/)** — Install packages into one or more projects from the visual manager or using IntelliSense directly inside `.csproj` files.
+- **[Updating Packages](./updating-packages/)** — Filter outdated packages with one click, consolidate mismatched versions across projects, or update right from `.csproj` inline indicators (`✅` / `🆕`) and Quick Fixes (`Ctrl+.`).
+- **[Removing Packages](./removing-packages/)** — Uninstall packages from individual projects or across the entire solution, either in the manager or directly from Solution Explorer.
+- **[Credential Injection for Private Feeds](./credential-injection/)** — Authenticate with Azure Artifacts, GitHub Packages, and other private feeds using VS Code Secret Storage without committing plaintext secrets to `nuget.config`.
+- **[Package Restore Operations](./package-restore/)** — Restore missing packages for a single project or the full solution when cloning a repository or switching branches.
+- **[NuGet Configuration Management](./nuget-configuration/)** — Inspect active `nuget.config` files, toggle or add package sources, configure package source mappings, and manage feed credentials in one place.
 
-## Quick Operations
+## Working directly in Solution Explorer and `.csproj` files
 
-### Quick Package Install
+You do not always need to open the full Package Manager for routine tasks:
 
-From the Solution Explorer:
+- **Solution Explorer**: Expand any project's **Dependencies > Packages** node to see every installed package and its version. Right-click a package to **Update Package Version** or **Remove this package**, or right-click a project to **Restore NuGet packages**.
+- **`.csproj` editor integration**: When you open a `.csproj` file, C# Dev Tools displays live version indicators (`✅` up to date, `🆕` update available) next to each `<PackageReference>`, offers `Ctrl+.` Quick Fixes to switch versions, and provides autocomplete for package names and versions as you type.
+- **Vulnerability checks**: When a solution loads, C# Dev Tools automatically checks referenced packages against the nuget.org vulnerability database, reporting `NU1901`–`NU1904` warnings in the Problems panel and highlighting affected packages in Solution Explorer and the Package Manager. Run **NuGet: Show Vulnerable NuGet Packages** from the Command Palette at any time to review them.
 
-1. Expand a project's "Dependencies" node
-2. Right-click on "Packages"
-3. Select "Add Package"
-4. Search and install packages quickly
+## Useful settings
 
-### Quick Package Update
-
-1. Expand a project's "Packages" node
-2. Right-click on a package
-3. Select "Update Package"
-4. Choose the version to update to
-
-### Quick Package Removal
-
-1. Expand a project's "Packages" node
-2. Right-click on a package
-3. Select "Remove this package"
-4. Confirm the removal
-
-## Package Management in Solution Explorer
-
-The Solution Explorer provides a hierarchical view of your packages:
-
-- Each project has a "Dependencies" node with a "Packages" sub-node
-- Expand the "Packages" node to see all installed NuGet packages
-- Package versions are displayed next to each package name
-- Right-click on any package to view, update, or remove it
-
-## Key Features
-
-### Multi-Project Management
-
-- Install packages to multiple projects simultaneously
-- Update packages across all projects in a solution
-- View package usage across your entire solution
-
-### Version Control
-
-- View available package versions
-- Update to specific versions
-- Downgrade packages when needed
-- Lock package versions
-
-### Private Feed Support
-
-- Configure private NuGet feeds
-- Use credential injection for authenticated feeds
-- Support for Azure Artifacts and other private repositories
-
-## Troubleshooting
-
-If you encounter issues with NuGet packages:
-
-1. Try restoring packages manually
-2. Check the Output panel (`Ctrl+Shift+U`) for NuGet errors
-3. Verify your package sources are accessible
-4. Check for any package conflicts in the Error List
-5. Make sure your projects target compatible frameworks for the packages
+| Setting | Default | What it controls |
+|---|---|---|
+| `csharp-dev-tools.nuget.showVersionDecorators` | `true` | Shows `✅` / `🆕` status indicators next to `<PackageReference>` entries in `.csproj` files. |
+| `csharp-dev-tools.nuget.enableCodeActions` | `true` | Enables `Ctrl+.` Quick Fixes to update package versions directly in `.csproj` files. |
+| `csharp-dev-tools.nuget.enableCompletions` | `true` | Enables IntelliSense autocomplete for package names and versions in `.csproj` files. |
+| `csharp-dev-tools.nuget.checkVulnerabilities` | `true` | Checks solution packages against the nuget.org vulnerability database when a solution loads. |
+| `csharp-dev-tools.nuget.showVulnerabilityNotification` | `true` | Shows a warning toast when a loaded solution contains packages with known vulnerabilities. |
+| `csharp-dev-tools.nuget.persistNuGetCredentials` | `false` | Keeps injected credentials in `nuget.config` after `dotnet` commands finish (leave `false` for security). |

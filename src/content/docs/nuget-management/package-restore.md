@@ -1,83 +1,36 @@
 ---
 title: Package Restore Operations
+description: restore NuGet packages automatically or on demand for a single project or an entire .NET solution in VS Code.
 sidebar:
   order: 7
 ---
 
-Restore missing NuGet packages for your projects.
+Package restore downloads the NuGet packages declared in your `.csproj` (or `Directory.Packages.props`) files and writes the lock/assets metadata that Roslyn and MSBuild rely on for IntelliSense and builds.
 
-## What is Package Restore?
+You will typically restore packages right after cloning a repository, switching branches with updated dependencies, or running a clean build.
 
-Package restore downloads packages referenced in project files but not present locally.
+## Automatic restore
 
-## When to Restore
+C# Dev Tools restores packages automatically when needed—for example, when loading a solution whose restore assets are missing, before running a build, or right after installing or updating a package through the NuGet Package Manager. You can watch live restore progress in the VS Code status bar (for example, `Restoring Restaurants`).
 
-Restore packages when:
+## Manual restore from Solution Explorer
 
-- Cloning a repository
-- After cleaning the solution
-- Package files are missing
-- After changing branches
+Whenever you want to trigger a restore explicitly for a single project or for the whole solution:
 
-## Automatic Restore
+1. Open **Solution Explorer** in the **C# Dev Tools** sidebar.
+2. Right-click the solution node or any project (for example, `Restaurants.Application`).
+3. Select **Restore NuGet packages**.
 
-The extension automatically restores packages:
+![Right-clicking a project in Solution Explorer to run Restore NuGet packages](./img/nuget-solution-explorer-restore.png)
 
-- When opening a solution
-- Before building
-- When adding a project
+If your solution references private feeds, C# Dev Tools automatically runs [Credential Injection](./credential-injection/) before `dotnet restore` starts and cleans up the injected credentials once it finishes.
 
-## Manual Restore
+## Troubleshooting restore failures
 
-### From Solution Explorer
-
-1. Right-click on a project or solution
-2. Select "Restore NuGet packages"
-3. Wait for the restore to complete
-
-### From Command Palette
-
-1. Press `Ctrl+Shift+P`
-2. Type "NuGet: Restore Packages"
-3. Select the command
-
-## Restore Process
-
-During restore:
-
-1. Project files are scanned for package references
-2. Missing packages are identified
-3. Packages are downloaded from sources
-4. Packages are extracted to the local cache
-5. Project references are resolved
-
-## Restore Output
-
-Monitor restore progress:
-
-- Terminal panel shows download progress
-- Output panel shows detailed logs
-- Status bar shows current operation
-
-## Troubleshooting
-
-### Restore Failed
-
-If restore fails:
-
-1. Check internet connectivity
-2. Verify package sources are accessible
-3. Check for authentication issues
-4. Clear NuGet cache and retry:
-   ```bash
-   dotnet nuget locals all --clear
-   ```
-
-### Slow Restore
-
-If restore is slow:
-
-1. Check network speed
-2. Use a local package cache
-3. Mirror packages locally
-4. Configure parallel downloads
+- **Inspect the exact error**: Check the integrated terminal or the **Output** panel (`Ctrl+Shift+U`) for the underlying `dotnet restore` message—most failures point directly to an unreachable feed, a missing package version, or an expired token.
+- **Private feed 401 errors**: Verify your feed credentials in **NuGet Configuration > Feed Credentials** (see [Credential Injection for Private Feeds](./credential-injection/)).
+- **Corrupted or stale local cache**: If a package fails to resolve even though it exists on the feed, clear the local NuGet caches and restore again:
+  ```bash
+  dotnet nuget locals all --clear
+  ```
+- **Wrong package source active**: Check your `nuget.config` hierarchy in [NuGet Configuration Management](./nuget-configuration/) to make sure a `<clear />` element or disabled source is not hiding `nuget.org` or your private feed.

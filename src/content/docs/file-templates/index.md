@@ -1,129 +1,47 @@
 ---
 title: File Templates & Quick File Creation
+description: create c# classes, interfaces, razor files, folders, and json-backed models in seconds using quick add and built-in or custom file templates.
 sidebar:
   order: 1
 ---
 
-Create files quickly with intelligent templates and powerful features including JSON to C# conversion.
+Creating files in a .NET solution should feel effortless. Instead of manually creating folders, typing boilerplate `namespace` declarations, and switching back and forth between the Explorer and the editor, **C# Dev Tools** lets you scaffold single files, multi-file feature slices, or full C# models from raw JSON right from **Solution Explorer**.
 
-## Overview
+![Right-click Add submenu in Solution Explorer showing built-in C#, Web, and configuration templates](./img/file-templates-add-menu.png)
 
-C# Dev Tools provides a comprehensive file creation system:
+## Two Ways to Create Files
 
-- **[Quick Add New File (Shift+F2)](./quick-add/)** - Lightning-fast file creation
-- **[JSON to C# Conversion](./json-to-csharp/)** - Convert JSON to C# classes instantly
-- **[Available Templates](./available-templates/)** - Full list of file templates
-- **[Custom Template Support](./custom-templates/)** - Create your own templates
-- **[Automatic Namespace Detection](./namespace-detection/)** - Smart namespace management
-- **[File Location Context](./file-location-context/)** - Location-aware file creation
+Whether you prefer staying on the keyboard or browsing a menu, both workflows produce clean, namespace-aware code:
 
-## Quick Start
+- **Quick Add (`Shift+F2`)**: Select any project or folder in **Solution Explorer**, press `Shift+F2`, and type one or more filenames, folder paths, or a JSON payload. C# Dev Tools infers the right template from the name and creates everything in a single step.
+- **Solution Explorer `Add >` menu**: Right-click any project or folder and choose **Add New File...** (Quick Add), **Add > Template Item** (for installed `dotnet new` item templates), or pick a specific template such as **Class**, **Interface**, **Record**, **Controller**, or **Razor Component**.
 
-### Basic File Creation
+![Creating an interface and implementation in a new Services folder with Shift+F2](./img/file-templates-quick-add-workflow.gif)
 
-The fastest way to create files:
+## What You Can Do
 
-1. Select a folder or project in Solution Explorer
-2. Press `Shift+F2`
-3. Enter a filename (e.g., `MyClass.cs`)
-4. Press Enter
+- **[Quick Add New File (`Shift+F2`)](./quick-add/)** — Create single files, comma-separated batches, and nested folder structures without leaving the keyboard.
+- **[JSON to C# Conversion](./json-to-csharp/)** — Paste a JSON object directly into Quick Add to generate strongly-typed C# classes or records with configurable attributes.
+- **[Available Templates](./available-templates/)** — Browse every built-in C#, Web, configuration, and solution-level template, plus `.NET` item templates.
+- **[Custom Templates](./custom-templates/)** — Author, edit, import, and export your own reusable templates with placeholders in **C# Dev Tools Settings → Templates**.
+- **[Automatic Namespace Detection](./namespace-detection/)** — Understand how namespaces are calculated from `.csproj` settings and folder hierarchy, and how to switch between file-scoped and block-scoped syntax.
+- **[File Location Context](./file-location-context/)** — See how C# Dev Tools resolves the target folder whether you trigger creation from a project, folder, file, or solution root.
 
-The file is created with appropriate template and namespace.
+## A 10-Second Walkthrough
 
-### JSON to C# Conversion
+Suppose you are adding a new service layer to `Restaurants.Application`:
 
-Convert JSON to C# classes on the fly:
-
-1. Press `Shift+F2`
-2. Enter JSON followed by a class name:
+1. Click `Restaurants.Application` in **Solution Explorer**.
+2. Press `Shift+F2` to open **Quick Add New File(s) or Folder(s)**.
+3. Type:
+   ```text
+   Services/IMenuService.cs, Services/MenuService.cs
    ```
-   {"name":"John","age":30}Person.cs
-   ```
-3. Press Enter
+4. Press `Enter`.
 
-A complete C# class is generated from the JSON structure.
+C# Dev Tools creates the `Services` folder, generates `IMenuService.cs` as an interface and `MenuService.cs` as a class, sets `namespace Restaurants.Application.Services;` automatically, and opens the new file ready to edit.
 
-### Multiple Files at Once
+## Related Documentation
 
-Create multiple files in one operation:
-
-1. Press `Shift+F2`
-2. Enter comma-separated filenames:
-   ```
-   IRepository.cs, Repository.cs, RepositoryTests.cs
-   ```
-3. Press Enter
-
-All three files are created instantly.
-
-## Key Features
-
-### Smart Templates
-
-Templates automatically include:
-
-- Correct namespace based on project and folder
-- Appropriate using statements
-- Standard formatting and conventions
-- File-scoped or traditional namespaces (based on project settings)
-
-### Folder Creation
-
-Create folders by adding a trailing slash:
-
-```
-Models/User.cs
-```
-
-This creates a Models folder and User.cs inside it.
-
-### Complex Structures
-
-Create nested structures:
-
-```
-Features/Authentication/Services/AuthService.cs
-```
-
-All folders are created automatically.
-
-## File Template Types
-
-Available templates include:
-
-- **C# Files**: Class, Interface, Enum, Record, Struct
-- **Web Files**: Controller, Razor Page, Blazor Component
-- **Test Files**: xUnit, NUnit, MSTest test classes
-- **Configuration**: JSON, XML, YAML files
-- **And more...**
-
-See [Available Templates](./available-templates/) for the complete list.
-
-## Advanced Features
-
-### Context-Aware Creation
-
-The extension understands context:
-
-- **In test projects**: Offers test templates
-- **In web projects**: Offers controller and page templates
-- **In class libraries**: Focuses on code templates
-
-### Namespace Intelligence
-
-Namespaces are determined by:
-
-1. Project root namespace
-2. Folder structure within project
-3. .NET naming conventions
-
-No manual namespace adjustment needed!
-
-## Integration with Solution Explorer
-
-File templates integrate seamlessly:
-
-- Right-click any folder to add files
-- Files appear immediately in the tree
-- Solution is automatically updated
-- IntelliSense recognizes new files instantly
+- [Solution Explorer Overview](/solution-explorer/) — Navigate solutions, projects, and folders in a Visual Studio-style tree.
+- [Code Cleanup & Refactoring](/code-quality/) — Format and clean up newly created files automatically.

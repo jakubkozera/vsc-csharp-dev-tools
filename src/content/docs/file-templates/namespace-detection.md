@@ -1,76 +1,49 @@
 ---
 title: Automatic Namespace Detection and Adjustment
+description: automatically generate accurate c# namespaces from project and folder structure and keep them synchronized when files move.
 sidebar:
   order: 6
 ---
 
-Smart namespace management that automatically determines the correct namespace for new files.
+Every C# file you create through **Quick Add** (`Shift+F2`), the **Add >** submenu, or **JSON to C#** receives the right namespace automatically — without you having to check `.csproj` settings or type folder paths by hand.
 
-## How It Works
+![Generated MenuItemDto.cs in src/Restaurants.Application/Dtos showing file-scoped namespace Restaurants.Application.Dtos](./img/file-templates-generated-namespace.png)
 
-When you create a file, the namespace is automatically determined by:
+## How Namespaces Are Calculated
 
-1. **Project Root Namespace**: Read from the .csproj file
-2. **Folder Structure**: Relative path from project root
-3. **.NET Conventions**: Standard naming patterns
+When creating a C# file, C# Dev Tools builds the namespace from two sources:
 
-## Examples
+1. **Project root namespace**: Reads `<RootNamespace>` from the owning `.csproj` file, falling back to the project's filename when `<RootNamespace>` is not explicitly set.
+2. **Relative folder path**: Appends each subfolder between the `.csproj` directory and the new file, separated by dots (`.`).
 
-### Project Root
+| File location | Generated namespace |
+| --- | --- |
+| `src/Restaurants.Application/Startup.cs` | `Restaurants.Application` |
+| `src/Restaurants.Application/Dtos/MenuItemDto.cs` | `Restaurants.Application.Dtos` |
+| `src/Restaurants.Application/Dishes/Commands/CreateDish/CreateDishCommand.cs` | `Restaurants.Application.Dishes.Commands.CreateDish` |
 
-File: `MyProject/MyClass.cs`
-Namespace: `MyProject`
+## File-Scoped vs. Traditional Namespaces
 
-### In Subfolder
+By default, C# Dev Tools emits modern **file-scoped namespaces** (`namespace Restaurants.Application.Dtos;`) for .NET 6+ projects and falls back to **block-scoped namespaces** for older target frameworks.
 
-File: `MyProject/Services/UserService.cs`
-Namespace: `MyProject.Services`
+You can toggle this behavior and configure your preferred Global Usings filename in **C# Dev Tools Settings → Templates**:
 
-### Nested Folders
+![Templates settings showing Use file-scoped namespaces for .NET 6+ and Preferred Global Usings File](./img/file-templates-settings-templates.png)
 
-File: `MyProject/Features/Auth/Services/AuthService.cs`
-Namespace: `MyProject.Features.Auth.Services`
+| Setting | Default | Description |
+| --- | --- | --- |
+| `csharp-dev-tools.templates.useFileScopedNamespaces` | `true` | Emit file-scoped namespaces (`namespace MyApp.Services;`) for .NET 6+ projects instead of block-scoped namespaces. |
+| `csharp-dev-tools.templates.globalUsingsFileName` | `"GlobalUsings.cs"` | Default filename created when using the **Global usings** template. |
+| `csharp-dev-tools.solutionExplorer.autoAdjustNamespaces` | `true` | Automatically update C# namespaces when moving or dragging files and folders in **Solution Explorer**. |
 
-## Namespace Styles
+## Keeping Namespaces in Sync When Moving Files
 
-### File-Scoped Namespaces (Modern)
+Reorganizing folders is much safer when namespaces stay aligned with file locations:
 
-```csharp
-namespace MyProject.Services;
+- **Automatic adjustment on move**: When `csharp-dev-tools.solutionExplorer.autoAdjustNamespaces` is enabled, dragging or cutting-and-pasting `.cs` files (or entire folders) into a different directory in **Solution Explorer** updates their `namespace` declarations automatically.
+- **Manual adjustment**: If you moved files outside Solution Explorer, right-click the file or folder and run the namespace adjustment action from the **Refactor** menu to sync it with its current folder.
 
-public class UserService
-{
-}
-```
+## Related Pages
 
-### Traditional Namespaces
-
-```csharp
-namespace MyProject.Services
-{
-    public class UserService
-    {
-    }
-}
-```
-
-The extension detects your project's style and matches it.
-
-## Manual Adjustment
-
-If a namespace needs correction:
-
-1. Use the "Adjust Namespace" command
-2. The namespace will be updated based on current location
-3. All usings and references remain intact
-
-## Configuration
-
-Namespace behavior respects:
-
-- Project settings
-- EditorConfig
-- C# language version
-- Team conventions
-
-No manual configuration needed - it just works!
+- [Quick Add New File (`Shift+F2`)](./quick-add/) — Create files in nested folders with automatic namespaces.
+- [Custom Templates](./custom-templates/) — Use the `{namespace}` placeholder in your own templates.

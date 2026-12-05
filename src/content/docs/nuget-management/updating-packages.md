@@ -1,105 +1,54 @@
 ---
 title: Updating Packages
+description: find outdated NuGet packages, consolidate versions across projects, and update packages from the manager, Solution Explorer, or .csproj files.
 sidebar:
   order: 4
 ---
 
-Keep your NuGet packages up to date with the latest features and security fixes.
+Keeping dependencies current is much faster when you can see what is outdated at a glance. C# Dev Tools surfaces available updates in three places: the **NuGet Package Manager**, **Solution Explorer**, and directly inside your **`.csproj` files**.
 
-## Checking for Updates
+## Updating from the NuGet Package Manager
 
-### Updates Tab
+In the **Installed** tab, every package with a newer release displays a green upward-arrow badge next to its version. Click the **Update** filter button above the package list to show only outdated packages (the counter shows how many packages have updates available):
 
-1. Open the NuGet Package Manager
-2. Switch to the **Updates** tab
-3. All packages with available updates are listed
+![Filtering outdated packages with the Update filter in NuGet Package Manager](./img/nuget-updating-packages.png)
 
-### Update Indicators
+1. Open the **NuGet Package Manager** on the **Installed** tab and click **Update** to focus on packages with newer versions.
+2. Select a package from the list (for example, `Microsoft.EntityFrameworkCore.SqlServer`).
+3. Pick the target version from the **Version** dropdown in the right-hand details pane.
+4. Click the update/install icon next to the **Version** dropdown to apply it across the selected project scope, or update individual projects under **Projects using this package**.
 
-Packages with updates show:
+### Consolidating versions across projects
 
-- Current version
-- Latest available version
-- Update type (major, minor, patch)
+When two projects in the same solution reference different versions of the same package, a **Consolidate** filter button appears next to **Update**. Click **Consolidate** to isolate those packages, pick a single target version, and align all projects in one place.
 
-## Updating Single Packages
+If your solution has many projects sharing dependencies, you can also run **Migrate to Central Package Management** from the Command Palette to manage versions centrally in `Directory.Packages.props`.
 
-### From NuGet Manager
+## Updating directly in `.csproj` files
 
-1. Go to the Updates tab
-2. Select a package to update
-3. Choose the target version
-4. Select projects to update
-5. Click **Update**
+When you open any `.csproj` file, C# Dev Tools checks each `<PackageReference>` against your configured feeds and displays an inline status badge right next to the version:
 
-### From Solution Explorer
+- `✅` — The package is already on the latest version.
+- `🆕` — A newer version is available.
 
-1. Expand project > Dependencies > Packages
-2. Right-click on a package
-3. Select "Update Package"
-4. Choose the new version
-5. Click Update
+![Inline version indicators in a .csproj file showing newer package versions available](./img/nuget-csproj-decorators.png)
 
-## Updating Multiple Packages
+Place your cursor on any `<PackageReference>` line and press `Ctrl+.` (`Cmd+.` on macOS)—or click the yellow lightbulb—to open the **Quick Fix** version picker. Available versions appear right in the menu with `(latest)` and `(current)` markers so you can upgrade or downgrade in two keystrokes:
 
-To update several packages at once:
+![Using Ctrl+. Quick Fix in a .csproj file to pick a newer NuGet package version](./img/nuget-csproj-quickfix.png)
 
-1. In the Updates tab, check multiple packages
-2. Select the same version for each (if applicable)
-3. Click **Update All Selected**
+You can toggle these editor features independently with `csharp-dev-tools.nuget.showVersionDecorators` and `csharp-dev-tools.nuget.enableCodeActions` (both enabled by default).
 
-## Update Strategies
+## Quick updates from Solution Explorer
 
-### Patch Updates (Recommended)
+For a fast single-project update without opening the full manager:
 
-Update to the latest patch version (e.g., 1.2.3 → 1.2.4):
+1. Expand a project's **Dependencies > Packages** node in **Solution Explorer**.
+2. Right-click the package you want to update and choose **Update Package Version**.
+3. Pick the target version from the quick-pick list.
 
-- Usually safe
-- Contains bug fixes
-- No breaking changes
+![Right-clicking a package in Solution Explorer to update its version or remove it](./img/nuget-solution-explorer-package-menu.png)
 
-### Minor Updates
+## Rolling back an update
 
-Update to the latest minor version (e.g., 1.2.0 → 1.3.0):
-
-- New features added
-- Should be backwards compatible
-- Test thoroughly
-
-### Major Updates
-
-Update to a new major version (e.g., 1.x → 2.x):
-
-- May contain breaking changes
-- Review release notes
-- Test extensively
-- Update code as needed
-
-## Updating Across Solutions
-
-To maintain consistent versions:
-
-1. Update packages solution-wide
-2. Select all projects
-3. Apply the same version
-
-## Troubleshooting
-
-### Update Fails
-
-If an update fails:
-
-1. Check for breaking changes in release notes
-2. Update dependencies first
-3. Verify target framework compatibility
-4. Check for conflicts with other packages
-
-### Rollback
-
-To rollback an update:
-
-1. Open the Installed tab
-2. Select the package
-3. Click the version dropdown
-4. Choose the previous version
-5. Click Install to downgrade
+If a major update introduces breaking changes or a regression, you can downgrade using the exact same workflow: select the package in the **Installed** tab (or press `Ctrl+.` on its `<PackageReference>` in the `.csproj`), pick the previous version, and apply it.

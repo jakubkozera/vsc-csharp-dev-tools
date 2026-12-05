@@ -1,257 +1,73 @@
 ---
 title: JSON to C# Conversion
+description: paste a json object into quick add to generate strongly-typed c# classes or records with configurable serialization attributes.
 sidebar:
   order: 3
 ---
 
-Convert JSON objects to C# classes instantly with intelligent property mapping.
+Hand-writing DTOs and API response models from JSON payloads is tedious and error-prone. With **Quick Add** (`Shift+F2`), you can paste a JSON object directly into the input box and have C# Dev Tools generate clean, namespace-aware C# types on the spot.
 
-## Overview
+![Converting a JSON payload into Dtos/MenuItemDto.cs with Shift+F2](./img/file-templates-json-to-csharp-workflow.gif)
 
-The JSON to C# feature automatically generates C# classes from JSON data, saving time and reducing errors.
+## How to Convert JSON to C#
 
-## Basic Usage
+1. Select the target project or folder in **Solution Explorer**.
+2. Press `Shift+F2` to open **Quick Add New File(s) or Folder(s)**.
+3. Enter an optional folder path, your JSON object, and an optional class filename:
+   ```text
+   Dtos/{"id":1,"name":"Margherita","price":12.50,"isVegetarian":true}MenuItemDto.cs
+   ```
+4. Press `Enter`.
 
-### Simple Conversion
+C# Dev Tools creates the `Dtos` folder (if needed), infers the C# property types, applies your configured namespace style and serialization attributes, and opens `MenuItemDto.cs`:
 
-Press `Shift+F2` and enter:
+![Generated MenuItemDto.cs with automatic namespace and JsonPropertyName attributes](./img/file-templates-generated-namespace.png)
 
-```text
-{"name":"John","age":30}Person.cs
-```
+If you omit the filename after the closing brace (`}`), the generated class defaults to `RootObject.cs`.
 
-Generates:
+## Type Inference & Nested Objects
 
-```csharp
-namespace YourNamespace
-{
-    public class Person
-    {
-        public string Name { get; set; }
-        public int Age { get; set; }
-    }
-}
-```
+The converter inspects each JSON value to pick an appropriate C# type:
 
-### With Folder
+- **Strings**: `"name": "Margherita"` → `string` (or `string?` when nullable types are enabled)
+- **Integers**: `"id": 1` → `int` (or `long` for large integers)
+- **Floating-point numbers**: `"price": 12.50` → `double`
+- **Booleans**: `"isVegetarian": true` → `bool`
+- **Arrays**: `["vegan", "spicy"]` → `List<string>` (or `IReadOnlyList<string>` when read-only lists are enabled)
+- **Nested objects & object arrays**: Generates a dedicated child class for each nested object structure, either in separate `.cs` files or in the same file depending on your settings.
 
-Create in a specific folder:
+JSON property names such as `first_name`, `isVegetarian`, or `email-address` are automatically converted to PascalCase (`FirstName`, `IsVegetarian`, `EmailAddress`) when **Use Pascal Case** is enabled.
 
-```text
-Models/{"name":"John","age":30}User.cs
-```
+## Configuring Code Generation
 
-Generates `User.cs` in the Models folder.
+Open **C# Dev Tools Settings** (click the gear icon in the **Solution Explorer** header) and select the **Quick Add** tab to tailor the generated C# output to your codebase:
 
-### Nested Structures
+![Quick Add Settings showing JSON to C# conversion, attribute decorators, and class options](./img/file-templates-json-settings.png)
 
-For nested folders:
+| Setting | Default | Description |
+| --- | --- | --- |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.usePascalCase` | `true` | Convert JSON property names to PascalCase. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.useFields` | `false` | Generate public fields instead of properties. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.useNullableTypes` | `true` | Emit nullable annotations (`?`) on generated properties. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.addJsonPropertyAttributes` | `true` | Add `Newtonsoft.Json` `[JsonProperty]` attributes. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.nullValueHandlingIgnore` | `false` | Add `NullValueHandling = NullValueHandling.Ignore` to `[JsonProperty]` attributes. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.useJsonPropertyName` | `false` | Add `System.Text.Json.Serialization` `[JsonPropertyName]` attributes instead of `Newtonsoft.Json`. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.generateImmutableClasses` | `false` | Generate immutable classes using constructor parameters and `get`-only properties. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.useRecordTypes` | `false` | Generate C# `record` types instead of `class` types. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.useReadOnlyLists` | `false` | Use `IReadOnlyList<T>` instead of `List<T>` for JSON arrays. |
+| `csharp-dev-tools.quickAdd.jsonToCsharp.generateSeparateFiles` | `true` | Place nested classes in separate `.cs` files rather than a single file. |
 
-```text
-Models/Dto/{"id":1,"name":"Product"}ProductDto.cs
-```
-
-Creates folders and file automatically.
-
-## Supported JSON Features
-
-### Primitive Types
-
-- **Strings**: `"name": "value"` → `string Name`
-- **Numbers**: `"age": 30` → `int Age`
-- **Decimals**: `"price": 19.99` → `decimal Price`
-- **Booleans**: `"active": true` → `bool Active`
-
-### Complex Types
-
-### Null Values
-
-- `"value": null` → `string? Value` (nullable reference types)
-
-### Arrays
-
-- `"tags": ["tag1", "tag2"]` → `List<string> Tags`
-- `"numbers": [1,2,3]` → `List<int> Numbers`
-
-### Nested Objects
-
-```json
-{
-  "user": {
-    "name": "John",
-    "email": "john@example.com"
-  }
-}
-```
-
-Generates two classes: main class and nested User class.
-
-### Mixed Arrays
-
-Arrays with objects:
-
-```json
-{
-  "items": [
-    {"id": 1, "name": "Item1"}
-  ]
-}
-```
-
-Generates Item class and `List<Item>` property.
-
-## Generated Class Features
-
-### Property Naming
-
-JSON keys are converted to Pascal Case:
-
-- `"firstName"` → `FirstName`
-- `"user_name"` → `UserName`
-- `"email-address"` → `EmailAddress`
-
-### Type Inference
-
-Types are intelligently inferred:
-
-- Whole numbers → `int`
-- Decimals → `decimal`
-- ISO dates → `DateTime`
-- Arrays → `List<T>`
-- Nested objects → Custom classes
-
-### Code Quality
-
-Generated code includes:
-
-- Proper formatting
-- Correct namespace
-- XML documentation (optional)
-- Nullable reference types
-- Standard conventions
-
-## Advanced Features
-
-### Multiple JSON Objects
-
-Convert multiple JSON objects:
-
-```text
-{"id":1,"name":"User"}User.cs, {"id":1,"title":"Post"}Post.cs
-```
-
-### Default Class Name
-
-Without specifying a name:
-
-```text
-{"name":"value"}
-```
-
-Creates `RootObject.cs` by default.
-
-### Multiline JSON
-
-For complex JSON, use the full editor:
-
-1. Create a file first
-2. Paste JSON
-3. Use command "Convert JSON to C#"
-
-## Use Cases
-
-### API Response Models
-
-Convert API responses:
-
-1. Copy JSON response
-2. Use Quick Add with JSON
-3. Get C# models instantly
-
-### Configuration Classes
-
-Convert config JSON to strongly-typed classes:
-
-1. Copy appsettings.json section
-2. Generate C# configuration class
-3. Use with Options pattern
-
-### Test Data
-
-Generate test models from sample data:
-
-1. Create test JSON
-2. Convert to C# class
-3. Use in unit tests
-
-## Integration
-
-### With Solution Explorer
-
-Generated classes:
-
-- Appear immediately in tree
-- Have correct namespace
-- Are ready to use
-- Integrate with IntelliSense
-
-### With Existing Code
-
-- Can reference other types
-- Work with dependency injection
-- Serialize back to JSON easily
-
-## Tips
-
-### Better Type Inference
-
-Provide sample data with:
-
-- Realistic values
-- All possible properties
-- Varied data types
-- Array with multiple items
-
-### Naming
-
-Use descriptive class names:
-
-- `UserDto.cs` for DTOs
-- `UserResponse.cs` for API responses
-- `UserViewModel.cs` for view models
-
-### Organizing
-
-Group related models:
-
-```text
-Models/Api/{"..."}UserResponse.cs
-Models/Dto/{"..."}UserDto.cs
-```
+:::tip[Using System.Text.Json?]
+If your project uses `System.Text.Json` (the default in modern .NET) instead of `Newtonsoft.Json`, turn off **Add JsonProperty Attributes** and enable **Use JsonPropertyName (.NET Core)** so generated files compile cleanly without requiring the `Newtonsoft.Json` NuGet package.
+:::
 
 ## Troubleshooting
 
-### Invalid JSON
+- **JSON was treated as a regular filename**: Make sure the JSON starts with `{` and contains a matching `}` (with optional folder prefix ending in `/` before `{`).
+- **Unexpected `Newtonsoft.Json` compiler error**: Disable `csharp-dev-tools.quickAdd.jsonToCsharp.addJsonPropertyAttributes` and enable `csharp-dev-tools.quickAdd.jsonToCsharp.useJsonPropertyName`, or install `Newtonsoft.Json` via the [NuGet Package Manager](/nuget-management/).
+- **Missing or `object` property types**: Provide representative non-null sample values in your JSON payload so the converter can infer exact types.
 
-If JSON is invalid:
+## Related Pages
 
-1. Check for missing quotes
-2. Verify comma placement
-3. Escape special characters
-4. Use online JSON validator
-
-### Wrong Types Generated
-
-If types are incorrect:
-
-1. Provide better sample data
-2. Manually adjust generated class
-3. Use specific values (not null)
-
-### Namespace Issues
-
-If namespace is wrong:
-
-1. Check folder structure
-2. Verify project root namespace
-3. Use namespace adjustment feature
+- [Quick Add New File (`Shift+F2`)](./quick-add/) — Create regular files and folders from the same prompt.
+- [Automatic Namespace Detection](./namespace-detection/) — Control how namespaces are generated for new classes.
