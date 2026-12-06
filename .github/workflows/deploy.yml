@@ -21,9 +21,13 @@ jobs:
     name: Keep legacy GitHub Pages redirect
     runs-on: ubuntu-latest
     steps:
-      - name: Generate redirect pages
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate redirect pages and keep legacy video assets
         run: |
-          mkdir -p redirect-site
+          mkdir -p redirect-site/videos
+          cp public/videos/*.mp4 redirect-site/videos/
           cat <<'EOF' > redirect-site/index.html
           <!doctype html>
           <html lang="en">
