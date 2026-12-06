@@ -22,7 +22,7 @@ Common actions available out of the box:
 Watch Roslyn analyzers, quick fixes, and refactorings surfacing directly in the editor:
 
 <video controls muted playsinline preload="metadata" style="width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid var(--sl-color-gray-5);">
-  <source src="/vsc-csharp-dev-tools/videos/c-sharp-devtools-refactorings2.mp4" type="video/mp4" />
+  <source src="/csharp/videos/c-sharp-devtools-refactorings2.mp4" type="video/mp4" />
   Your browser does not support the video tag.
 </video>
 

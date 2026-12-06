@@ -50,7 +50,7 @@ You can also customize the inlay type-hint color in `settings.json`:
 | `csharp-dev-tools.mcp.http.enabled` | `false` | Enable a loopback-only HTTP endpoint for MCP clients that require a URL. |
 | `csharp-dev-tools.mcp.http.port` | `0` | HTTP port (`0` selects a free port automatically). |
 
-Run **C# Dev Tools: Connect an AI Agent (MCP)…** to enable and configure a client, and read [Security and approvals](/vsc-csharp-dev-tools/ai-agents/security/) before loosening approval defaults.
+Run **C# Dev Tools: Connect an AI Agent (MCP)…** to enable and configure a client, and read [Security and approvals](/csharp/ai-agents/security/) before loosening approval defaults.
 
 ## Workspace overrides and precedence
 

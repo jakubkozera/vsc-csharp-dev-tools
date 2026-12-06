@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jakubkozera.github.io/vsc-csharp-dev-tools/sitemap-index.xml
+Sitemap: https://jakubkozera.dev/csharp/sitemap-index.xml

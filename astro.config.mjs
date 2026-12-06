@@ -7,8 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://jakubkozera.github.io',
-  base: '/vsc-csharp-dev-tools',
+  site: 'https://jakubkozera.dev',
+  base: '/csharp',
   outDir: './build',
   trailingSlash: 'ignore',
   image: {
@@ -43,7 +43,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: 'https://jakubkozera.github.io/vsc-csharp-dev-tools/img/og-image.png',
+            content: 'https://jakubkozera.dev/csharp/img/og-image.png',
           },
         },
         {
@@ -72,7 +72,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:image',
-            content: 'https://jakubkozera.github.io/vsc-csharp-dev-tools/img/og-image.png',
+            content: 'https://jakubkozera.dev/csharp/img/og-image.png',
           },
         },
         {

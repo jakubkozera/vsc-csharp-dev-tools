@@ -1,32 +1,67 @@
-name: Deploy Astro docs to GitHub Pages
+name: Deploy C# Dev Tools Docs
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
-  build-deploy:
+  trigger-main-site-deploy:
+    name: Trigger jakubkozera.dev deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: Build Astro + Starlight site
-        run: npm run build
+      - name: Trigger jakubkozera-dev GitHub Pages workflow
         env:
-          PUBLIC_APPINSIGHTS_CONNECTION_STRING: ${{ secrets.PUBLIC_APPINSIGHTS_CONNECTION_STRING }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          gh workflow run deploy.yml --repo jakubkozera/jakubkozera-dev --ref main
 
-      - name: Deploy to GitHub Pages
+  redirect-legacy-gh-pages:
+    name: Keep legacy GitHub Pages redirect
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate redirect pages
+        run: |
+          mkdir -p redirect-site
+          cat <<'EOF' > redirect-site/index.html
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <title>Redirecting to jakubkozera.dev/csharp/</title>
+            <link rel="canonical" href="https://jakubkozera.dev/csharp/" />
+            <meta http-equiv="refresh" content="0; url=https://jakubkozera.dev/csharp/" />
+            <script>
+              window.location.replace('https://jakubkozera.dev/csharp/' + window.location.search + window.location.hash);
+            </script>
+          </head>
+          <body>
+            <p>Documentation has moved to <a href="https://jakubkozera.dev/csharp/">https://jakubkozera.dev/csharp/</a>.</p>
+          </body>
+          </html>
+          EOF
+          cat <<'EOF' > redirect-site/404.html
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <title>Redirecting to jakubkozera.dev/csharp/</title>
+            <link rel="canonical" href="https://jakubkozera.dev/csharp/" />
+            <script>
+              var subpath = window.location.pathname.replace(/^\/vsc-csharp-dev-tools\/?/, '');
+              window.location.replace('https://jakubkozera.dev/csharp/' + subpath + window.location.search + window.location.hash);
+            </script>
+            <meta http-equiv="refresh" content="0; url=https://jakubkozera.dev/csharp/" />
+          </head>
+          <body>
+            <p>Documentation has moved to <a href="https://jakubkozera.dev/csharp/">https://jakubkozera.dev/csharp/</a>.</p>
+          </body>
+          </html>
+          EOF
+
+      - name: Deploy redirect to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GH_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./redirect-site

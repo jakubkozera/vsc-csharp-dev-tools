@@ -28,8 +28,8 @@ Once C# Dev Tools is installed, you can go from an open folder to a running, deb
 
 ## Where to explore next
 
-- [Solution Explorer](/vsc-csharp-dev-tools/solution-explorer/) — Multi-root workspaces, launch configurations, and `Alt+P` Advanced Search.
-- [NuGet Package Management](/vsc-csharp-dev-tools/nuget-management/) — Search, update, and audit NuGet dependencies visually.
-- [File Templates & Quick File Creation](/vsc-csharp-dev-tools/file-templates/) — `Shift+F2` Quick Add, JSON-to-C#, and custom templates.
-- [Testing Integration](/vsc-csharp-dev-tools/testing-integration/) — Test Explorer, Code Coverage Dashboard, and AI Test Generation.
-- [AI Agents and MCP](/vsc-csharp-dev-tools/ai-agents/) — Wire Claude Code, Codex, Cursor, or Copilot to C# Dev Tools' build, test, diagnostics, and debugging tools.
+- [Solution Explorer](/csharp/solution-explorer/) — Multi-root workspaces, launch configurations, and `Alt+P` Advanced Search.
+- [NuGet Package Management](/csharp/nuget-management/) — Search, update, and audit NuGet dependencies visually.
+- [File Templates & Quick File Creation](/csharp/file-templates/) — `Shift+F2` Quick Add, JSON-to-C#, and custom templates.
+- [Testing Integration](/csharp/testing-integration/) — Test Explorer, Code Coverage Dashboard, and AI Test Generation.
+- [AI Agents and MCP](/csharp/ai-agents/) — Wire Claude Code, Codex, Cursor, or Copilot to C# Dev Tools' build, test, diagnostics, and debugging tools.

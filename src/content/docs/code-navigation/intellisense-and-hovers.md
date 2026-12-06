@@ -29,7 +29,7 @@ Hover over any class, interface, method, parameter, or `var` variable to inspect
 Watch rich LSP hovers with types, signatures, XML docs, and navigation links in action:
 
 <video controls muted playsinline preload="metadata" style="width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid var(--sl-color-gray-5);">
-  <source src="/vsc-csharp-dev-tools/videos/csharp-dev-tools-lsp-hovers2.mp4" type="video/mp4" />
+  <source src="/csharp/videos/csharp-dev-tools-lsp-hovers2.mp4" type="video/mp4" />
   Your browser does not support the video tag.
 </video>
 

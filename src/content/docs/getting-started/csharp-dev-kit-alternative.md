@@ -53,5 +53,5 @@ Yes. C# Dev Tools works directly with standard .NET SDK tooling, `.sln`/`.slnx` 
 
 - [Install C# Dev Tools](./installation)
 - [Set up C# in Cursor, VSCodium, or Windsurf](./cursor-vscodium-windsurf)
-- [Explore the Solution Explorer](/vsc-csharp-dev-tools/solution-explorer/)
-- [Connect AI agents via the C# MCP Server](/vsc-csharp-dev-tools/ai-agents/)
+- [Explore the Solution Explorer](/csharp/solution-explorer/)
+- [Connect AI agents via the C# MCP Server](/csharp/ai-agents/)

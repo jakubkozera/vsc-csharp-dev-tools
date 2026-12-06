@@ -62,4 +62,4 @@ A typical debugging sequence is:
 - Build and test failures are returned as structured results rather than hidden in console output.
 - Long-running calls receive progress updates and may run for up to 10 minutes before the bridge times out.
 
-Some tools change files, run code or start builds and therefore require confirmation. See [Security and approvals](/vsc-csharp-dev-tools/ai-agents/security/).
+Some tools change files, run code or start builds and therefore require confirmation. See [Security and approvals](/csharp/ai-agents/security/).

@@ -24,7 +24,7 @@ Instead of relying only on text search and shell commands, the agent can use the
 - the VS Code debugger and dependency-injected debug runners;
 - your cleanup profiles, `.editorconfig`, editor settings and EF Core migration preferences.
 
-See [Available agent tools](/vsc-csharp-dev-tools/ai-agents/available-tools/) for the complete list.
+See [Available agent tools](/csharp/ai-agents/available-tools/) for the complete list.
 
 ## Connect an agent
 
@@ -92,7 +92,7 @@ The agent starts `csdt-mcp` over standard input/output. The launcher locates the
 
 If the window reloads, the bridge attempts to reconnect once. The launcher and tool manifest are kept outside the extension installation, so an extension update does not require clients to change their configuration.
 
-For clients that can connect only over HTTP, enable the optional local HTTP endpoint as described in [Security and approvals](/vsc-csharp-dev-tools/ai-agents/security/). The standard `csdt-mcp` launcher is preferred for clients that support commands.
+For clients that can connect only over HTTP, enable the optional local HTTP endpoint as described in [Security and approvals](/csharp/ai-agents/security/). The standard `csdt-mcp` launcher is preferred for clients that support commands.
 
 ## Status and management
 

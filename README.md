@@ -6,70 +6,70 @@
 <tr style="border: none;">
 <td style="border: none; vertical-align: top; max-width: 50%;">
 
-### [Solution Explorer](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer)
+### [Solution Explorer](https://jakubkozera.dev/csharp/solution-explorer)
 
-- [Opening Solutions](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/opening-solutions)
-- [Creating Projects](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/creating-projects)
-- [Adding Existing Projects](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/adding-existing-projects)
-- [Multi-root Workspace](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/multi-root-workspace)
-- [Running & Debugging](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/running-debugging)
-- [Advanced Search](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/advanced-search)
-- [Recent Solutions](https://jakubkozera.github.io/vsc-csharp-dev-tools/solution-explorer/recent-solutions)
+- [Opening Solutions](https://jakubkozera.dev/csharp/solution-explorer/opening-solutions)
+- [Creating Projects](https://jakubkozera.dev/csharp/solution-explorer/creating-projects)
+- [Adding Existing Projects](https://jakubkozera.dev/csharp/solution-explorer/adding-existing-projects)
+- [Multi-root Workspace](https://jakubkozera.dev/csharp/solution-explorer/multi-root-workspace)
+- [Running & Debugging](https://jakubkozera.dev/csharp/solution-explorer/running-debugging)
+- [Advanced Search](https://jakubkozera.dev/csharp/solution-explorer/advanced-search)
+- [Recent Solutions](https://jakubkozera.dev/csharp/solution-explorer/recent-solutions)
 
-### [NuGet Package Management](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management)
+### [NuGet Package Management](https://jakubkozera.dev/csharp/nuget-management)
 
-- [Browsing Packages](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/browsing-packages)
-- [Installing Packages](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/installing-packages)
-- [Updating Packages](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/updating-packages)
-- [Removing Packages](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/removing-packages)
-- [Credential Injection](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/credential-injection)
-- [Package Restore](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/package-restore)
-- [NuGet Configuration](https://jakubkozera.github.io/vsc-csharp-dev-tools/nuget-management/nuget-configuration)
+- [Browsing Packages](https://jakubkozera.dev/csharp/nuget-management/browsing-packages)
+- [Installing Packages](https://jakubkozera.dev/csharp/nuget-management/installing-packages)
+- [Updating Packages](https://jakubkozera.dev/csharp/nuget-management/updating-packages)
+- [Removing Packages](https://jakubkozera.dev/csharp/nuget-management/removing-packages)
+- [Credential Injection](https://jakubkozera.dev/csharp/nuget-management/credential-injection)
+- [Package Restore](https://jakubkozera.dev/csharp/nuget-management/package-restore)
+- [NuGet Configuration](https://jakubkozera.dev/csharp/nuget-management/nuget-configuration)
 
-### [Testing Integration](https://jakubkozera.github.io/vsc-csharp-dev-tools/testing-integration)
+### [Testing Integration](https://jakubkozera.dev/csharp/testing-integration)
 
-- [Running & Debugging Tests](https://jakubkozera.github.io/vsc-csharp-dev-tools/testing-integration/running-debugging-tests)
-- [Test Generation](https://jakubkozera.github.io/vsc-csharp-dev-tools/testing-integration/test-generation)
-- [Code Coverage](https://jakubkozera.github.io/vsc-csharp-dev-tools/testing-integration/code-coverage)
-- [SpecFlow Support](https://jakubkozera.github.io/vsc-csharp-dev-tools/testing-integration/specflow-support)
-- [Playwright Integration](https://jakubkozera.github.io/vsc-csharp-dev-tools/testing-integration/playwright-integration)
+- [Running & Debugging Tests](https://jakubkozera.dev/csharp/testing-integration/running-debugging-tests)
+- [Test Generation](https://jakubkozera.dev/csharp/testing-integration/test-generation)
+- [Code Coverage](https://jakubkozera.dev/csharp/testing-integration/code-coverage)
+- [SpecFlow Support](https://jakubkozera.dev/csharp/testing-integration/specflow-support)
+- [Playwright Integration](https://jakubkozera.dev/csharp/testing-integration/playwright-integration)
 
-### [File Templates & Quick File Creation](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates)
+### [File Templates & Quick File Creation](https://jakubkozera.dev/csharp/file-templates)
 
-- [Quick Add (Shift+F2)](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates/quick-add)
-- [JSON to C# Conversion](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates/json-to-csharp)
-- [Available Templates](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates/available-templates)
-- [Custom Templates](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates/custom-templates)
-- [Namespace Detection](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates/namespace-detection)
-- [File Location Context](https://jakubkozera.github.io/vsc-csharp-dev-tools/file-templates/file-location-context)
+- [Quick Add (Shift+F2)](https://jakubkozera.dev/csharp/file-templates/quick-add)
+- [JSON to C# Conversion](https://jakubkozera.dev/csharp/file-templates/json-to-csharp)
+- [Available Templates](https://jakubkozera.dev/csharp/file-templates/available-templates)
+- [Custom Templates](https://jakubkozera.dev/csharp/file-templates/custom-templates)
+- [Namespace Detection](https://jakubkozera.dev/csharp/file-templates/namespace-detection)
+- [File Location Context](https://jakubkozera.dev/csharp/file-templates/file-location-context)
 
-### [Code Navigation & IntelliSense](https://jakubkozera.github.io/vsc-csharp-dev-tools/code-navigation)
+### [Code Navigation & IntelliSense](https://jakubkozera.dev/csharp/code-navigation)
 
-- [Inlay Hints](https://jakubkozera.github.io/vsc-csharp-dev-tools/code-navigation/inlay-hints)
-- [Unused Symbols Detection](https://jakubkozera.github.io/vsc-csharp-dev-tools/code-navigation/unused-symbols)
-- [Code Lens Features](https://jakubkozera.github.io/vsc-csharp-dev-tools/code-navigation/code-lens)
-- [Semantic Colors](https://jakubkozera.github.io/vsc-csharp-dev-tools/code-navigation/semantic-colors)
+- [Inlay Hints](https://jakubkozera.dev/csharp/code-navigation/inlay-hints)
+- [Unused Symbols Detection](https://jakubkozera.dev/csharp/code-navigation/unused-symbols)
+- [Code Lens Features](https://jakubkozera.dev/csharp/code-navigation/code-lens)
+- [Semantic Colors](https://jakubkozera.dev/csharp/code-navigation/semantic-colors)
 
-### [Source Control](https://jakubkozera.github.io/vsc-csharp-dev-tools/source-control)
+### [Source Control](https://jakubkozera.dev/csharp/source-control)
 
-- [GitHub Integration](https://jakubkozera.github.io/vsc-csharp-dev-tools/source-control/github-integration)
-- [Azure DevOps Integration](https://jakubkozera.github.io/vsc-csharp-dev-tools/source-control/azure-devops-integration)
-- [Copilot Code Review](https://jakubkozera.github.io/vsc-csharp-dev-tools/source-control/copilot-code-review)
+- [GitHub Integration](https://jakubkozera.dev/csharp/source-control/github-integration)
+- [Azure DevOps Integration](https://jakubkozera.dev/csharp/source-control/azure-devops-integration)
+- [Copilot Code Review](https://jakubkozera.dev/csharp/source-control/copilot-code-review)
 
-### [Tools](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools)
+### [Tools](https://jakubkozera.dev/csharp/tools)
 
-- [Bookmarks](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools/bookmarks)
-- [Diagrams](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools/diagrams)
-- [Text Tools](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools/text-tools)
-- [UI Tools](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools/ui-tools)
-- [Secret Scanning](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools/secret-scanning)
-- [Runners](https://jakubkozera.github.io/vsc-csharp-dev-tools/tools/runners)
+- [Bookmarks](https://jakubkozera.dev/csharp/tools/bookmarks)
+- [Diagrams](https://jakubkozera.dev/csharp/tools/diagrams)
+- [Text Tools](https://jakubkozera.dev/csharp/tools/text-tools)
+- [UI Tools](https://jakubkozera.dev/csharp/tools/ui-tools)
+- [Secret Scanning](https://jakubkozera.dev/csharp/tools/secret-scanning)
+- [Runners](https://jakubkozera.dev/csharp/tools/runners)
 
-### [AI Agents and MCP](https://jakubkozera.github.io/vsc-csharp-dev-tools/ai-agents)
+### [AI Agents and MCP](https://jakubkozera.dev/csharp/ai-agents)
 
-- [Setup and Client Configuration](https://jakubkozera.github.io/vsc-csharp-dev-tools/ai-agents)
-- [Available Agent Tools](https://jakubkozera.github.io/vsc-csharp-dev-tools/ai-agents/available-tools)
-- [Security and Approvals](https://jakubkozera.github.io/vsc-csharp-dev-tools/ai-agents/security)
+- [Setup and Client Configuration](https://jakubkozera.dev/csharp/ai-agents)
+- [Available Agent Tools](https://jakubkozera.dev/csharp/ai-agents/available-tools)
+- [Security and Approvals](https://jakubkozera.dev/csharp/ai-agents/security)
 
 </td>
 <td style="border: none; vertical-align: top; width: 30%; text-align: center;">
@@ -94,20 +94,20 @@
 
 Roslyn-powered analyzers and quick fixes surface code cleanup opportunities and refactoring actions directly in the editor.
 
-<video src="https://jakubkozera.github.io/vsc-csharp-dev-tools/videos/c-sharp-devtools-refactorings2.mp4" controls></video>
+<video src="https://jakubkozera.dev/csharp/videos/c-sharp-devtools-refactorings2.mp4" controls></video>
 
 **Hovers**
 
 Rich hover tooltips show types, signatures, docs, and navigation links without leaving the current file.
 
-<video src="https://jakubkozera.github.io/vsc-csharp-dev-tools/videos/csharp-dev-tools-lsp-hovers2.mp4" controls></video>
+<video src="https://jakubkozera.dev/csharp/videos/csharp-dev-tools-lsp-hovers2.mp4" controls></video>
 
 
 ### NuGet Management
 
 The built-in NuGet Package Manager allows you to easily browse, install, update, and manage NuGet packages directly within VS Code.
 
-<video src="https://jakubkozera.github.io/vsc-csharp-dev-tools/videos/csharp-dev-tools-nuget-management.mp4" controls></video>
+<video src="https://jakubkozera.dev/csharp/videos/csharp-dev-tools-nuget-management.mp4" controls></video>
 
 ### Advanced Search
 

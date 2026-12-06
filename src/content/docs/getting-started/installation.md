@@ -25,7 +25,7 @@ Installing **C# Dev Tools** takes less than a minute and works in both VS Code a
 2. Search for **C# Dev Tools**.
 3. Click **Install**.
 
-Need to install in an air-gapped environment? See [Offline Installation](/vsc-csharp-dev-tools/advanced/offline-installation/).
+Need to install in an air-gapped environment? See [Offline Installation](/csharp/advanced/offline-installation/).
 
 ## Verify your setup
 
@@ -33,4 +33,4 @@ Open any folder containing a `.sln` or `.slnx` solution and click the **C#** ico
 
 ![C# Dev Tools loaded on the Restaurants solution with Solution Explorer, Tools, and C# IntelliSense active](./img/getting-started-workspace.png)
 
-If something looks off, reload VS Code (`Ctrl+Shift+P` → **Developer: Reload Window**) and check **Output (`Ctrl+Shift+U`) → C# Dev Tools**, or visit [Support](/vsc-csharp-dev-tools/advanced/support/).
+If something looks off, reload VS Code (`Ctrl+Shift+P` → **Developer: Reload Window**) and check **Output (`Ctrl+Shift+U`) → C# Dev Tools**, or visit [Support](/csharp/advanced/support/).

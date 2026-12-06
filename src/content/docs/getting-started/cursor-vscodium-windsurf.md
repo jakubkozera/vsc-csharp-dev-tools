@@ -44,10 +44,10 @@ C# Dev Tools runs a workspace-scoped **Model Context Protocol (MCP)** server so 
 - Find exact symbol usages across `.cs` and `.razor` files
 - Build solutions, run specific unit tests, and debug with breakpoints
 
-Follow the [AI Agents and MCP setup guide](/vsc-csharp-dev-tools/ai-agents/) to connect your client in one click.
+Follow the [AI Agents and MCP setup guide](/csharp/ai-agents/) to connect your client in one click.
 
 ## Related Guides
 
 - [C# Dev Kit Alternative Comparison](./csharp-dev-kit-alternative)
 - [Quick Start Guide](./quick-start)
-- [Offline Installation (air-gapped networks)](/vsc-csharp-dev-tools/advanced/offline-installation/)
+- [Offline Installation (air-gapped networks)](/csharp/advanced/offline-installation/)

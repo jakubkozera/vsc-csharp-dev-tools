@@ -9,7 +9,7 @@ C# Dev Tools brings a full visual **NuGet Package Manager** directly into Visual
 
 ![NuGet Package Manager overview showing installed packages and package details](./img/nuget-manager-overview.png)
 
-<video src="https://jakubkozera.github.io/vsc-csharp-dev-tools/videos/csharp-dev-tools-nuget-management.mp4" controls></video>
+<video src="/csharp/videos/csharp-dev-tools-nuget-management.mp4" controls></video>
 
 ## Opening the NuGet Package Manager
 

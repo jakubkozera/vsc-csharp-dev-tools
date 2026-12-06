@@ -4,9 +4,9 @@ import { ClientRouter } from 'astro:transitions';
 
 const connectionString = import.meta.env.PUBLIC_APPINSIGHTS_CONNECTION_STRING || '';
 
-const siteRoot = 'https://jakubkozera.github.io/vsc-csharp-dev-tools/';
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://jakubkozera.github.io').toString();
-const normalizedPath = Astro.url.pathname.replace(/^\/vsc-csharp-dev-tools\/?/, '').replace(/\/$/, '');
+const siteRoot = 'https://jakubkozera.dev/csharp/';
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://jakubkozera.dev').toString();
+const normalizedPath = Astro.url.pathname.replace(/^\/csharp\/?/, '').replace(/\/$/, '');
 const isHome = normalizedPath === '';
 const entryTitle = Astro.locals.starlightRoute?.entry?.data?.title ?? 'C# Dev Tools';
 
