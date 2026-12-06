@@ -17,6 +17,40 @@
   margin-block: 0.25em;
 }
 
+.sl-markdown-content a.marketplace-cta,
+.sl-markdown-content a.marketplace-cta:visited {
+  color: #ffffff !important;
+  background-color: #08675f !important;
+  border-color: #064e44 !important;
+  box-shadow: 0 0 0 1px #064e44;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.sl-markdown-content a.marketplace-cta:hover {
+  color: #ffffff !important;
+  background-color: #054f49 !important;
+  border-color: #054f49 !important;
+  transform: translateY(-1px);
+}
+
+.sl-markdown-content a.marketplace-cta:focus-visible {
+  outline: 3px solid #0b7f74;
+  outline-offset: 3px;
+}
+
+:root[data-theme='dark'] .sl-markdown-content a.marketplace-cta,
+:root[data-theme='dark'] .sl-markdown-content a.marketplace-cta:visited {
+  color: #062c28 !important;
+  background-color: #2dd4bf !important;
+  border-color: #5eead4 !important;
+}
+
+:root[data-theme='dark'] .sl-markdown-content a.marketplace-cta:hover {
+  color: #062c28 !important;
+  background-color: #5eead4 !important;
+  border-color: #99f6e4 !important;
+}
+
 /* Fonts — Inter for UI, JetBrains Mono for code */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
