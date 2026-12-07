@@ -1,9 +1,15 @@
 ---
 title: Changelog
-description: Full release history and changelog for C# Dev Tools for VS Code, Cursor, and VSCodium — new features, LSP improvements, and bug fixes.
+description: History of changes in C# Dev Tools
 ---
 
 # Change Log
+
+## [1.17.7] - 2026-12-07
+
+### Fixed
+
+- **Multiple `commandLineArgs` in `launchSettings.json` (#301)**: Debugging a project in VSCodium and other VS Code forks now splits `commandLineArgs` from `launchSettings.json` into individual arguments (respecting quoted strings, escaped quotes, and whitespace) instead of passing the entire string as a single argument.
 
 ## [1.17.6] - 2026-12-05
 
