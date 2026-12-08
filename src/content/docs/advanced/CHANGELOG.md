@@ -5,6 +5,20 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.18.0] - 2026-12-08
+
+### Improved
+
+- **Language Server — Lower CPU Usage and Faster Editing**: Optimized background analysis, semantic highlighting, code actions, and startup warm-up in the Roslyn language server without disabling any analyzers (Roslyn, Roslynator, Meziantou, and C# Dev Tools remain fully active). Active editing uses significantly less CPU with lower startup spikes, semantic highlighting and quick fixes respond faster during rapid edits, and two-stage diagnostics report compiler errors promptly while deferring heavier analyzers briefly while you type.
+- **Language Server — Lower Idle Memory Usage**: The language server now compacts managed memory and trims transient analyzer caches after startup warm-up and during periods of inactivity (including releasing native heap memory on Linux), reducing steady-state RAM usage on medium and large solutions.
+
+### Fixed
+
+- **Orphaned Language Server Processes on Exit or Restart**: Closing VS Code, reloading a window, or restarting the C# language server now waits for the server to shut down cleanly and terminates any lingering server process tree across Windows, Linux, and macOS. Concurrent restart requests are also serialized so multiple server instances are not spawned.
+- **Pull Request Diff Viewer — Syntax Highlighting, Theme Colors, and Layout**: C# and JSON files in the Pull Request diff viewer now render with full syntax highlighting and theme-aware colors across light, dark, and high-contrast themes. Diff models are also cleaned up reliably when switching files or closing views, and the Files tab layout no longer overflows horizontally.
+- **React Webview Asset Loading**: Webviews now rewrite all root-relative script and stylesheet asset paths consistently, preventing missing styles or language-chunk assets in React-based views.
+- **Debugger Executable Permissions on Linux and macOS**: Setting executable permissions on downloaded debugger binaries now uses native filesystem operations instead of shell commands, working reliably even when installation paths contain spaces or special characters while leaving non-executable files untouched.
+
 ## [1.17.7] - 2026-12-07
 
 ### Fixed
