@@ -5,6 +5,38 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.18.3] - 2026-12-09
+
+### Fixed
+
+- **Language Server Background Update Deleting Active Binaries (#303)**: Background downloads of a newer language server version no longer delete the currently running fallback version's folder mid-session (which caused assembly-loading errors such as `Could not load file or assembly` on Linux/macOS until reload). Old language server versions are now cleaned up on the next startup after the new version is active.
+
+## [1.18.2] - 2026-12-08
+
+### Improved
+
+- **Razor & C# Formatting — Inline Expressions, Templates, and Brace Blank Lines (#177)**:
+  - C# inside implicit Razor expressions with arguments in markup (e.g. `@Line("First", 1)`, `<span>@Format(Count, "x")</span>`) and inside Razor blocks (`@foreach`, `@if`) is now formatted using Roslyn C# rules.
+  - Template declarations inside `@{ }` blocks (e.g. `RenderFragment<string> card = text => @<p>@text</p>;`) and multi-line Razor templates inside `@code` (e.g. `@<ul>...</ul>`, `@<li>...</li>` with nested `@foreach`/`@if` headers and expressions) are now formatted.
+  - Blank lines directly after `{` and directly before `}` are now removed consistently across Razor markup blocks (`@if`, `@{ }`, etc.), `@code` blocks, and `.cs` files (while preserving blank lines inside strings, comments, `<pre>`, and `<textarea>`).
+
+### Fixed
+
+- **Razor Syntax Highlighting for Multi-Line Inline Templates**: Opening tag `>` characters in inline Razor templates (`@<ul>`, `@<li>`, `@<Component>`) now receive proper HTML tag punctuation scopes, and Razor control structures (`@foreach (...)`, `@if (...)`) inside multi-line inline templates are tokenized as C# instead of being swallowed as tag attributes.
+
+## [1.18.1] - 2026-12-08
+
+### Added
+
+- **Dynamic Multi-Level File Nesting in Solution Explorer (#302)**: Side-by-side files are now nested dynamically across multiple levels without hardcoding every extension — including `<Name>.cs.*` assets (such as `.cs.less` → `.cs.css` → `.cs.css.map`, `.cs.ts` → `.cs.js` → `.cs.js.map`, `.cs.DarkMode.less`, `.cs.html`), compiled web assets, Razor/Blazor/XAML code-behind, and infix files (`appsettings.*.json`, `*.Designer.cs`).
+- **Always Rename / Delete Nested Files Options**: Renaming or deleting a parent file with nested child files now offers **Always rename nested files** and **Always delete nested files** actions, persisted via new settings `csharp-dev-tools.fileManagement.alwaysRenameNestedFiles` and `csharp-dev-tools.fileManagement.alwaysDeleteNestedFiles` (also available in Solution Explorer settings under File Management).
+
+### Improved
+
+- **Alphabetical File Ordering in Solution Explorer (#302)**: Files in a folder are now sorted alphabetically by name across all file types instead of being grouped by internal category buckets.
+- **Outline First for C# Files with Nested Children**: Expanding a `.cs` file that has nested child files now displays its C# outline symbols first (when outline is enabled), followed by its nested files, matching Visual Studio.
+- **Instant Multi-Level Reveal & Parent Lookup**: Solution Explorer indexes nested parent relationships per directory in memory so `getParent()` and active-file reveal resolve deeply nested files in O(1) without repeated directory scans.
+
 ## [1.18.0] - 2026-12-08
 
 ### Improved
