@@ -5,6 +5,28 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.18.6] - 2026-12-11
+
+### Added
+
+- **Rebuild Solution Command in Command Palette (#305)**: Added `C# Solution Explorer: Rebuild Solution` (`solutionViewer.rebuildSolution`) to the Command Palette, running a non-incremental rebuild (`dotnet build --no-incremental`) with the active build configuration and target framework just like `Build Solution`.
+
+### Fixed
+
+- **Broken & Context-Only Build Commands in Command Palette (#305)**: Removed the obsolete `C# Solution Explorer: Rebuild Debug Configurations` command (which always failed with `No solution is currently loaded.`) and hid tree-context-only Solution Explorer actions (`Build`, `Rebuild`, `Clean`, `Restore NuGet packages`) from the Command Palette so only runnable solution-level commands appear there.
+
+## [1.18.5] - 2026-12-10
+
+### Fixed
+
+- **Format Document for Standalone C# Files Outside a Project (#177)**: Formatting a `.cs` or `.csx` file that does not belong to any loaded project (as well as untitled C# buffers) now formats the document using Roslyn instead of returning no edits (`already formatted`). Full-document, range, and on-type formatting all work for standalone C# files, using the live editor buffer when open and honoring any `.editorconfig` files in parent directories (falling back to VS Code's indentation settings).
+
+## [1.18.4] - 2026-12-10
+
+### Fixed
+
+- **Executable Test Projects Shown as Runnable Programs (#304)**: Test projects using Microsoft Testing Platform (such as `MSTest.Sdk`, `xunit.v3*`, or `TUnit` with `<OutputType>Exe</OutputType>`) are now consistently classified as test projects across Solution Explorer and Startup Project Manager. They are no longer listed as startup projects or shown with Run/Debug Program context actions (which previously failed with `Failed to find complete project info with framework version` when the project also referenced packages like `Microsoft.AspNetCore.Mvc.Testing`).
+
 ## [1.18.3] - 2026-12-09
 
 ### Fixed
