@@ -1,1 +1,6 @@
-{}
+{
+    "json.maxItemsComputed": 500000,
+    "githubPullRequests.ignoredPullRequestBranches": [
+        "main"
+    ]
+}
