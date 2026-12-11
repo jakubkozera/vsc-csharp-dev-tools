@@ -1,6 +1,5 @@
 {
-    "json.maxItemsComputed": 500000,
-    "githubPullRequests.ignoredPullRequestBranches": [
-        "main"
-    ]
+  "json.maxItemsComputed": 5000000,
+  "githubPullRequests.ignoredPullRequestBranches": ["main"],
+  "markdown.validate.enabled": true,
 }
