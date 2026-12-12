@@ -43,6 +43,6 @@ If hints do not appear, check that the C# language server has finished loading y
 
 ## Related pages
 
-- [C# Support](./index/)
-- [IntelliSense & Hovers](./intellisense-and-hovers/)
-- [Semantic Colors](./semantic-colors/)
+- [C# Support](/csharp/code-navigation/)
+- [IntelliSense & Hovers](/csharp/code-navigation/intellisense-and-hovers/)
+- [Semantic Colors](/csharp/code-navigation/semantic-colors/)

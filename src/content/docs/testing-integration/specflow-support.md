@@ -33,5 +33,5 @@ public class UserSteps
 
 ## Related pages
 
-- [Running and Debugging Tests](./running-debugging-tests/)
-- [Quick Add New File](../file-templates/quick-add/)
+- [Running and Debugging Tests](/csharp/testing-integration/running-debugging-tests/)
+- [Quick Add New File](/csharp/file-templates/quick-add/)

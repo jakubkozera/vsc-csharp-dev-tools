@@ -105,5 +105,5 @@ And a page that renders those cards with code-behind in `Dashboard.razor.cs`:
 
 ## Explore Blazor & Razor features
 
-1. **[IntelliSense, Highlighting & Navigation](./intellisense-and-highlighting)** — Component and parameter autocomplete, `[EditorRequired]` snippets, semantic colors, rich hovers, Go to Definition, and breadcrumbs.
-2. **[Analyzers, Quick Fixes, Refactoring & Formatting](./refactorings-and-analyzers)** — Built-in Blazor diagnostic rules (`MA0115`–`MA0187`), one-keystroke quick fixes, Roslyn refactorings inside `@code`, cross-file rename, and Razor document formatting.
+1. **[IntelliSense, Highlighting & Navigation](/csharp/blazor-razor/intellisense-and-highlighting/)** — Component and parameter autocomplete, `[EditorRequired]` snippets, semantic colors, rich hovers, Go to Definition, and breadcrumbs.
+2. **[Analyzers, Quick Fixes, Refactoring & Formatting](/csharp/blazor-razor/refactorings-and-analyzers/)** — Built-in Blazor diagnostic rules (`MA0115`–`MA0187`), one-keystroke quick fixes, Roslyn refactorings inside `@code`, cross-file rename, and Razor document formatting.

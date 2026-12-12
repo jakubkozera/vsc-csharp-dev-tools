@@ -23,14 +23,14 @@ Whenever you want to trigger a restore explicitly for a single project or for th
 
 ![Right-clicking a project in Solution Explorer to run Restore NuGet packages](./img/nuget-solution-explorer-restore.png)
 
-If your solution references private feeds, C# Dev Tools automatically runs [Credential Injection](./credential-injection/) before `dotnet restore` starts and cleans up the injected credentials once it finishes.
+If your solution references private feeds, C# Dev Tools automatically runs [Credential Injection](/csharp/nuget-management/credential-injection/) before `dotnet restore` starts and cleans up the injected credentials once it finishes.
 
 ## Troubleshooting restore failures
 
 - **Inspect the exact error**: Check the integrated terminal or the **Output** panel (`Ctrl+Shift+U`) for the underlying `dotnet restore` message—most failures point directly to an unreachable feed, a missing package version, or an expired token.
-- **Private feed 401 errors**: Verify your feed credentials in **NuGet Configuration > Feed Credentials** (see [Credential Injection for Private Feeds](./credential-injection/)).
+- **Private feed 401 errors**: Verify your feed credentials in **NuGet Configuration > Feed Credentials** (see [Credential Injection for Private Feeds](/csharp/nuget-management/credential-injection/)).
 - **Corrupted or stale local cache**: If a package fails to resolve even though it exists on the feed, clear the local NuGet caches and restore again:
   ```bash
   dotnet nuget locals all --clear
   ```
-- **Wrong package source active**: Check your `nuget.config` hierarchy in [NuGet Configuration Management](./nuget-configuration/) to make sure a `<clear />` element or disabled source is not hiding `nuget.org` or your private feed.
+- **Wrong package source active**: Check your `nuget.config` hierarchy in [NuGet Configuration Management](/csharp/nuget-management/nuget-configuration/) to make sure a `<clear />` element or disabled source is not hiding `nuget.org` or your private feed.

@@ -48,6 +48,6 @@ Follow the [AI Agents and MCP setup guide](/csharp/ai-agents/) to connect your c
 
 ## Related Guides
 
-- [C# Dev Kit Alternative Comparison](./csharp-dev-kit-alternative)
-- [Quick Start Guide](./quick-start)
+- [C# Dev Kit Alternative Comparison](/csharp/getting-started/csharp-dev-kit-alternative/)
+- [Quick Start Guide](/csharp/getting-started/quick-start/)
 - [Offline Installation (air-gapped networks)](/csharp/advanced/offline-installation/)

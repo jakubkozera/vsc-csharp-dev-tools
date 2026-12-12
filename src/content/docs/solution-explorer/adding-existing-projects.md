@@ -39,6 +39,6 @@ If you want to unlink a project from the solution without deleting its files fro
 
 ## Related pages
 
-- [Creating New Projects](./creating-projects/)
-- [Opening Solutions](./opening-solutions/)
-- [Running and Debugging](./running-debugging/)
+- [Creating New Projects](/csharp/solution-explorer/creating-projects/)
+- [Opening Solutions](/csharp/solution-explorer/opening-solutions/)
+- [Running and Debugging](/csharp/solution-explorer/running-debugging/)

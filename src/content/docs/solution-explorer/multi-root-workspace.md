@@ -43,6 +43,6 @@ Both solutions load automatically into Solution Explorer — even when one uses 
 
 ## Related pages
 
-- [Opening Solutions](./opening-solutions/)
-- [Running and Debugging](./running-debugging/)
-- [Recent Solutions](./recent-solutions/)
+- [Opening Solutions](/csharp/solution-explorer/opening-solutions/)
+- [Running and Debugging](/csharp/solution-explorer/running-debugging/)
+- [Recent Solutions](/csharp/solution-explorer/recent-solutions/)

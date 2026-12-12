@@ -26,5 +26,5 @@ Use **Quick Add** (`Shift+F2`) or right-click a folder in Solution Explorer → 
 
 ## Related pages
 
-- [Running and Debugging Tests](./running-debugging-tests/)
-- [File Templates & Quick File Creation](../file-templates/)
+- [Running and Debugging Tests](/csharp/testing-integration/running-debugging-tests/)
+- [File Templates & Quick File Creation](/csharp/file-templates/)

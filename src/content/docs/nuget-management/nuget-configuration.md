@@ -46,7 +46,7 @@ Common source URLs include:
 
 ## Example `nuget.config`
 
-Keep your solution's `nuget.config` in source control **without** plaintext passwords, and let [Credential Injection](./credential-injection/) supply tokens from VS Code Secret Storage at runtime:
+Keep your solution's `nuget.config` in source control **without** plaintext passwords, and let [Credential Injection](/csharp/nuget-management/credential-injection/) supply tokens from VS Code Secret Storage at runtime:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>

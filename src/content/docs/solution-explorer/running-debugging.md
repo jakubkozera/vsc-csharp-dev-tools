@@ -61,6 +61,6 @@ Once paused at a breakpoint, you get the full VS Code debugger plus C#-specific 
 
 ## Related pages
 
-- [Testing Integration](../testing-integration/)
-- [Runners](../tools/runners/)
-- [Configuration & Settings](../configuration/settings/)
+- [Testing Integration](/csharp/testing-integration/)
+- [Runners](/csharp/tools/runners/)
+- [Configuration & Settings](/csharp/configuration/settings/)

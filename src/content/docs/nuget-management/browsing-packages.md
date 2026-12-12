@@ -38,5 +38,5 @@ When you switch back to the **Installed** tab, the same search box acts as an in
 ## When a package does not show up
 
 - **Missing preview release**: Make sure **Include prerelease** is checked in the top toolbar.
-- **Private feed package**: Check the **Feed** dropdown to confirm the private source is enabled, or click the gear icon to inspect your sources in [NuGet Configuration](./nuget-configuration/).
+- **Private feed package**: Check the **Feed** dropdown to confirm the private source is enabled, or click the gear icon to inspect your sources in [NuGet Configuration](/csharp/nuget-management/nuget-configuration/).
 - **Stale results**: Click the **Refresh** button next to the gear icon to reload metadata from your configured feeds.

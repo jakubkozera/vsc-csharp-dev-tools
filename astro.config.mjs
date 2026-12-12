@@ -150,7 +150,7 @@ export default defineConfig({
         },
         {
           label: 'Feedback',
-          link: '/feedback',
+          link: '/feedback/',
         },
       ],
     }),

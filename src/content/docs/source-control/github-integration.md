@@ -29,5 +29,5 @@ Manage GitHub pull requests without leaving your editor — from creating draft 
 
 ## Related pages
 
-- [Azure DevOps Integration](./azure-devops-integration/)
-- [GitHub Copilot Code Review](./copilot-code-review/)
+- [Azure DevOps Integration](/csharp/source-control/azure-devops-integration/)
+- [GitHub Copilot Code Review](/csharp/source-control/copilot-code-review/)

@@ -315,19 +315,19 @@ public void HelperMethod()
 
 - Create tests from Risk Hotspots table
 - AI-powered test creation for low-coverage classes
-- See [Test Generation](./test-generation/)
+- See [Test Generation](/csharp/testing-integration/test-generation/)
 
 ### Test Explorer
 
 - Run tests with coverage from Test Explorer
 - View coverage status in test tree
-- See [Running and Debugging Tests](./running-debugging-tests/)
+- See [Running and Debugging Tests](/csharp/testing-integration/running-debugging-tests/)
 
 ### Solution Explorer
 
 - Right-click test projects → "Run Tests with Coverage"
 - Access coverage from project context menu
-- See [Solution Explorer](../solution-explorer/)
+- See [Solution Explorer](/csharp/solution-explorer/)
 
 ## Advanced Features
 
@@ -387,10 +387,10 @@ Track coverage over time:
 
 ## Related Documentation
 
-- [Running and Debugging Tests](./running-debugging-tests/) - Test execution basics
-- [Test Generation](./test-generation/) - Create tests with AI
-- [SpecFlow Support](./specflow-support/) - BDD testing coverage
-- [Playwright Integration](./playwright-integration/) - E2E test coverage
+- [Running and Debugging Tests](/csharp/testing-integration/running-debugging-tests/) - Test execution basics
+- [Test Generation](/csharp/testing-integration/test-generation/) - Create tests with AI
+- [SpecFlow Support](/csharp/testing-integration/specflow-support/) - BDD testing coverage
+- [Playwright Integration](/csharp/testing-integration/playwright-integration/) - E2E test coverage
 
 ## Additional Resources
 

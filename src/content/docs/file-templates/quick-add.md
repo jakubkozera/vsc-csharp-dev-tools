@@ -90,7 +90,7 @@ Dishes/Commands/CreateDishCommand.cs, Dishes/Commands/CreateDishCommandHandler.c
 
 ### JSON Payload Straight to C#
 
-You can also paste a JSON object directly into Quick Add — see [JSON to C# Conversion](./json-to-csharp/) for full details:
+You can also paste a JSON object directly into Quick Add — see [JSON to C# Conversion](/csharp/file-templates/json-to-csharp/) for full details:
 
 ```text
 Dtos/{"id":1,"name":"Margherita","price":12.50,"isVegetarian":true}MenuItemDto.cs
@@ -104,6 +104,6 @@ Dtos/{"id":1,"name":"Margherita","price":12.50,"isVegetarian":true}MenuItemDto.c
 
 ## Next Steps
 
-- [JSON to C# Conversion](./json-to-csharp/) — Turn API payloads into C# classes from the same `Shift+F2` prompt.
-- [Available Templates](./available-templates/) — Explore all built-in templates and solution-level items.
-- [Automatic Namespace Detection](./namespace-detection/) — Configure file-scoped vs. block-scoped namespaces.
+- [JSON to C# Conversion](/csharp/file-templates/json-to-csharp/) — Turn API payloads into C# classes from the same `Shift+F2` prompt.
+- [Available Templates](/csharp/file-templates/available-templates/) — Explore all built-in templates and solution-level items.
+- [Automatic Namespace Detection](/csharp/file-templates/namespace-detection/) — Configure file-scoped vs. block-scoped namespaces.

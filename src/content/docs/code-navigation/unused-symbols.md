@@ -40,6 +40,6 @@ Toggle or adjust the fade level in **C# Dev Tools Settings → Editor** or VS Co
 
 ## Related pages
 
-- [C# Support](./index/)
-- [Analyzers, Refactorings & Code Cleanup](./refactorings-and-analyzers/)
-- [Code Lens](./code-lens/)
+- [C# Support](/csharp/code-navigation/)
+- [Analyzers, Refactorings & Code Cleanup](/csharp/code-navigation/refactorings-and-analyzers/)
+- [Code Lens](/csharp/code-navigation/code-lens/)

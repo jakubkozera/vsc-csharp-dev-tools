@@ -34,5 +34,5 @@ Different nodes in **Solution Explorer** expose the creation actions that make s
 
 ## Related Pages
 
-- [Quick Add New File (`Shift+F2`)](./quick-add/) — Master the keyboard-first creation syntax.
-- [Automatic Namespace Detection](./namespace-detection/) — See how target folder paths map directly to C# namespaces.
+- [Quick Add New File (`Shift+F2`)](/csharp/file-templates/quick-add/) — Master the keyboard-first creation syntax.
+- [Automatic Namespace Detection](/csharp/file-templates/namespace-detection/) — See how target folder paths map directly to C# namespaces.

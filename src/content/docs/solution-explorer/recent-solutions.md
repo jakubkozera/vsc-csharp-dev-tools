@@ -32,5 +32,5 @@ Fine-tune how history is kept in VS Code Settings (`Ctrl+,`):
 
 ## Related pages
 
-- [Opening Solutions](./opening-solutions/)
-- [Multi-root Workspace Support](./multi-root-workspace/)
+- [Opening Solutions](/csharp/solution-explorer/opening-solutions/)
+- [Multi-root Workspace Support](/csharp/solution-explorer/multi-root-workspace/)

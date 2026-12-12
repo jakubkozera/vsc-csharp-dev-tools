@@ -21,6 +21,6 @@ Building Blazor components, Razor views, or WPF/MAUI styles often means tweaking
 
 ## Related pages
 
-- [Tools Overview](./index/)
-- [Text Tools](./text-tools/)
-- [Diagrams](./diagrams/)
+- [Tools Overview](/csharp/tools/)
+- [Text Tools](/csharp/tools/text-tools/)
+- [Diagrams](/csharp/tools/diagrams/)

@@ -60,5 +60,5 @@ You can preview the exact source of every built-in template — and add your own
 
 ## Related Pages
 
-- [Custom Templates](./custom-templates/) — Create, import, and export your own reusable templates.
-- [Quick Add New File (`Shift+F2`)](./quick-add/) — Let C# Dev Tools pick the template automatically from your filename.
+- [Custom Templates](/csharp/file-templates/custom-templates/) — Create, import, and export your own reusable templates.
+- [Quick Add New File (`Shift+F2`)](/csharp/file-templates/quick-add/) — Let C# Dev Tools pick the template automatically from your filename.

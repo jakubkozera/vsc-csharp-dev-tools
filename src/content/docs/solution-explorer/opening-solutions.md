@@ -51,7 +51,7 @@ Solution Explorer watches the file system and updates automatically whenever fil
 
 ## Related pages
 
-- [Creating New Projects](./creating-projects/)
-- [Adding Existing Projects](./adding-existing-projects/)
-- [Multi-root Workspace Support](./multi-root-workspace/)
-- [Recent Solutions](./recent-solutions/)
+- [Creating New Projects](/csharp/solution-explorer/creating-projects/)
+- [Adding Existing Projects](/csharp/solution-explorer/adding-existing-projects/)
+- [Multi-root Workspace Support](/csharp/solution-explorer/multi-root-workspace/)
+- [Recent Solutions](/csharp/solution-explorer/recent-solutions/)

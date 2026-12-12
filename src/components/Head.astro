@@ -51,6 +51,7 @@ const webSiteSchema = {
   },
 };
 
+const sectionsWithoutIndex = new Set(['configuration', 'advanced']);
 const pathSegments = normalizedPath ? normalizedPath.split('/') : [];
 const breadcrumbItems = [
   {
@@ -67,11 +68,13 @@ const breadcrumbItems = [
           .split('-')
           .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
           .join(' ');
+    const itemUrl = `${siteRoot}${pathSegments.slice(0, idx + 1).join('/')}/`;
+    const omitItem = !isLast && idx === 0 && sectionsWithoutIndex.has(seg);
     return {
       '@type': 'ListItem',
       position: idx + 2,
       name: label,
-      item: `${siteRoot}${pathSegments.slice(0, idx + 1).join('/')}/`,
+      ...(omitItem ? {} : { item: itemUrl }),
     };
   }),
 ];

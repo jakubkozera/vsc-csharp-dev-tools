@@ -43,5 +43,5 @@ C# Dev Tools creates the `Services` folder, generates `IMenuService.cs` as an in
 
 ## Related Documentation
 
-- [Solution Explorer Overview](/solution-explorer/) — Navigate solutions, projects, and folders in a Visual Studio-style tree.
-- [Code Cleanup & Refactoring](/code-quality/) — Format and clean up newly created files automatically.
+- [Solution Explorer Overview](/csharp/solution-explorer/) — Navigate solutions, projects, and folders in a Visual Studio-style tree.
+- [Code Cleanup & Refactoring](/csharp/code-navigation/refactorings-and-analyzers/) — Format and clean up newly created files automatically.

@@ -45,5 +45,5 @@ Reorganizing folders is much safer when namespaces stay aligned with file locati
 
 ## Related Pages
 
-- [Quick Add New File (`Shift+F2`)](./quick-add/) — Create files in nested folders with automatic namespaces.
-- [Custom Templates](./custom-templates/) — Use the `{namespace}` placeholder in your own templates.
+- [Quick Add New File (`Shift+F2`)](/csharp/file-templates/quick-add/) — Create files in nested folders with automatic namespaces.
+- [Custom Templates](/csharp/file-templates/custom-templates/) — Use the `{namespace}` placeholder in your own templates.

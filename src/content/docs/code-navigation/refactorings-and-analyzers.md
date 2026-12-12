@@ -67,7 +67,7 @@ Keep files tidy automatically whenever you save:
 
 ## Related pages
 
-- [C# Support](./index/)
-- [IntelliSense & Hovers](./intellisense-and-hovers/)
-- [Unused Symbol Detection](./unused-symbols/)
-- [Blazor & Razor Analyzers & Quick Fixes](../blazor-razor/refactorings-and-analyzers/)
+- [C# Support](/csharp/code-navigation/)
+- [IntelliSense & Hovers](/csharp/code-navigation/intellisense-and-hovers/)
+- [Unused Symbol Detection](/csharp/code-navigation/unused-symbols/)
+- [Blazor & Razor Analyzers & Quick Fixes](/csharp/blazor-razor/refactorings-and-analyzers/)

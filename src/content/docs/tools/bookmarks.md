@@ -40,5 +40,5 @@ The tree stays in sync automatically as you add, edit, move, or rename files acr
 
 ## Related pages
 
-- [Tools Overview](./index/)
-- [Keyboard Shortcuts](../getting-started/keyboard-shortcuts/)
+- [Tools Overview](/csharp/tools/)
+- [Keyboard Shortcuts](/csharp/getting-started/keyboard-shortcuts/)

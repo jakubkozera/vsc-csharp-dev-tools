@@ -49,6 +49,6 @@ Fine-tune IntelliSense behavior in **C# Dev Tools Settings → Editor** or direc
 
 ## Related pages
 
-- [C# Support](./index/)
-- [Analyzers, Refactorings & Code Cleanup](./refactorings-and-analyzers/)
-- [Inlay Hints](./inlay-hints/)
+- [C# Support](/csharp/code-navigation/)
+- [Analyzers, Refactorings & Code Cleanup](/csharp/code-navigation/refactorings-and-analyzers/)
+- [Inlay Hints](/csharp/code-navigation/inlay-hints/)

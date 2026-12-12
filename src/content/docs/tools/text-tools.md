@@ -13,7 +13,7 @@ Whenever you need to inspect a JWT from a failing API call, format a single-line
 
 Expand **Tools → Formatter** to open dedicated side-by-side formatters:
 
-- **JSON** — Pretty-print or minify JSON, configure indentation (for example, 2 spaces, 4 spaces, or tabs), optionally sort properties alphabetically, and validate syntax. Need C# classes from a JSON payload? See [JSON to C# Conversion](../file-templates/json-to-csharp/).
+- **JSON** — Pretty-print or minify JSON, configure indentation (for example, 2 spaces, 4 spaces, or tabs), optionally sort properties alphabetically, and validate syntax. Need C# classes from a JSON payload? See [JSON to C# Conversion](/csharp/file-templates/json-to-csharp/).
 - **SQL** — Clean up and indent raw SQL queries for readability.
 - **XML** — Pretty-print, minify, and validate XML payloads and `.csproj` snippets.
 
@@ -46,6 +46,6 @@ Expand **Tools → Generators**:
 
 ## Related pages
 
-- [Tools Overview](./index/)
-- [User Interface Tools](./ui-tools/)
-- [JSON to C# Conversion](../file-templates/json-to-csharp/)
+- [Tools Overview](/csharp/tools/)
+- [User Interface Tools](/csharp/tools/ui-tools/)
+- [JSON to C# Conversion](/csharp/file-templates/json-to-csharp/)

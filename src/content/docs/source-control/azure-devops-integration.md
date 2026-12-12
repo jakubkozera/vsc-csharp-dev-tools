@@ -28,5 +28,5 @@ For teams hosted on **Azure Repos**, C# Dev Tools brings pull requests, work-ite
 
 ## Related pages
 
-- [GitHub Integration](./github-integration/)
-- [GitHub Copilot Code Review](./copilot-code-review/)
+- [GitHub Integration](/csharp/source-control/github-integration/)
+- [GitHub Copilot Code Review](/csharp/source-control/copilot-code-review/)

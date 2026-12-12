@@ -45,5 +45,5 @@ Whenever you want to strip any persisted credentials back out of your workspace'
 ## Troubleshooting authentication
 
 - **401 Unauthorized errors**: Confirm your Personal Access Token has not expired and includes read access for packages (for Azure DevOps, the **Packaging (Read)** scope; for GitHub Packages, `read:packages`).
-- **Feed URL mismatch**: Make sure the feed key in your credentials matches the `<packageSources>` entry in `nuget.config`. See [NuGet Configuration Management](./nuget-configuration/) to inspect your active sources.
+- **Feed URL mismatch**: Make sure the feed key in your credentials matches the `<packageSources>` entry in `nuget.config`. See [NuGet Configuration Management](/csharp/nuget-management/nuget-configuration/) to inspect your active sources.
 - **Refreshing credentials**: After updating a PAT, click **Refresh Credentials** in the **Feed Credentials** tab and retry restoring packages.

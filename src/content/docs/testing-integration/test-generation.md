@@ -37,5 +37,5 @@ Your preferences (framework, assertion library, target project) are remembered p
 
 ## Related pages
 
-- [Running and Debugging Tests](./running-debugging-tests/)
-- [Code Coverage Dashboard](./code-coverage/)
+- [Running and Debugging Tests](/csharp/testing-integration/running-debugging-tests/)
+- [Code Coverage Dashboard](/csharp/testing-integration/code-coverage/)

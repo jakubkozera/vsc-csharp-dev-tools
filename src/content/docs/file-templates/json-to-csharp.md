@@ -64,10 +64,10 @@ If your project uses `System.Text.Json` (the default in modern .NET) instead of 
 ## Troubleshooting
 
 - **JSON was treated as a regular filename**: Make sure the JSON starts with `{` and contains a matching `}` (with optional folder prefix ending in `/` before `{`).
-- **Unexpected `Newtonsoft.Json` compiler error**: Disable `csharp-dev-tools.quickAdd.jsonToCsharp.addJsonPropertyAttributes` and enable `csharp-dev-tools.quickAdd.jsonToCsharp.useJsonPropertyName`, or install `Newtonsoft.Json` via the [NuGet Package Manager](/nuget-management/).
+- **Unexpected `Newtonsoft.Json` compiler error**: Disable `csharp-dev-tools.quickAdd.jsonToCsharp.addJsonPropertyAttributes` and enable `csharp-dev-tools.quickAdd.jsonToCsharp.useJsonPropertyName`, or install `Newtonsoft.Json` via the [NuGet Package Manager](/csharp/nuget-management/).
 - **Missing or `object` property types**: Provide representative non-null sample values in your JSON payload so the converter can infer exact types.
 
 ## Related Pages
 
-- [Quick Add New File (`Shift+F2`)](./quick-add/) — Create regular files and folders from the same prompt.
-- [Automatic Namespace Detection](./namespace-detection/) — Control how namespaces are generated for new classes.
+- [Quick Add New File (`Shift+F2`)](/csharp/file-templates/quick-add/) — Create regular files and folders from the same prompt.
+- [Automatic Namespace Detection](/csharp/file-templates/namespace-detection/) — Control how namespaces are generated for new classes.

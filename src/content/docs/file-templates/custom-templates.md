@@ -76,5 +76,5 @@ Installed item templates are immediately available in **Solution Explorer** by r
 
 ## Related Pages
 
-- [Available Templates](./available-templates/) — See all built-in templates included out of the box.
-- [Automatic Namespace Detection](./namespace-detection/) — Learn how `{namespace}` is calculated for your projects.
+- [Available Templates](/csharp/file-templates/available-templates/) — See all built-in templates included out of the box.
+- [Automatic Namespace Detection](/csharp/file-templates/namespace-detection/) — Learn how `{namespace}` is calculated for your projects.

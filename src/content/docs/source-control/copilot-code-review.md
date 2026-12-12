@@ -23,6 +23,6 @@ Before asking teammates for a review, run **Review with Copilot** on your pull r
 
 ## Related pages
 
-- [Source Control Overview](./index/)
-- [GitHub Integration](./github-integration/)
-- [Azure DevOps Integration](./azure-devops-integration/)
+- [Source Control Overview](/csharp/source-control/)
+- [GitHub Integration](/csharp/source-control/github-integration/)
+- [Azure DevOps Integration](/csharp/source-control/azure-devops-integration/)

@@ -39,5 +39,5 @@ Standard Excalidraw fonts ship inside the VSIX. The extra **Xiaolai** font used 
 
 ## Related pages
 
-- [AI Agents & MCP Tools](../ai-agents/)
-- [Tools Overview](./index/)
+- [AI Agents & MCP Tools](/csharp/ai-agents/)
+- [Tools Overview](/csharp/tools/)

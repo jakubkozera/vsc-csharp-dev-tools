@@ -58,7 +58,7 @@ C# Dev Tools discovers `[Fact]`/`[Theory]` (xUnit), `[Test]`/`[TestCase]` (NUnit
 
 ## Related pages
 
-- [Code Coverage Dashboard](./code-coverage/)
-- [Test Generation](./test-generation/)
-- [SpecFlow Support](./specflow-support/)
-- [Playwright Integration](./playwright-integration/)
+- [Code Coverage Dashboard](/csharp/testing-integration/code-coverage/)
+- [Test Generation](/csharp/testing-integration/test-generation/)
+- [SpecFlow Support](/csharp/testing-integration/specflow-support/)
+- [Playwright Integration](/csharp/testing-integration/playwright-integration/)

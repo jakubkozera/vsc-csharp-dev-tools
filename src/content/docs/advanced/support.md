@@ -12,7 +12,7 @@ When something does not load, build, or highlight as expected, most issues come 
 - **Solution Explorer is empty or missing** — Confirm your workspace contains a `.sln` or `.slnx` file, click the **C#** icon in the Activity Bar, or run **C# Solution Explorer: Open Solution Explorer** from the Command Palette.
 - **Projects fail to load or show missing references** — Right-click the solution root and run **Restore NuGet packages**, then click the refresh icon in Solution Explorer. Check that every `.csproj` path in the solution file exists on disk.
 - **CodeLens, inlay hints, or unused symbols aren't showing** — Check that the C# language server is running (no red errors in the status bar), make sure conflicting extensions like Microsoft's **C#** or **C# Dev Kit** are disabled, and run **Developer: Reload Window** (`Ctrl+Shift+P`).
-- **Offline / corporate firewall blocks download** — Follow the [Offline Installation](./offline-installation/) guide to install the Language Server zip manually.
+- **Offline / corporate firewall blocks download** — Follow the [Offline Installation](/csharp/advanced/offline-installation/) guide to install the Language Server zip manually.
 
 ## Checking extension logs
 

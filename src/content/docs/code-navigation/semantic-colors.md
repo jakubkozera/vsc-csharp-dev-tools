@@ -46,6 +46,6 @@ To override the default colors for a specific theme, add rules to `editor.tokenC
 
 ## Related pages
 
-- [C# Support](./index/)
-- [Inlay Hints](./inlay-hints/)
-- [Blazor & Razor Semantic Highlighting](../blazor-razor/intellisense-and-highlighting/)
+- [C# Support](/csharp/code-navigation/)
+- [Inlay Hints](/csharp/code-navigation/inlay-hints/)
+- [Blazor & Razor Semantic Highlighting](/csharp/blazor-razor/intellisense-and-highlighting/)

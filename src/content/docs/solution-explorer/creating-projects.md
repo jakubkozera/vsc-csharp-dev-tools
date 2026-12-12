@@ -54,6 +54,6 @@ dotnet new list
 
 ## Related pages
 
-- [Adding Existing Projects](./adding-existing-projects/)
-- [Opening Solutions](./opening-solutions/)
-- [File Templates & Quick File Creation](../file-templates/)
+- [Adding Existing Projects](/csharp/solution-explorer/adding-existing-projects/)
+- [Opening Solutions](/csharp/solution-explorer/opening-solutions/)
+- [File Templates & Quick File Creation](/csharp/file-templates/)

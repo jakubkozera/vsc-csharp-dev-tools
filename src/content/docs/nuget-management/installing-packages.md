@@ -48,5 +48,5 @@ Under the hood, C# Dev Tools runs `dotnet add package` using your active `nuget.
 ## Troubleshooting failed installs
 
 - **Framework incompatibility**: Check the **Dependencies** section in the Package Details pane to confirm the selected package version supports your project's `<TargetFramework>` (for example, `net8.0`). If you need an older release that targets your framework, pick it from the **Version** dropdown before installing.
-- **Private feed authentication errors**: If the package lives on a private feed such as Azure Artifacts or GitHub Packages, see [Credential Injection for Private Feeds](./credential-injection/) to configure feed credentials securely.
+- **Private feed authentication errors**: If the package lives on a private feed such as Azure Artifacts or GitHub Packages, see [Credential Injection for Private Feeds](/csharp/nuget-management/credential-injection/) to configure feed credentials securely.
 - **Detailed logs**: Open the **Output** panel (`Ctrl+Shift+U`) and inspect the NuGet / C# Dev Tools output channel for the exact `dotnet` error message.

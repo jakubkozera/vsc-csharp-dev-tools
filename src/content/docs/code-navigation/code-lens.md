@@ -42,6 +42,6 @@ If Code Lens counts are missing or stale, verify that `editor.codeLens` is enabl
 
 ## Related pages
 
-- [C# Support](./index/)
-- [Running and Debugging Tests](../testing-integration/running-debugging-tests/)
-- [Runners](../tools/runners/)
+- [C# Support](/csharp/code-navigation/)
+- [Running and Debugging Tests](/csharp/testing-integration/running-debugging-tests/)
+- [Runners](/csharp/tools/runners/)
