@@ -5,6 +5,12 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.18.7] - 2026-12-16
+
+### Fixed
+
+- **Language Server Startup Workspace Reload Race Condition (#306)**: Fixed errors (`'Project' is already part of the workspace` and `Cannot access a disposed object. Object name: 'LoggerFactory'`) when a `.sln`/`.slnx` repository is cloned or added into an open folder while the language server is starting up. The extension now prefers solution files over mixed `.csproj` + solution targets during initial activation, the language server skips projects already loaded in the workspace, and initial workspace loading is tracked alongside reload requests so rapid target updates wait for cancellation instead of disposing an active `MSBuildWorkspace` mid-load.
+
 ## [1.18.6] - 2026-12-11
 
 ### Added
