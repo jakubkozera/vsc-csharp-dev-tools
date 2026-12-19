@@ -5,6 +5,16 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.19.0] - 2026-12-18
+
+### Added
+
+- **Definition links in C# hovers**: XML documentation uses your C# semantic colors and shows generic methods as readable C# signatures. Click a symbol reference (shown with its symbol icon inside the inline code badge) to open the exact type, method overload, enum value, field, constant, property, indexer, event, or namespace — including in referenced libraries.
+
+### Improved
+
+- **Language Server — Faster Incremental Editing & Semantic Highlighting**: Full-buffer edits now compute minimal change ranges against the previous `SourceText` snapshot so Roslyn reuses unchanged syntax trees, and full-document semantic tokens are cached per immutable `Document` snapshot to avoid redundant syntax traversals.
+
 ## [1.18.7] - 2026-12-16
 
 ### Fixed
