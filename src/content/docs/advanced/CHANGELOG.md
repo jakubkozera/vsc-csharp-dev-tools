@@ -5,6 +5,12 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.19.1] - 2026-12-21
+
+### Fixed
+
+- **NuGet Package Manager — Private-Feed Packages Labeled as "NuGet" on Installed Tab (#308)**: Fixed installed packages from private NuGet feeds without `<packageSourceMapping>` being labeled as `"NuGet"`, which broke feed filtering and left the version dropdown empty. The extension now resolves the recorded source from `.nupkg.metadata` (including custom `packageFolders` and resolved versions from `obj/project.assets.json`) when no `<packageSourceMapping>` matches, tries enabled feeds before falling back to `nuget.org` when fetching versions for an unknown source (respecting disabled `nuget.org`), and matches feed names exactly (case-insensitively) instead of by substring.
+
 ## [1.19.0] - 2026-12-18
 
 ### Added
