@@ -5,6 +5,15 @@ description: History of changes in C# Dev Tools
 
 # Change Log
 
+## [1.19.2] - 2026-12-25
+
+### Fixed
+
+- **NuGet Package Manager — Azure DevOps Artifacts & Private Feed Source Resolution on Installed Tab (#308)**: Fixed remaining cases where packages from private feeds (including Azure DevOps Artifacts) were still labeled as `"NuGet"` with empty version lists:
+  - Canonicalized Azure DevOps Artifacts feed URLs when matching `.nupkg.metadata` against `nuget.config` so equivalent forms (`pkgs.dev.azure.com` vs `*.pkgs.visualstudio.com`, feed views such as `@Local`/`@Release`, percent-encoding, and optional `/index.json`) resolve to the configured feed.
+  - Included the active `.sln`/`.csproj` directory hierarchy when discovering `nuget.config` files (supporting configs located in subdirectories of the workspace) and added `UseArtifactsOutput` (`artifacts/obj/<ProjectName>/project.assets.json`) lookup.
+  - Fixed a placeholder collision where a `nuget.org` source named `"NuGet"` prevented `NuGetVersionService` from falling back to other enabled feeds for unresolved packages, and updated installed packages' displayed `source` when fallback version lookup resolves the owning feed.
+
 ## [1.19.1] - 2026-12-21
 
 ### Fixed
